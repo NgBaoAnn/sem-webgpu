@@ -1,0 +1,20 @@
+{
+  "name": "sem-webgpu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "model": "node scripts/model.js",
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test tests/*.test.js",
+    "probe": "node scripts/probe.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0"
+  },
+  "devDependencies": {
+    "vite": "8.4.5",
+    "playwright-core": "1.66.1"
+  }
+}

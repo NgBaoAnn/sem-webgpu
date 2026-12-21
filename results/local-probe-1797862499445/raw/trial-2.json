@@ -1,0 +1,178 @@
+{
+  "started_at": "2026-12-21T14:16:13.902Z",
+  "backend": "webgpu",
+  "prompt": "Write only the first five positive integers separated by spaces.",
+  "input_ids": [
+    151644,
+    8948,
+    198,
+    2610,
+    525,
+    1207,
+    16948,
+    11,
+    3465,
+    553,
+    54364,
+    14817,
+    13,
+    1446,
+    525,
+    264,
+    10950,
+    17847,
+    13,
+    151645,
+    198,
+    151644,
+    872,
+    198,
+    7985,
+    1172,
+    279,
+    1156,
+    4236,
+    6785,
+    25780,
+    18663,
+    553,
+    12621,
+    13,
+    151645,
+    198,
+    151644,
+    77091,
+    198
+  ],
+  "model": {
+    "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+    "dtype": "q4",
+    "sha256": {
+      "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+      "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+      "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+      "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "onnx/model_q4.onnx": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+    }
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "repetition_penalty": 1,
+    "eos_token_id": [
+      151645,
+      151643
+    ]
+  },
+  "load": {
+    "seconds": 33.18710000002384,
+    "source": "localhost",
+    "transfer_bytes": 786157120,
+    "cache": "server",
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "runtime": "1.31.0-dev.20260914-8d85527a0"
+  },
+  "events": [
+    {
+      "ms": 148,
+      "raw": [
+        16
+      ],
+      "ids": [
+        16
+      ]
+    },
+    {
+      "ms": 197.10000002384186,
+      "raw": [
+        220
+      ],
+      "ids": [
+        220
+      ]
+    },
+    {
+      "ms": 235.10000002384186,
+      "raw": [
+        17
+      ],
+      "ids": [
+        17
+      ]
+    },
+    {
+      "ms": 264.5,
+      "raw": [
+        220
+      ],
+      "ids": [
+        220
+      ]
+    },
+    {
+      "ms": 292.80000001192093,
+      "raw": [
+        18
+      ],
+      "ids": [
+        18
+      ]
+    },
+    {
+      "ms": 320.69999998807907,
+      "raw": [
+        220
+      ],
+      "ids": [
+        220
+      ]
+    },
+    {
+      "ms": 350.9000000357628,
+      "raw": [
+        19
+      ],
+      "ids": [
+        19
+      ]
+    },
+    {
+      "ms": 382,
+      "raw": [
+        220
+      ],
+      "ids": [
+        220
+      ]
+    },
+    {
+      "ms": 415.30000001192093,
+      "raw": [
+        20
+      ],
+      "ids": [
+        20
+      ]
+    },
+    {
+      "ms": 445.69999998807907,
+      "raw": [
+        151645
+      ],
+      "ids": []
+    }
+  ],
+  "response": "1 2 3 4 5",
+  "metrics": {
+    "count": 9,
+    "first_content_ms": 148,
+    "last_content_ms": 415.30000001192093,
+    "ttft_ms": 148,
+    "tokens_per_second": 29.92891881647295
+  },
+  "gpu_dispatches": 14580,
+  "runId": "local-probe-1797862499445",
+  "phase": "trial-2"
+}

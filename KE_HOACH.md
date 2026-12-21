@@ -10,13 +10,17 @@
 
 ## Bảo An · WebGPU và demo
 
-- [ ] Chọn laptop và trình duyệt, kiểm tra WebGPU, ghi cấu hình máy và phiên bản phần mềm.
-- [ ] Dùng Transformers.js với `device: "webgpu"` và `dtype: "q4"`. Xác minh backend và ghi ID token đầu vào. Triển khai tải model và sinh văn bản dạng streaming trong `src/local/`.
-- [ ] Làm giao diện trong `src/demo/` để chọn phương án, chạy prompt và xem phản hồi cùng số đo.
-- [ ] Đo thời gian tải model (s) và mức tăng bộ nhớ (MB). Ghi công cụ, mức nền, phạm vi bộ nhớ và trạng thái cache.
+- [x] Chọn laptop và trình duyệt, kiểm tra WebGPU, ghi cấu hình máy và phiên bản phần mềm.
+- [x] Dùng Transformers.js với `device: "webgpu"` và `dtype: "q4"`. Xác minh backend và ghi ID token đầu vào. Triển khai tải model và sinh văn bản dạng streaming trong `src/local/`.
+- [x] Làm demo local trong `src/demo/` để chạy prompt, xem phản hồi, số đo và xuất JSON.
+- [ ] Kết nối lựa chọn Modal khi có API của Nhật Đạt.
+- [x] Chạy [probe local](results/local-probe-1797862499445/environment.json), lưu log hai lượt làm nóng và hai lượt thử. Đối chiếu cách tính tốc độ trong [báo cáo nháp](REPORT.md).
+- [x] Đo thử thời gian nạp model từ localhost và mức tăng RSS của Chrome. Ghi công cụ, mức nền, phạm vi bộ nhớ và trạng thái cache.
+- [ ] Đo lặp riêng từng trạng thái cache và xác định các phép toán chạy trên CPU.
 - [ ] Clone repo vào thư mục mới, làm theo README và tính tay một mẫu để kiểm tra kết quả.
 - [ ] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng trên cùng laptop, mỗi vòng gồm 10 prompt cho mỗi phương án. Lưu cấu hình, mã commit và log riêng cho các lượt thử, lượt chính thức và lượt lỗi.
-- [ ] Viết phần môi trường đo trong `REPORT.md`. Quay và trình bày demo WebGPU, log, thời gian tải và bộ nhớ.
+- [x] Viết phần môi trường đo local trong `REPORT.md`.
+- [ ] Quay và trình bày demo WebGPU, log, thời gian tải và bộ nhớ.
 
 ## Nhật Đạt · Modal và API đối chứng
 

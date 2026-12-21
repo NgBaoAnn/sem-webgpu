@@ -1,0 +1,31 @@
+{
+  "runId": "local-probe-1797862499445",
+  "kind": "local-probe",
+  "started_at": "2026-12-21T14:15:00.048Z",
+  "os": "darwin",
+  "release": "25.2.0",
+  "cpu": "Apple M2",
+  "ram_bytes": 8589934592,
+  "node": "v26.4.0",
+  "transformers": "4.3.2",
+  "commit": "3904da43294dd00d747f74e1faf45566ac46bd1b",
+  "dirty": true,
+  "macos": "26.2",
+  "browser": "159.0.8154.110",
+  "load": {
+    "seconds": 33.18710000002384,
+    "source": "localhost",
+    "transfer_bytes": 786157120,
+    "cache": "server",
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "runtime": "1.31.0-dev.20260914-8d85527a0"
+  },
+  "memory": {
+    "method": "Chrome process RSS sum via CDP + ps, decimal MB, 250 ms sleep",
+    "baseline_mb": 646.627328,
+    "peak_mb": 1310.785536,
+    "delta_mb": 664.1582080000001
+  },
+  "warnings": []
+}

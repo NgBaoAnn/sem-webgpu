@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Token Lab · Qwen2.5</title>
+  <link rel="stylesheet" href="/src/demo/style.css">
+</head>
+<body>
+<header><nav>
+  <strong><svg width="32" height="30" viewBox="0 0 32 30" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M2 18 10 3M4 27 17 3M11 27 24 3M18 27 30 6"/></svg>Token Lab</strong>
+  <span id="gpu" role="status">Đang kiểm tra WebGPU…</span>
+</nav></header>
+<main>
+  <div class="intro"><div><small>SEMINAR B1 &nbsp; / &nbsp; WEBGPU</small><h1>Qwen2.5-0.5B <em>Instruct</em></h1></div>
+    <div class="config">q4 &nbsp; · &nbsp; Greedy &nbsp; · &nbsp; 128 token tối đa</div>
+  </div>
+  <div class="layout">
+    <section>
+      <form>
+        <div class="bar"><h2>Đầu vào</h2>
+          <select id="backend" aria-label="Môi trường chạy">
+            <option value="local">WebGPU · Local</option><option value="modal" disabled>Modal · Chưa kết nối</option>
+          </select>
+        </div>
+        <textarea id="prompt" aria-label="Prompt" required rows="4" maxlength="2048">Explain WebGPU in two short sentences.</textarea>
+        <div class="bar"><span id="status" role="status">Kiểm tra thiết bị…</span><button id="run" disabled>Chạy thử &nbsp; ↗</button></div>
+      </form>
+      <article>
+        <div class="bar"><h2>Phản hồi</h2><span id="count">0 token</span></div>
+        <div id="answer" aria-live="polite"></div>
+      </article>
+    </section>
+    <aside>
+      <div class="bar"><h2>Số đo</h2><span id="state">Chưa chạy</span></div>
+      <div class="metric">Thời gian tải model<div><b id="load">—</b> s</div></div>
+      <div class="metric">Thời gian đến token đầu<div><b id="ttft">—</b> ms</div></div>
+      <div class="metric">Tốc độ sinh<div><b id="rate">—</b> token/s</div></div>
+      <button type="button" id="save" disabled>Tải log JSON &nbsp; ↓</button>
+    </aside>
+  </div>
+  <footer>Đo RAM của phiên Chrome riêng bằng <code>npm run probe</code>. Thời gian tải tính từ khi đọc model trên máy đến khi sẵn sàng.</footer>
+</main>
+<script type="module" src="/src/demo/main.js"></script>
+</body></html>

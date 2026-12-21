@@ -1,0 +1,43 @@
+* { box-sizing:border-box }
+body { margin:0; background:#f4f4ef; color:#202421; font:16px/1.5 system-ui,sans-serif }
+header { background:#1b2423; color:white }
+nav,main { width:min(1090px,92%); margin:auto }
+nav,.bar,.intro,strong { display:flex; align-items:center; justify-content:space-between; gap:12px }
+nav { min-height:74px }
+strong { font-size:22px; letter-spacing:-1px }
+svg,small { color:#ef572b }
+#gpu { color:#c0eccb; text-align:right }
+small,.config,#gpu,#count,#state,code { font:13px/1.5 ui-monospace,monospace }
+small { color:#ae3810; font-weight:bold; letter-spacing:1.6px }
+.intro { margin:48px 0 30px; align-items:end; flex-wrap:wrap }
+h1,h2 { margin:0; letter-spacing:-.045em }
+h1 { font-size:clamp(28px,4vw,46px); line-height:1.2; margin-top:7px }
+em { font-style:normal; font-weight:400; color:#606760 }
+.config { padding-bottom:4px }
+.layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(285px,1fr); gap:22px }
+section,aside { background:white; border:1px solid #d9ddd6; border-radius:17px; overflow:hidden }
+aside,article,form { padding:26px }
+h2 { font-size:20px }
+textarea,select,button { font:inherit; border:1px solid #cfd4cd; border-radius:9px; color:inherit }
+select { padding:7px; font-size:14px; background:white; max-width:65% }
+textarea { width:100%; resize:vertical; padding:16px; margin:20px 0 14px; background:#fafbf8; line-height:1.65 }
+:focus-visible { outline:2px solid #b93c13; outline-offset:2px }
+button { background:#202927; color:white; font-weight:600; padding:12px 19px; cursor:pointer; white-space:nowrap; border:none }
+#run { background:#cf3e11 }
+button:hover:enabled { filter:brightness(.88) }
+button:disabled { background:#eceee9; color:#686f68; cursor:default }
+article,.metric { border-top:1px solid #e5e7e2 }
+#answer { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:20px; min-height:108px; line-height:1.7 }
+#answer:empty:before { content:'Nội dung sẽ xuất hiện khi model bắt đầu sinh token.'; color:#70776e }
+aside { display:flex; flex-direction:column; gap:20px }
+.metric,#status,footer,#state,#count { font-size:14px; color:#566158 }
+.metric { padding-top:16px; flex:1 }
+b { font:500 34px/1.5 ui-monospace,monospace; letter-spacing:-2px; color:#1b2423 }
+#status { overflow-wrap:anywhere }
+footer { margin:24px 0 40px }
+@media(max-width:780px) {
+  .layout { grid-template-columns:1fr }
+  .intro { margin:28px 0 20px }
+  aside,form,article { padding:18px }
+  #gpu { max-width:50% }
+}
