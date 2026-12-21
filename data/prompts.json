@@ -1,0 +1,12 @@
+[
+  {"id":"p01","prompt":"In two short sentences, explain why a browser caches images."},
+  {"id":"p02","prompt":"Giải thích bằng hai câu ngắn vì sao trang web cần văn bản thay thế cho hình ảnh."},
+  {"id":"p03","prompt":"Translate into Vietnamese: The browser downloads the model once and keeps it in memory for later requests."},
+  {"id":"p04","prompt":"Translate into English: Sau khi tải trang, người dùng có thể tìm kiếm và sắp xếp danh sách sản phẩm."},
+  {"id":"p05","prompt":"List four ways to reduce the size of a web page. Use one short line per item."},
+  {"id":"p06","prompt":"Liệt kê ba bước kiểm tra khi một trang web tải chậm. Viết mỗi bước trên một dòng."},
+  {"id":"p07","prompt":"Return only a JSON object with the keys city, country and currency for Tokyo."},
+  {"id":"p08","prompt":"Viết một hàm JavaScript tên double nhận mảng số và trả về mảng có từng phần tử gấp đôi. Chỉ viết mã."},
+  {"id":"p09","prompt":"Summarize in one sentence: The app saves drafts on the device. It uploads them when the connection returns. Users can edit drafts offline."},
+  {"id":"p10","prompt":"Viết một thông báo ngắn gồm hai câu cho người dùng biết kết nối đã mất và dữ liệu sẽ được đồng bộ khi có mạng."}
+]

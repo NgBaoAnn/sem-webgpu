@@ -81,6 +81,7 @@ async function replayLocal(dir, env) {
 
 async function replay(dir) {
   const env = await read(join(dir, "environment.json"));
+  if (env.kind === "benchmark") return (await import("../benchmark/run.mjs")).replayBenchmark(dir, env);
   if (env.kind === "local-probe") return replayLocal(dir, env);
   const rawDir = join(dir, "raw");
   const names = (await readdir(rawDir)).filter(name => name.endsWith(".json")).sort();
@@ -99,16 +100,20 @@ async function replay(dir) {
 const [mode, arg, extra] = process.argv.slice(2);
 try {
   if (extra) throw Error("Too many arguments");
-  if (mode === "--cloud" && !arg) await run();
+  if ((!mode && process.env.B1_MODE) || mode === "--ab" || mode === "--local") {
+    const selected = mode?.slice(2) ?? process.env.B1_MODE;
+    if (arg || !["ab", "local"].includes(selected)) throw Error("Expected ab or local");
+    await (await import("../benchmark/run.mjs")).runBenchmark(selected);
+  } else if (mode === "--cloud" && !arg) await run();
   else if (mode === "--loopback" && Number(arg) > 0) await run(Number(arg));
   else if (!mode || mode === "--replay") {
     if (arg) await replay(arg);
     else {
-      const names = (await readdir("results")).filter(n => /^(modal|loopback|local-probe)-/.test(n)).sort();
+      const names = (await readdir("results")).filter(n => /^(modal|loopback|local-probe|bench)-/.test(n)).sort();
       if (!names.length) throw Error("No saved runs");
       for (const name of names) await replay(join("results", name));
     }
-  } else throw Error("Expected --replay [run_dir] or --cloud");
+  } else throw Error("Expected --replay [run_dir] or --cloud, --local, --ab");
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

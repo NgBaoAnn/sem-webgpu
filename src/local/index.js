@@ -36,7 +36,7 @@ export async function loadLocal(progress = () => {}) {
     runtime: ort.versions.web,
   }
   let busy = false
-  async function run(prompt, onText = () => {}) {
+  async function run(prompt, onText = () => {}, onToken) {
     if (!prompt.trim() || busy) throw Error('Cần prompt hợp lệ và model rảnh.')
     busy = true
     const events = []
@@ -46,6 +46,7 @@ export async function loadLocal(progress = () => {}) {
       token_callback_function(tokens) {
         const ms = performance.now() - startMs
         const raw = tokens.map(Number)
+        onToken?.(raw)
         events.push({ ms, raw, ids: raw.filter(id => !tokenizer.all_special_ids.includes(id)) })
       },
       callback_function(text) {

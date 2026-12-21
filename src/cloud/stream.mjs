@@ -5,7 +5,7 @@ import spec from "./model.json" with { type: "json" };
 export const isContent = id => id < 151643 || id > 151656;
 
 // Preserve byte boundaries, including split UTF-8 sequences. Do not persist headers or URLs.
-export async function capture({ id, prompt }, { port, timeoutMs = 120_000 } = {}) {
+export function connection(port) {
   let url, headers = { "Content-Type": "application/json", Accept: "text/event-stream" };
   if (port !== undefined) {
     if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error("Invalid loopback port");
@@ -22,6 +22,11 @@ export async function capture({ id, prompt }, { port, timeoutMs = 120_000 } = {}
     headers["Modal-Key"] = B1_PROXY_KEY;
     headers["Modal-Secret"] = B1_PROXY_SECRET;
   }
+  return { url, headers };
+}
+
+export async function capture({ id, prompt }, { port, timeoutMs = 120_000 } = {}) {
+  const { url, headers } = connection(port);
   const options = {
     method: "POST", redirect: "error", headers, body: JSON.stringify({ prompt }),
     signal: AbortSignal.timeout(timeoutMs),
