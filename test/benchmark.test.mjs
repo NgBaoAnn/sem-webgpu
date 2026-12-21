@@ -1,0 +1,96 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { analyze, stats } from "../src/benchmark/analysis.mjs";
+import { protocol, schedule } from "../src/benchmark/protocol.mjs";
+import { model, generation } from "../src/local/config.js";
+import { summarize } from "../src/local/metrics.js";
+
+const env = { runId: "fixture", mode: "ab", load: { seconds: 5 } };
+
+// Synthetic data only. Run the real SSE decoder and scheduler without any I/O.
+function simulate({ restart, single, mismatch, fail, badGPU } = {}) {
+  const plan = schedule(env);
+  let state = plan.next(), slot = 0, container = "first";
+  while (!state.done) {
+    const task = state.value;
+    const { id, prompt, round, arm } = task;
+    const raw = { id, prompt, sent_ms: 10 };
+    if (arm === "A") {
+      if (restart && round && container === "first") container = "second";
+      const meta = { type: "meta", ...protocol.spec, deployment: "modal",
+        probe_ops: { CUDAExecutionProvider: { MatMulNBits: 2 } }, input_ids: [10], container,
+        cold_start: slot === 0, slot: ++slot };
+      const chunk = (at_ms, data) => ({ at_ms, base64: Buffer.from("data: " + JSON.stringify(data) + "\n\n").toString("base64") });
+      raw.deployment = "modal";
+      raw.http = fail ? 429 : 200;
+      raw.chunks = [chunk(11, meta), chunk(20, { type: "token", id: 7 }),
+        chunk(120, { type: "token", id: 8 }), chunk(130, { type: "done", count: 2, text: "ok" })];
+    } else {
+      const first = 20 + round * 10 + (round ? Number(id.slice(1)) : 0);
+      const events = [{ ms: first, raw: [7], ids: [7] }];
+      if (!(single && id === "p01" && round === 1)) events.push({ ms: first + 50, raw: [8], ids: [8] });
+      events.push({ ms: first + 55, raw: [151645], ids: [] });
+      raw.deployment = "webgpu";
+      raw.local = { backend: "webgpu", prompt, load: env.load, model, generation, gpu_dispatches: badGPU ? 0 : 12,
+        input_ids: [mismatch ? 9 : 10], events, metrics: summarize(events) };
+      raw.received = events.map(e => ({ at_ms: 10 + e.ms, ids: e.raw }));
+    }
+    state = plan.next({ task, raw });
+  }
+  return analyze(env, state.value, [{ mb: 460 }, { mb: 710 }, { mb: 600 }]);
+}
+
+test("fixed unique prompts and median for even, odd and missing samples", () => {
+  assert.equal(protocol.prompts.length, 10);
+  for (const key of ["id", "prompt"]) assert.equal(new Set(protocol.prompts.map(p => p[key])).size, 10);
+  assert.deepEqual(stats([4, null, 7, 0, 9]), { n: 4, median: 5.5, min: 0, max: 9 });
+  assert.equal(stats([]).median, null);
+  assert.equal(stats([2, 40, 1]).median, 2);
+});
+
+test("5 alternating rounds, 50 per arm, nested medians, signed and percentage deltas", () => {
+  const s = simulate();
+  assert.equal(s.complete, true);
+  assert.equal(s.rows.length, 108);
+  assert.equal(s.rss.delta_mb, 250);
+  for (const side of Object.values(s.results)) {
+    assert.deepEqual(side.counts, { ttft_ms: 50, tokens_s: 50 });
+    assert.equal(side.prompts.p10.files.length, 5);
+  }
+  for (let i = 1; i <= 5; i++) {
+    assert.equal(s.rows.filter(r => r.round === i).map(r => r.arm).join(""), (i % 2 ? "AB" : "BA").repeat(10));
+  }
+  assert.deepEqual(s.results.B.headline.ttft_ms, { n: 5, median: 55.5, min: 35.5, max: 75.5 });
+  assert.deepEqual(s.results.B.prompts.p01.ttft_ms, { n: 5, median: 51, min: 31, max: 71 });
+  assert.deepEqual(s.delta.tokens_s, { difference: 10, percent: 100 });
+  assert.deepEqual(s.delta.ttft_ms, { difference: 45.5, percent: 455 });
+});
+
+test("changed container without cold flag costs a separate attempt and two fresh warmups", () => {
+  const s = simulate({ restart: true });
+  const i = s.rows.findIndex(r => r.round === 1);
+  assert.equal(s.rows[i].status, "restart");
+  assert.deepEqual(s.rows.slice(i + 1, i + 3).map(r => r.phase), ["warmup", "warmup"]);
+  assert.equal(s.rows[i + 3].retry.file, s.rows[i].file);
+  assert.equal(s.results.A.counts.tokens_s, 50);
+  assert.equal(s.rows.length, 111);
+  assert.ok(s.complete);
+});
+
+test("single token retains TTFT, withholds incomplete round speed and comparison", () => {
+  const s = simulate({ single: true });
+  assert.deepEqual(s.results.B.counts, { ttft_ms: 50, tokens_s: 49 });
+  assert.equal(s.results.B.headline.tokens_s.n, 4);
+  assert.equal(s.results.B.headline.ttft_ms.n, 5);
+  assert.equal(s.delta, null);
+  assert.equal(s.complete, false);
+});
+
+test("stop on wrong input, missing dispatch or HTTP failure before spending more slots", () => {
+  for (const [flag, error] of [["mismatch", "input_ids_mismatch"], ["badGPU", "invalid_webgpu_log"], ["fail", "http_429"]]) {
+    const s = simulate({ [flag]: true });
+    assert.equal(s.failure, error);
+    assert.equal(s.rows.filter(r => r.arm === "A").length, 1);
+    assert.equal(s.complete, false);
+  }
+});

@@ -1,7 +1,10 @@
 import { chromium } from "playwright-core";
 import { createServer } from "vite";
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { setTimeout as sleep } from "node:timers/promises";
+
+const exec = promisify(execFile);
 
 // Timestamp at the Node client, just like capture() does for SSE. Keep the
 // original browser times separately to quantify the automation overhead.
@@ -44,7 +47,7 @@ export async function openBrowser(env, memory) {
       async function sample() {
         const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
         const pids = processInfo.map(p => p.id).filter(id => id > 0);
-        const rss = execFileSync("ps", ["-o", "rss=", "-p", pids.join(",")], { encoding: "utf8" });
+        const { stdout: rss } = await exec("ps", ["-o", "rss=", "-p", pids.join(",")], { encoding: "utf8" });
         const mb = rss.trim().split(/\s+/).reduce((sum, kb) => sum + Number(kb), 0) * 1024 / 1e6;
         memory.push({ ms: performance.now(), phase: active?.id ?? (env.load ? "ready" : "load"), mb });
       }

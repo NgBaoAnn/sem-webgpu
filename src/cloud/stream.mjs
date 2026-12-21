@@ -12,8 +12,8 @@ export function connection(port) {
     url = "http://127.0.0.1:" + port + "/generate";
   } else {
     if (process.env.B1_ZERO_SPEND_CONFIRMED !== "yes" ||
-        !(Number(process.env.B1_CREDIT_USD) >= 1)) {
-      throw Error("Confirm the workspace spend limit and available credit before using --cloud");
+        !Number.isFinite(Number(process.env.B1_CREDIT_USD)) || Number(process.env.B1_CREDIT_USD) < 1) {
+      throw Error("Confirm the workspace spend limit and available credit before using --cloud or --ab");
     }
     const { B1_ENDPOINT, B1_PROXY_KEY, B1_PROXY_SECRET } = process.env;
     if (!/^https:\/\/[a-z0-9-]+\.modal\.run\/generate$/.test(B1_ENDPOINT) ||

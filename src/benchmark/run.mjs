@@ -26,6 +26,10 @@ export async function runBenchmark(mode) {
     token_count: "generated IDs excluding special tokens", commit: git("rev-parse", "HEAD"),
     dirty: Boolean(git("status", "--porcelain", "--", "src", "scripts", "data", "package*.json", "vite.config.js")) };
   if (env.os === "darwin") env.macos = execFileSync("sw_vers", ["-productVersion"], { encoding: "utf8" }).trim();
+  if (mode === "ab") {
+    env.budget = { credit_usd: Number(process.env.B1_CREDIT_USD), zero_spend_confirmed: true,
+      max_slots: 64, source: "operator confirmation, not a billing statement" };
+  }
   const memory = [];
   console.log(dir);
   const browser = await openBrowser(env, memory);
