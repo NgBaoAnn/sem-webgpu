@@ -29,3 +29,21 @@ python tools/assemble.py ../talk.mp4 ../nhat-dat.mp4 ../bao-an.mp4 ../gia-an.mp4
 Công cụ ghép theo thứ tự đối số, chuẩn hóa video 1080p 30 fps, kiểm tra thời lượng trước và sau, từ chối ghi đè và không cắt lời khi quá 480 giây. Muốn sửa ba trang đầu trên Windows, cài `reportlab==4.4.9`, sửa [nguồn PDF](../tools/intro.py), chạy `python tools/intro.py` rồi xem lại từng trang.
 
 Trước khi nộp, xem toàn bộ bản ghép để kiểm tra tiếng, thứ tự, độ rõ số liệu và đủ ba người nói. Sau khi chủ video chia sẻ bằng liên kết, mở trong cửa sổ riêng tư không đăng nhập, thử phát đầu, giữa và cuối rồi ghi URL vào `TALK.md`. Đối chiếu các tệp với [mục 5](../REQUIREMENTS.md#5-sản-phẩm-phải-nộp).
+
+## Phần kết của Gia An
+
+[Ba trang cuối](gia-an.pdf) dùng [phiên WebGPU trên M2](../results/bench-local-1797877450073-e49e4ebd/summary.json). Dành khoảng 2 phút cho lời nói và 30 giây mở biểu đồ. Đây là bản trước khi có Modal. Khi có đủ A/B, phải dùng cả hai cột từ cùng phiên và tính lại khuyến nghị. Ghép bằng cách thay đối số cuối của lệnh ghép PDF phía trên bằng `docs/gia-an.pdf`.
+
+### Trang 1. Đọc kết quả sau khi máy đã sẵn sàng
+
+“Với 10 prompt cố định, nhóm chạy năm vòng, mỗi lần chỉ gửi một yêu cầu. Mình lấy trung vị trong từng vòng, sau đó lấy trung vị của năm kết quả. Người dùng chờ khoảng 134 mili giây để nhận token đầu tiên. Trung vị từng vòng dao động từ 132 đến 147 mili giây. Sau đó, tốc độ khoảng 35 token mỗi giây, với trung vị từng vòng từ gần 32 đến 35. Các số này chỉ áp dụng cho WebGPU trên máy M2 đã nạp model.”
+
+### Trang 2. Mở [biểu đồ](../results/bench-local-1797877450073-e49e4ebd/chart.svg) và chỉ vào p09
+
+“Khoảng dao động giữa các vòng dễ làm mình nghĩ lượt nào cũng nhanh như nhau. Hãy xem yêu cầu tóm tắt p09. Cả năm câu trả lời đều dài 22 token. Ở vòng đầu, người dùng chờ gần nửa giây mới nhận được token đầu tiên, lâu nhất trong năm vòng. Nhưng sau đó lại nhận các token tiếp theo nhanh nhất. Vì vậy, khi thiết kế giao diện trả lời theo luồng, mình cần theo dõi riêng cả hai số đo. Nhóm giữ cả lượt chậm trong dữ liệu.”
+
+### Trang 3. Quyết định có nên nạp model
+
+“Trước lần hỏi đầu tiên, Chrome mất hơn 11 giây để nạp model đã tải sẵn về máy. Tổng RSS của các tiến trình Chrome tăng khoảng 1.242 MB ở đỉnh. Nếu dùng lại model cho 50 lượt, trung bình mỗi lượt chia sẻ 0,23 giây chi phí nạp, nhưng người đầu tiên vẫn phải chờ. Nhóm chưa có dữ liệu Modal để kết luận bên nào nhanh hơn. Với máy đủ bộ nhớ và nhiều lượt hỏi, nên thử giữ model trong trình duyệt. Với phiên ngắn hoặc máy ít RAM, nên có lựa chọn API.”
+
+Để tạo lại PDF sau khi kiểm tra replay, dùng Python có ReportLab và Arial, chạy `python3 tools/gia_an.py` từ gốc repo. Có thể chỉ định `--fonts` trên hệ khác. Dữ liệu trang 1 lấy từ `results.B.headline`, trang 2 từ các dòng p09 trong `rows`, trang 3 từ `load.seconds` và `rss.delta_mb`.

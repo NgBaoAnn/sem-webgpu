@@ -1,16 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyze, stats } from "../src/benchmark/analysis.mjs";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { replayBenchmark } from "../src/benchmark/run.mjs";
+import { analyze, chart, stats } from "../src/benchmark/analysis.mjs";
 import { protocol, schedule } from "../src/benchmark/protocol.mjs";
 import { model, generation } from "../src/local/config.js";
 import { summarize } from "../src/local/metrics.js";
 
-const env = { runId: "fixture", mode: "ab", load: { seconds: 5 } };
+const env = { protocol, runId: "fixture", mode: "ab", load: { seconds: 5 } };
 
 // Synthetic data only. Run the real SSE decoder and scheduler without any I/O.
-function simulate({ restart, single, mismatch, fail, badGPU } = {}) {
+function simulate({ restart, single, mismatch, fail, badGPU, logs, exhausted } = {}) {
   const plan = schedule(env);
-  let state = plan.next(), slot = 0, container = "first";
+  let state = plan.next(), slot = exhausted ? 63 : 0, container = "first";
   while (!state.done) {
     const task = state.value;
     const { id, prompt, round, arm } = task;
@@ -35,6 +39,7 @@ function simulate({ restart, single, mismatch, fail, badGPU } = {}) {
         input_ids: [mismatch ? 9 : 10], events, metrics: summarize(events) };
       raw.received = events.map(e => ({ at_ms: 10 + e.ms, ids: e.raw }));
     }
+    logs?.push({ task, raw });
     state = plan.next({ task, raw });
   }
   return analyze(env, state.value, [{ mb: 460 }, { mb: 710 }, { mb: 600 }]);
@@ -93,4 +98,40 @@ test("stop on wrong input, missing dispatch or HTTP failure before spending more
     assert.equal(s.rows.filter(r => r.arm === "A").length, 1);
     assert.equal(s.complete, false);
   }
+});
+
+test("stop at the last server slot even when this process made only one request", () => {
+  const s = simulate({ exhausted: true });
+  assert.equal(s.failure, "modal_slot_limit");
+  assert.equal(s.rows.filter(r => r.arm === "A").length, 1);
+  assert.equal(s.delta, null);
+});
+
+test("A/B replay verifies saved SSE and WebGPU timestamps, file order and chart offline", async t => {
+  const logs = [];
+  const s = simulate({ restart: true, logs });
+  const dir = await mkdtemp(join(tmpdir(), "b1-replay-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  t.mock.method(global, "fetch", () => { throw Error("network forbidden"); });
+  t.mock.method(console, "table", () => {});
+  t.mock.method(console, "log", () => {});
+  const save = (path, obj) => writeFile(join(dir, path), JSON.stringify(obj));
+  await mkdir(join(dir, "raw"));
+  for (const log of logs) await save("raw/" + log.task.file, log);
+  await save("summary.json", s);
+  await save("memory.json", { samples: [{ mb: 460 }, { mb: 710 }, { mb: 600 }], error: null });
+  await writeFile(join(dir, "chart.svg"), chart(s));
+  await replayBenchmark(dir, env);
+  for (const arm of ["A", "B"]) {
+    const log = logs.find(l => l.task.arm === arm && l.task.round === 2);
+    const path = "raw/" + log.task.file;
+    await save(path, { ...log, raw: { ...log.raw, sent_ms: 8 } });
+    await assert.rejects(replayBenchmark(dir, env), /Replay differs/);
+    await save(path, log);
+  }
+  await writeFile(join(dir, "chart.svg"), "changed");
+  await assert.rejects(replayBenchmark(dir, env), /Replay differs/);
+  await save("raw/" + logs[0].task.file, logs[1]);
+  await assert.rejects(replayBenchmark(dir, env), /Wrong log/);
+  assert.equal(global.fetch.mock.callCount(), 0);
 });

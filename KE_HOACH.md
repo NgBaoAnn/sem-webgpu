@@ -39,14 +39,19 @@
 ## Gia An · Benchmark và phân tích
 
 - [ ] Lưu revision và SHA-256 của trọng số, tokenizer và cấu hình chat ở hai phía. Kiểm tra ID token đầu vào và tham số sinh của 2 prompt thử.
-- [ ] Chuẩn bị 10 prompt cố định trong `data/` và chia sẻ log mẫu gồm mã lượt chạy, mã prompt, phương án, model, thời điểm gửi và nhận nội dung đầu/cuối, số token, cách đếm, trạng thái và lỗi.
-- [ ] Viết `npm run measure` để chạy lần lượt từng yêu cầu, đảo thứ tự hai phương án giữa các vòng, tách tải model, warm-up và khởi động lại container Modal khỏi số liệu khi model đã sẵn sàng.
-- [ ] In kết quả và lưu dữ liệu từng lượt vào `results/` mà không ghi đè log cũ.
-- [ ] Kiểm thử TTFT và tốc độ sinh bằng cùng đồng hồ phía client. Chỉ tính (số token − 1) / số giây từ token đầu đến token cuối khi xác định được các mốc tương ứng. Nếu chỉ đo được theo cụm, ghi rõ cách đo và giới hạn.
-- [ ] Kiểm tra replay không cần key, đối chiếu với kết quả gốc. Kiểm tra đủ 50 lượt hợp lệ mỗi bên và ghi lý do chạy lại các mẫu lỗi.
+- [x] Chuẩn bị 10 prompt cố định trong `data/` và chia sẻ log mẫu gồm mã lượt chạy, mã prompt, phương án, model, thời điểm gửi và nhận nội dung đầu/cuối, số token, cách đếm, trạng thái và lỗi.
+- [x] Viết `npm run measure` để chạy lần lượt từng yêu cầu, đảo thứ tự hai phương án giữa các vòng, tách tải model, warm-up và khởi động lại container Modal khỏi số liệu khi model đã sẵn sàng.
+- [x] In kết quả và lưu dữ liệu từng lượt vào `results/` mà không ghi đè log cũ.
+- [x] Kiểm thử TTFT và tốc độ sinh bằng cùng đồng hồ phía client. Chỉ tính (số token − 1) / số giây từ token đầu đến token cuối khi xác định được các mốc tương ứng. Nếu chỉ đo được theo cụm, ghi rõ cách đo và giới hạn.
+- [x] Kiểm tra replay không cần key, đối chiếu với kết quả gốc của các phiên hiện có.
+- [ ] Kiểm tra đủ 50 lượt hợp lệ mỗi bên trong cùng phiên A/B và ghi lý do chạy lại các mẫu lỗi.
 - [ ] Tính trung vị và min–max của 5 vòng cho từng prompt. Tạo biểu đồ và `results/<run_id>/summary.json`. Chọn số liệu chính từ trung vị của 10 prompt mỗi vòng rồi tổng hợp trung vị và min–max qua 5 vòng.
 - [ ] Trình bày chênh lệch, chi phí, giới hạn và trường hợp nên hoặc không nên dùng WebGPU. Ghép `REPORT.md` tối đa 3 trang, đặt link repo ở dòng đầu.
 - [ ] Hoàn thành `SELF_ASSESSMENT_REPORT.md` theo mẫu Classroom với điểm và bằng chứng cho cả 6 tiêu chí, tổng điểm và phần chưa làm được.
+
+Đã có [10 prompt](data/prompts.json), [bộ đo và replay](src/benchmark/run.mjs), [kiểm thử](test/benchmark.test.mjs), [50 mẫu WebGPU riêng](results/bench-local-1797877450073-e49e4ebd/summary.json) và [biểu đồ](results/bench-local-1797877450073-e49e4ebd/chart.svg). Phiên đo trước bị ngắt thủ công, giữ riêng trong `results/interrupted/`. Đã đối chiếu SHA-256, tham số và ID hai prompt với API laptop. Cần xác nhận lại khi Nhật Đạt có Modal và Bảo An chạy `npm run measure -- --ab` theo [README](README.md).
+
+Đã đối chiếu số liệu hiện có trong [báo cáo](REPORT.md) và hai phần slide [Nhật Đạt](docs/nhat-dat.pdf), [Gia An](docs/gia-an.pdf). Còn chờ dữ liệu A/B để chốt chênh lệch, bản ghép và video để kiểm tra lần cuối, mẫu Classroom để chốt [tự chấm](SELF_ASSESSMENT_REPORT.md).
 
 ## Kiểm tra và nộp bài
 

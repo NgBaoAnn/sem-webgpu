@@ -2,11 +2,11 @@
 
 Nhóm so sánh thời gian chờ token đầu tiên (TTFT, ms) và tốc độ sinh (token/s) trên cùng một laptop. Xem [đề tài](topic.md), [phân công](KE_HOACH.md), [quy trình](REQUIREMENTS.md) và [phần đối chứng](REPORT.md).
 
-**Trạng thái** — Đã có demo WebGPU và API FastAPI. Repo lưu một phiên Chrome trên Apple M2 và hai phiên API chạy qua 127.0.0.1 trên RTX 3050 Ti. Chưa chạy T4 trên Modal hay thí nghiệm A/B năm vòng. Không so sánh hiệu năng giữa các máy này.
+**Trạng thái** — Đã có demo WebGPU và API FastAPI. Repo lưu phép đo WebGPU 5 vòng trên Apple M2, một phiên thử Chrome và hai phiên API chạy qua 127.0.0.1 trên RTX 3050 Ti. Chưa chạy T4 trên Modal hay thí nghiệm A/B năm vòng. Không so sánh hiệu năng giữa các máy này.
 
 ## Chạy lại từ bản clone
 
-Replay dùng Node.js từ 22.12 trở lên, đã thử với 22.20.0. Dùng Node 24 hoặc 26 cho demo WebGPU. Mở terminal tại thư mục muốn chứa repo. Các thay đổi cần có trên nhánh được clone. Nếu nhận ZIP, giải nén và mở terminal ngay tại thư mục chứa `package.json`.
+Replay dùng Node.js từ 22.12 trở lên, đã thử với 22.20.0. Phiên benchmark WebGPU dùng Node 22.19.0. Mở terminal tại thư mục muốn chứa repo. Các thay đổi cần có trên nhánh được clone. Nếu nhận ZIP, giải nén và mở terminal ngay tại thư mục chứa `package.json`.
 
 ```sh
 git clone https://github.com/NgBaoAnn/sem-webgpu.git
@@ -15,7 +15,7 @@ npm run measure -- --replay
 npm test
 ```
 
-Trên PowerShell có chặn script, thay `npm` bằng `npm.cmd`. Replay chỉ cần các module tích hợp của Node, không cần mạng, Python, GPU hay khóa. Hiện `npm run measure` mặc định cũng replay để tránh gọi API ngoài ý muốn. Thêm đường dẫn sau `--replay` để chọn một thư mục lượt chạy. Bỏ đường dẫn sẽ đọc toàn bộ `results/local-probe-*`, `results/loopback-*` và `results/modal-*`. Với Chrome, kiểm tra lại ID, thời gian và RSS từ log, tách riêng hai lượt warm-up.
+Trên PowerShell có chặn script, thay `npm` bằng `npm.cmd`. Replay chỉ cần các module tích hợp của Node, không cần mạng, Python, GPU hay khóa. Khi chưa đặt `B1_MODE`, `npm run measure` mặc định replay. Cờ `--replay` luôn chạy ngoại tuyến kể cả khi đã cấu hình Modal. Thêm đường dẫn sau `--replay` để chọn một thư mục lượt chạy. Bỏ đường dẫn sẽ đọc toàn bộ `results/local-probe-*`, `results/loopback-*`, `results/modal-*` và `results/bench-*`. Với Chrome, kiểm tra lại ID, thời gian và RSS từ log, tách riêng hai lượt warm-up.
 
 | Mẫu [chạy thử trên laptop](results/loopback-2026-12-21T14-17-19.610Z-e9485a70/summary.json) | ID sinh ra | TTFT (ms) | Tốc độ (token/s) |
 |---|---:|---:|---:|
@@ -48,13 +48,47 @@ npm ci --ignore-scripts
 node tools/check-tokenizer.mjs "$work/model" results/loopback-2026-12-21T14-27-59.116Z-ccc27de9
 ```
 
-## Đối chứng trên Modal
+## Đo 5 vòng trên laptop
 
-[Hướng dẫn cấu hình endpoint và ngân sách](docs/modal.md) dành cho lần chạy đã được nhóm duyệt. Chỉ `npm run measure -- --cloud` mới gọi hai prompt qua Modal. Chưa có lệnh chạy đủ 100 mẫu A/B. Gia An có thể dùng lại `capture`, `events` và `summarize` trong [stream.mjs](src/cloud/stream.mjs) cho từng lượt A. Khi tích hợp, giữ cách lọc ID đặc biệt của WebGPU và tách cache HTTP khỏi trạng thái model đã nạp.
+Dùng macOS có Chrome hỗ trợ WebGPU phần cứng, Node 22.19.0 và npm như [phiên WebGPU](results/bench-local-1797877450073-e49e4ebd/environment.json). Giữ Chrome mở, tránh chuyển chế độ nguồn hoặc chạy tác vụ nặng. Cần mạng khi cài đặt và tải model lần đầu.
+
+```sh
+npm ci --ignore-scripts
+npm run model
+B1_MODE=local npm run measure
+```
+
+Có thể dùng `npm run measure -- --local` trên cả PowerShell. Bộ đo kiểm tra lại 5 SHA-256, mở Chrome riêng, nạp model một lần, chạy 2 prompt thử, 2 lượt làm nóng rồi chạy 5 vòng × [10 prompt](data/prompts.json). Chế độ này chỉ đo B. RSS tự động dùng CDP và `ps` trên macOS. Hệ khác không có số RSS.
+
+### Đo cả Modal và WebGPU
+
+Bảo An chạy trên cùng laptop với WebGPU sau khi Nhật Đạt xác nhận ngân sách và mở [endpoint của nhóm](docs/modal.md). Cài dependencies và tải model trước khi mở phiên tính phí. Dùng đúng các biến phía client trong hướng dẫn Modal và **thay** lệnh thử `--cloud` bằng `npm run measure -- --ab` trong khối `try`. Trên macOS, với biến xác thực đã cấp cho shell, lệnh tương đương là `B1_MODE=ab npm run measure`. Không lưu khóa trong repo. Chế độ này tự chạy cả 2 prompt thử nên không cần gọi thêm `--cloud`.
+
+- Mỗi phía có 2 lượt thử và 2 lượt làm nóng. Bộ đo so khớp revision, checksum, tham số sinh, ID đầu vào và kiểm tra backend. Lần lượt gửi A rồi B cho mỗi prompt ở vòng lẻ, B rồi A ở vòng chẵn. Không ghép hai phiên riêng lẻ thành một cặp.
+- Mỗi phía cần 50 mẫu chính. A dùng 54 lượt nếu không có sự cố. Hạn mức của máy chủ là 64 lượt cho cùng mã ngân sách. Khi container đổi hoặc báo khởi động lại, lượt đó không vào thống kê. Bộ đo làm nóng lại A hai lần trước khi đo tiếp và lưu lý do cùng đường dẫn lượt cũ trong `retry`.
+- Lỗi HTTP, timeout, sai ID hoặc sai backend làm dừng phiên. Xem `failure` và `rows`, kiểm tra ngân sách trước khi chạy phiên mới, ghi lý do vào nhật ký đo. Một token vẫn có TTFT. Không bù mẫu thiếu tốc độ bằng số 0. Nếu ngắt tiến trình trước khi ghi tổng hợp, giữ cả thư mục trong `results/interrupted/` và chạy lại từ đầu.
+
+### Đọc và kiểm tra kết quả
+
+Mỗi phiên có thư mục riêng `results/bench-<mode>-<timestamp>-<id>/`. Lần đo mới ghi thêm thư mục. Replay tính lại, so khớp toàn bộ JSON tổng hợp và SVG, trả mã khác 0 nếu sai hoặc thiếu mẫu.
+
+```sh
+npm run measure -- --replay results/bench-local-1797877450073-e49e4ebd
+```
+
+| Tệp mẫu | Cách đọc |
+|---|---|
+| [environment.json](results/bench-local-1797877450073-e49e4ebd/environment.json) | Máy, Git, phiên bản, đồng hồ, cấu hình, prompt, cache và tải model. |
+| [Lượt p01 vòng 1](results/bench-local-1797877450073-e49e4ebd/raw/005-measure-1-B-p01.json) | `task` định danh lượt. `raw.sent_ms` và `raw.received` ghi ở Node. B giữ cả ID và văn bản trong `raw.local`. A lưu byte SSE trong `raw.chunks` kèm mốc nhận. |
+| [memory.json](results/bench-local-1797877450073-e49e4ebd/memory.json) | Mẫu RSS từ trước khi nạp đến cuối phiên. |
+| [summary.json](results/bench-local-1797877450073-e49e4ebd/summary.json) | `rows` có đường dẫn raw, mốc đầu và cuối, số token, trạng thái và lỗi. `results.B.prompts` và `rounds` chứa trung vị, min, max và file gốc. `headline` chỉ tính các vòng đủ 10 mẫu cho chỉ số đó. |
+| [Biểu đồ](results/bench-local-1797877450073-e49e4ebd/chart.svg) | Chấm là trung vị, đoạn thẳng là min–max, số trong ngoặc là số mẫu hợp lệ. |
+
+Chỉ so sánh khi `mode=ab` và `complete=true`. `delta` dùng B − A và 100 × (B − A) / A, bỏ trống phần trăm khi A bằng 0. TTFT thấp hơn và tốc độ cao hơn là tốt hơn. Xem [báo cáo](REPORT.md) về giới hạn của đồng hồ và cách tính.
 
 ## Chạy demo WebGPU
 
-Dùng Node.js 24 hoặc 26, npm, curl và Google Chrome có tăng tốc phần cứng. Chừa dung lượng cho dependencies và model q4 khoảng 786 MB. Chạy tại thư mục gốc của repo.
+Dùng Node.js 22.19.0, 24 hoặc 26, npm, curl và Google Chrome có tăng tốc phần cứng. Chừa dung lượng cho dependencies và model q4 khoảng 786 MB. Chạy tại thư mục gốc của repo.
 
 ```sh
 npm ci
@@ -80,7 +114,7 @@ Probe kiểm tra checksum, mở một phiên Chrome riêng bằng Playwright, ch
 - Mức nền lấy trước khi gọi bộ nạp. Script lấy danh sách PID của Chrome riêng qua CDP rồi cộng RSS từ `ps`, nghỉ 250 ms giữa các mẫu và lưu thời gian thực. Mức tăng là đỉnh quan sát được trừ nền, đơn vị MB thập phân. Có thể đếm trùng vùng nhớ chung hoặc bỏ lỡ đỉnh ngắn. Đây là RSS của cả phiên Chrome, không phải VRAM riêng.
 - Thời gian nạp đo từ lúc bắt đầu tải tokenizer đến khi model và thiết bị sẵn sàng. Model được phục vụ từ máy. Thời gian tải file từ Hugging Face bằng CLI được loại riêng. `transfer_bytes` phản ánh giao dịch HTTP ở trình duyệt, không xác định cache của hệ điều hành.
 
-## Ghép với benchmark
+## Dùng API WebGPU trực tiếp
 
 Dùng trong trình duyệt, gọi `loadLocal()` một lần rồi chạy tuần tự. Kết quả của `run` có thể ghi trực tiếp thành JSON. Không tính hai lượt làm nóng vào kết quả đo.
 
@@ -97,4 +131,4 @@ Mỗi sự kiện có `ms` tính từ trước khi áp dụng chat template, `ra
 
 ## Trình bày
 
-[Ba slide mở đầu của Nhật Đạt](docs/nhat-dat.pdf) · [Lời thoại và cách ghép ba phần](docs/trinh-bay.md) · [Nhật ký AI](AI-LOG.md). Chỉ tạo `slides.pdf` và thêm đường dẫn video vào `TALK.md` sau khi nhận đủ bản của cả nhóm.
+[Ba slide mở đầu của Nhật Đạt](docs/nhat-dat.pdf) · [Phần kết của Gia An](docs/gia-an.pdf) · [Lời thoại và cách ghép ba phần](docs/trinh-bay.md) · [Nhật ký AI](AI-LOG.md). Chỉ tạo `slides.pdf` và thêm đường dẫn video vào `TALK.md` sau khi nhận đủ bản của cả nhóm.

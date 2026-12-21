@@ -19,3 +19,13 @@
 **Lỗi đầu ra thực tế.** Với câu hỏi 2 + 2 trong [check-en](results/loopback-2026-12-21T14-17-19.610Z-e9485a70/raw/check-en.json), Qwen trả lời 3. Kiểm tra bằng phép cộng và chạy riêng bước đầu bằng ONNX trên CPU cũng thấy mô hình chọn ID 18. Giữ nguyên dữ liệu, không dùng nội dung sinh làm nguồn và không tính tốc độ từ một token. Chưa chạy trên Modal hay xác nhận cache WebGPU.
 
 **Changed khi tích hợp.** Công cụ đối chiếu đầu tiên của Codex dùng Transformers.js 3.8.1 và giả định kết quả áp dụng chat template là một mảng. Khi chạy với bản 4.3.2 trong package-lock của nhóm, kiểm thử báo nhận object chứa cả input_ids và attention_mask. Đã sửa để dùng đúng hai bước như [mã WebGPU](src/local/index.js), sau đó kiểm tra lại cả bốn prompt với 4.3.2. [Hai prompt chung](results/loopback-2026-12-21T14-27-59.116Z-ccc27de9/raw) có dãy ID đầu vào và đầu ra trùng log Chrome.
+
+## Gia An (bingsu), 21–22/12/2026
+
+**Công cụ và phạm vi.** OpenAI Codex hỗ trợ đọc rubric, xây bộ prompt, điều phối các lượt đo, kiểm tra replay, tính trung vị, vẽ biểu đồ, tổng hợp báo cáo và chuẩn bị slide.
+
+**Changed.** Bản đầu dùng `execFileSync("ps", ...)` để lấy RSS. Đọc lại [vòng lấy mẫu](src/benchmark/browser.mjs) cho thấy nó có thể chặn luồng Node đang ghi mốc nhận token. Đã chuyển sang `execFile` bất đồng bộ. Phiên đầu dừng thủ công sau 28 lượt đo, giữ trong [thư mục riêng](results/interrupted/bench-local-1797867259349-a5759f18). Phiên sau chạy lại từ đầu, không nối hai phiên hay chọn vòng nhanh hơn.
+
+**Lỗi và cách phát hiện.** Khi chạy `node --test test/benchmark.test.mjs`, 4/5 test mới thất bại. Test sai ID trả về `invalid_callback` trước khi tới bước so ID. Mã giả lập của Codex dùng `Number(id.slice(1))` cho cả `trial-1`, tạo NaN ở timestamp. Chỉ chuyển hậu tố số cho p01–p10 trong vòng đo, giữ nguyên kiểm tra timestamp của bộ đo. Cả 5 test sau đó đều qua. Hai test bổ sung kiểm tra hết hạn mức và replay A/B. Test replay dùng thư mục tạm tự dọn sau khi chạy, không đưa dữ liệu giả lập vào results/.
+
+**Rejected.** Không dùng tốc độ API 127.0.0.1 trên RTX 3050 Ti làm số A của Modal. Đối chiếu trường deployment, hệ điều hành và GPU trong log cho thấy đó là phép kiểm tra trên máy khác. Chỉ dùng hai prompt chung để kiểm tra ID và cách đếm.
