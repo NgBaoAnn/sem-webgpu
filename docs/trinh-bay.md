@@ -47,3 +47,15 @@ Trước khi nộp, xem toàn bộ bản ghép để kiểm tra tiếng, thứ t
 “Trước lần hỏi đầu tiên, Chrome mất hơn 11 giây để nạp model đã tải sẵn về máy. Tổng RSS của các tiến trình Chrome tăng khoảng 1.242 MB ở đỉnh. Nếu dùng lại model cho 50 lượt, trung bình mỗi lượt chia sẻ 0,23 giây chi phí nạp, nhưng người đầu tiên vẫn phải chờ. Nhóm chưa có dữ liệu Modal để kết luận bên nào nhanh hơn. Với máy đủ bộ nhớ và nhiều lượt hỏi, nên thử giữ model trong trình duyệt. Với phiên ngắn hoặc máy ít RAM, nên có lựa chọn API.”
 
 Để tạo lại PDF sau khi kiểm tra replay, dùng Python có ReportLab và Arial, chạy `python3 tools/gia_an.py` từ gốc repo. Có thể chỉ định `--fonts` trên hệ khác. Dữ liệu trang 1 lấy từ `results.B.headline`, trang 2 từ các dòng p09 trong `rows`, trang 3 từ `load.seconds` và `rss.delta_mb`.
+
+### Khi có phiên A/B của nhóm
+
+Từ gốc repo, thay tên thư mục sau `--run` bằng thư mục đo thật. Dùng đường dẫn tương đối để liên kết Markdown trong báo cáo hoạt động từ gốc repo.
+
+```sh
+python3 tools/gia_an.py --run "results/bench-ab-<timestamp>-<id>" --output docs/gia-an-ab.pdf
+```
+
+Công cụ chạy replay ngoại tuyến trước khi xuất. Chỉ dùng bản A/B khi đủ 50 mẫu mỗi phía, có RSS và lần nạp từ localhost. Công cụ in bảng Markdown gồm trung vị, min–max, chênh lệch tuyệt đối và phần trăm ra stdout. Nếu A bằng 0, tỷ lệ phần trăm không xác định. PDF phải có tên mới để giữ bản WebGPU ban đầu.
+
+Hai trang đầu lần lượt đối chiếu TTFT và tốc độ. Khi nói, đọc cả khoảng dao động, giải thích chiều thay đổi và nêu số lượt Modal nhận nhiều ID cùng thời điểm. Dùng trang cuối để giải thích chi phí nạp và RSS. Trước khi ghép, đối chiếu Usage của Modal với Nhật Đạt, thay số và kết luận cũ trong báo cáo, kiểm tra lại thời lượng video.
