@@ -1,0 +1,25 @@
+{
+  "mode": "probe",
+  "rows": [
+    {
+      "id": "trial-1",
+      "deployment": "loopback",
+      "tokens": 2,
+      "ttft_ms": 151.6662,
+      "tokens_s": 59.96102533353317,
+      "cold_start": true,
+      "container": "16fa50dc5f1d4bc0bb55711ae0427b4d",
+      "slot": 1
+    },
+    {
+      "id": "trial-2",
+      "deployment": "loopback",
+      "tokens": 9,
+      "ttft_ms": 51.93610000000001,
+      "tokens_s": 50.39614519885374,
+      "cold_start": false,
+      "container": "16fa50dc5f1d4bc0bb55711ae0427b4d",
+      "slot": 2
+    }
+  ]
+}

@@ -6,7 +6,8 @@
     "model": "node scripts/model.js",
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test",
+    "measure": "node src/cloud/measure.mjs",
     "probe": "node scripts/probe.js"
   },
   "dependencies": {

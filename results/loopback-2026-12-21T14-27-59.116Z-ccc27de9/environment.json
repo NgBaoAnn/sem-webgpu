@@ -1,0 +1,10 @@
+{
+  "phase": "probe",
+  "deployment": "loopback",
+  "git": "674f83566938e6344da28918201286d01399b366",
+  "dirty": true,
+  "node": "v22.20.0",
+  "os": "win32",
+  "clock": "performance.now() ms",
+  "token_count": "generated IDs excluding special tokens"
+}

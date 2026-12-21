@@ -1,0 +1,11 @@
+{
+  "phase": "probe",
+  "deployment": "loopback",
+  "git": "3904da43294dd00d747f74e1faf45566ac46bd1b",
+  "dirty": true,
+  "note": "Base commit before adding src/cloud. Python 3.12.14, CUDA runtime 12.4.127, cuDNN 9.6.0.74. Local API already loaded before both requests.",
+  "node": "v22.20.0",
+  "os": "win32",
+  "clock": "performance.now() ms",
+  "token_count": "generated IDs excluding EOS"
+}

@@ -26,12 +26,15 @@
 
 - [ ] Kiểm tra credit và điều kiện thanh toán Modal. Giới hạn số lượt, thời gian và số container để tránh chi ngoài credit. Tính cả lượt thử và chạy lại.
 - [ ] Triển khai API bằng Python, FastAPI và ONNX Runtime trên Modal, dự kiến dùng NVIDIA T4. Kiểm tra CUDA thực sự chạy model q4, ghi các phép toán chạy trên CPU và đánh dấu lần khởi động container.
-- [ ] Triển khai streaming SSE trong `src/cloud/`. Lưu phản hồi gốc và thời điểm nhận từng phần. Giữ API key ngoài trình duyệt, log, Git và ZIP.
-- [ ] Viết `npm run measure -- --replay` để tính lại số liệu từ log mà không cần API key hoặc phát sinh phí.
-- [ ] Kiểm tra cách đếm token và trạng thái cache phía local. Theo dõi chi phí và lỗi API khi chạy benchmark.
-- [ ] Viết `README.md` hướng dẫn clone, cấu hình endpoint Modal, chạy phép đo và replay ngoại tuyến.
+- [x] Triển khai [streaming SSE](src/cloud/stream.mjs) trong `src/cloud/`. Lưu phản hồi gốc và thời điểm nhận từng phần. Giữ API key ngoài trình duyệt, log, Git và ZIP.
+- [x] Viết `npm run measure -- --replay` để tính lại số liệu từ [log thử trên laptop](results/loopback-2026-12-21T14-17-19.610Z-e9485a70) mà không cần API key hoặc phát sinh phí.
+- [x] Kiểm tra cách đếm token và trạng thái cache phía local.
+- [ ] Theo dõi chi phí và lỗi API khi chạy benchmark.
+- [x] Viết [README.md](README.md) hướng dẫn clone, cấu hình endpoint Modal, chạy phép đo thử và replay ngoại tuyến.
 - [ ] Viết phần đối chứng, chi phí và giới hạn do mạng, máy chủ hoặc khác biệt model. Trình bày câu hỏi nghiên cứu và các biến giữ cố định.
 - [ ] Ghép `slides.pdf` và video có đủ 3 người trình bày, tối đa 8 phút. Ghi link vào `TALK.md` và kiểm tra quyền xem bằng cửa sổ riêng tư.
+
+Đã chuẩn bị [API](src/cloud/modal_app.py), [cách kiểm soát chi phí](docs/modal.md), [phần báo cáo](REPORT.md), [slide](docs/nhat-dat.pdf), [lời thoại và cách ghép](docs/trinh-bay.md). Đã [đối chiếu hai prompt](test/cloud.test.mjs) với log WebGPU của Bảo An và kiểm tra trạng thái cache trong [báo cáo](REPORT.md). Chưa triển khai Modal hay đo A/B chính thức.
 
 ## Gia An · Benchmark và phân tích
 

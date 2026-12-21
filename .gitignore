@@ -6,3 +6,8 @@ dist/
 !.env.example
 /public/models/
 /public/ort/
+__pycache__/
+.venv/
+*.pyc
+.modal.toml
+*.onnx

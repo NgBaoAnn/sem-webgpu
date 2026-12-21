@@ -1,0 +1,4 @@
+[
+  {"id": "trial-1", "prompt": "Reply with just the name of the capital of Japan."},
+  {"id": "trial-2", "prompt": "Write only the first five positive integers separated by spaces."}
+]

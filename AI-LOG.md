@@ -1,7 +1,21 @@
-# Nhật ký AI · WebGPU
+# Nhật ký AI · WebGPU và Modal
 
 ## Bảo An · Codex
 
 - Công việc hỗ trợ gồm cấu hình Transformers.js, tải và kiểm tra trọng số Qwen q4, demo, probe Chrome và kiểm thử phép đo.
 - Changed — Khi đề xuất model, Codex đưa ví dụ gọi pipeline chỉ trả văn bản cuối. Đối chiếu với yêu cầu TTFT cho thấy thiếu timestamp. Bản triển khai ghi ID tại token callback, tách callback hiển thị chữ.
 - Lỗi đã kiểm chứng — Codex tắt tải từ xa nhưng quên bật `env.allowLocalModels` trên trình duyệt. Chrome báo lỗi đọc `tokenizer_class` dù máy chủ trả HTTP 200 cho tokenizer_config.json. Sau khi bật cờ này, chạy lại với prompt “test” đã trả đúng chat template Qwen gồm các vai system, user và assistant.
+
+## Nhật Đạt, 21/12/2026
+
+**Công cụ và phạm vi.** OpenAI Codex hỗ trợ đọc đề, viết API FastAPI và phần cấu hình Modal, kiểm tra CUDA, lưu SSE, replay, kiểm thử, viết báo cáo, slide và công cụ ghép. Các lượt inference thử dùng chính Qwen2.5-0.5B-Instruct q4 trên GPU laptop.
+
+**Changed.** Bản đầu của Codex trong `summarize` tin vào trường `error` do client ghi. Khi thử một log có HTTP 500, không có trường `error` và vẫn có đủ meta, token, done, replay cho số đo hợp lệ. Lệnh `node --test --test-name-pattern="reject broken"` thất bại tại `assert.ok(result.error)`. Đã kiểm tra `raw.http` trước khi đọc sự kiện, loại mẫu lỗi và chạy lại [test hồi quy](test/cloud.test.mjs). Đây là log giả lập dành riêng cho kiểm thử.
+
+**Changed.** Bản đầu chỉ lưu mã Git HEAD. Khi xem [environment.json](results/loopback-2026-12-21T14-17-19.610Z-e9485a70/environment.json), HEAD vẫn là commit kế hoạch chưa chứa mã chạy. Đã bổ sung cờ `dirty` cho lần thử và tự động kiểm tra trạng thái mã trong [các lần chạy tiếp theo](src/cloud/measure.mjs). Cần commit mã đo trước đợt chính thức.
+
+**Rejected.** Loại bỏ cách dùng nguyên mặc định của model. Khi đọc [generation_config.json](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/blob/main/generation_config.json) thấy lấy mẫu ngẫu nhiên và phạt lặp 1,1. [Cấu hình nhóm](src/cloud/model.json) đặt greedy và hệ số 1,0 để khớp argmax, giữ cả hai mã EOS. Đối chiếu [tokenizer JS](tools/check-tokenizer.mjs) với hai log Python cho thấy toàn bộ ID đầu vào khớp và giải mã đầu ra trùng văn bản gốc.
+
+**Lỗi đầu ra thực tế.** Với câu hỏi 2 + 2 trong [check-en](results/loopback-2026-12-21T14-17-19.610Z-e9485a70/raw/check-en.json), Qwen trả lời 3. Kiểm tra bằng phép cộng và chạy riêng bước đầu bằng ONNX trên CPU cũng thấy mô hình chọn ID 18. Giữ nguyên dữ liệu, không dùng nội dung sinh làm nguồn và không tính tốc độ từ một token. Chưa chạy trên Modal hay xác nhận cache WebGPU.
+
+**Changed khi tích hợp.** Công cụ đối chiếu đầu tiên của Codex dùng Transformers.js 3.8.1 và giả định kết quả áp dụng chat template là một mảng. Khi chạy với bản 4.3.2 trong package-lock của nhóm, kiểm thử báo nhận object chứa cả input_ids và attention_mask. Đã sửa để dùng đúng hai bước như [mã WebGPU](src/local/index.js), sau đó kiểm tra lại cả bốn prompt với 4.3.2. [Hai prompt chung](results/loopback-2026-12-21T14-27-59.116Z-ccc27de9/raw) có dãy ID đầu vào và đầu ra trùng log Chrome.

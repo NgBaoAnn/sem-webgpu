@@ -1,0 +1,26 @@
+{
+  "mode": "probe",
+  "rows": [
+    {
+      "id": "check-vi",
+      "deployment": "loopback",
+      "tokens": 97,
+      "ttft_ms": 220.05299999999997,
+      "tokens_s": 53.56055804968601,
+      "cold_start": true,
+      "container": "d079e3bd03ef4cc09b8272a1446621ed",
+      "slot": 1
+    },
+    {
+      "id": "check-en",
+      "deployment": "loopback",
+      "tokens": 1,
+      "ttft_ms": 52.91179999999986,
+      "tokens_s": null,
+      "cold_start": false,
+      "container": "d079e3bd03ef4cc09b8272a1446621ed",
+      "slot": 2,
+      "speed_unavailable": "single_token"
+    }
+  ]
+}
