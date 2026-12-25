@@ -22,9 +22,18 @@ npm test
 
 Replay đọc mốc thời gian và phản hồi gốc trong `raw/`, tính lại toàn bộ rồi so với `summary.json` và `chart.svg`. Lệnh in `Replay matches ...` cho từng phiên và trả mã khác 0 nếu có sai lệch. Thêm đường dẫn sau `--replay` để chọn một phiên. Khi không có tham số, `npm run measure` cũng chạy replay. Nếu PowerShell chặn script, thay `npm` bằng `npm.cmd`. [.gitattributes](.gitattributes) giữ ký tự xuống dòng LF trên Windows để biểu đồ khớp từng byte.
 
+### Đối chiếu hai phiên A/B và phiên Intel
+
+Chạy `npm run evidence` từ thư mục gốc. Lệnh chạy lại phép tính từ log gốc, kiểm tra từng `summary.json` và `chart.svg`, rồi in [bảng đối chiếu](results/laptop-comparison.json). Không cần cài thêm gói. `npm test` kiểm tra kết quả với tệp đã lưu.
+
+- `comparison` đối chiếu bốn trung vị của phiên đo lại với min–max phiên chính trước khi làm tròn. TTFT của A thấp hơn cận dưới 0,11 ms. Khoảng 5 vòng mô tả một phiên, không bảo đảm mọi lần đo mới đều nằm trong đó.
+- `main` và `repeat` ghi riêng hai phiên. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa hai phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
+- `send_to_last_content_ms` tính từ gửi đến token nội dung cuối. `p03_to_p10_*` chỉ dùng tám prompt cuối mỗi vòng để kiểm tra ảnh hưởng của hai prompt đầu. Cả hai phép tính lấy trung vị theo vòng rồi lấy trung vị và min–max qua năm vòng. Bảng chính vẫn dùng đủ 10 prompt.
+- `intel.B` so tốc độ từng vòng theo đồng hồ bên trong Chrome và đồng hồ Node. Hai mốc đo riêng cho phép kiểm tra liệu tốc độ đã giảm ngay trong Chrome hay chỉ giảm khi nhận qua Playwright.
+
 ## 2. Đo lại A và B (Windows, GPU NVIDIA)
 
-Cần Windows 11, GPU NVIDIA có khoảng 4 GB bộ nhớ, driver hỗ trợ CUDA 12, Google Chrome, CPython 3.12 x64 và khoảng 5 GB trống. Chạy trong PowerShell tại thư mục gốc của repo.
+Cần Windows 11, GPU NVIDIA có khoảng 4 GB bộ nhớ, driver tương thích GPU và CUDA, Google Chrome, CPython 3.12 x64 và khoảng 5 GB trống. Chạy trong PowerShell tại thư mục gốc của repo.
 
 ```powershell
 npm ci --ignore-scripts
@@ -32,6 +41,12 @@ py -3.12 -m venv "$env:TEMP/b1-qwen/env"
 $env:B1_PYTHON = "$env:TEMP/b1-qwen/env/Scripts/python.exe"
 & $env:B1_PYTHON -m pip install -r src/cloud/requirements-laptop.txt
 npm run measure -- --laptop
+```
+
+**Lưu ý về CUDA.** [Gói cài trên laptop](src/cloud/requirements-laptop.txt) ghim CUDA Runtime 12.4.127, còn [tài liệu ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) ghi CUDA 12.8 cho bản dựng 1.23.2. Nhóm giữ nguyên cấu hình đã đo. Log cũ không cho biết chính xác DLL được nạp. Nếu API không khởi động, kiểm tra thư viện trong môi trường Python trước khi so kết quả.
+
+```powershell
+& $env:B1_PYTHON -c "import onnxruntime as ort; ort.preload_dlls(directory=''); ort.print_debug_info()"
 ```
 
 Nếu không có `py`, thay bằng đường dẫn đầy đủ tới `python.exe` của bản 3.12. Khi mở terminal mới, chỉ cần đặt lại `B1_PYTHON` rồi chạy dòng cuối.

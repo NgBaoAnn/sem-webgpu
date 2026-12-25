@@ -105,7 +105,7 @@ export async function runBenchmark(mode) {
   if (!summary.complete) process.exitCode = 1;
 }
 
-export async function replayBenchmark(dir, env) {
+export async function verifyBenchmark(dir, env) {
   if (!equal(env.protocol, protocol) || !["ab", "laptop", "local"].includes(env.mode)) throw Error("Protocol mismatch");
   const plan = schedule(env);
   let state = plan.next();
@@ -118,6 +118,11 @@ export async function replayBenchmark(dir, env) {
   // JSON drops absent optional fields.
   if (!equal(JSON.parse(JSON.stringify(summary)), await read(join(dir, "summary.json"))) ||
       chart(summary) !== await readFile(join(dir, "chart.svg"), "utf8")) throw Error("Replay differs: " + dir);
+  return summary;
+}
+
+export async function replayBenchmark(dir, env) {
+  const summary = await verifyBenchmark(dir, env);
   console.log("replay", dir);
   displaySummary(summary);
   console.log("Replay matches summary.json and chart.svg");

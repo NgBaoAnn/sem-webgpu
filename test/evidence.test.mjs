@@ -1,5 +1,6 @@
 // Published results are fixed observations, not thresholds for new machines.
 import test from "node:test";
+import { execFileSync } from "node:child_process";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { events, isContent, summarize } from "../src/cloud/stream.mjs";
@@ -70,4 +71,17 @@ test("slide 3: recover the shared-engine trial TTFT range from its older SSE log
     return stats(values).median;
   });
   assert.deepEqual(stats(medians), read(dir + "/summary.json").results.A.headline.ttft_ms);
+});
+
+test("a raw replay reproduces the published sensitivity and latency comparisons", () => {
+  const output = execFileSync(process.execPath, ["scripts/evidence.mjs"], { encoding: "utf8" });
+  const evidence = JSON.parse(output);
+  assert.deepEqual(evidence, read("results/laptop-comparison.json"));
+  for (const { A, B } of [evidence.main, evidence.repeat]) {
+    assert.ok(A.p03_to_p10_ttft_ms.max < B.p03_to_p10_ttft_ms.min);
+    assert.ok(A.p03_to_p10_tokens_s.min > B.p03_to_p10_tokens_s.max);
+    assert.ok(A.send_to_last_content_ms.max < B.send_to_last_content_ms.min);
+  }
+  const { browser_tokens_s_by_round, node_tokens_s_by_round } = evidence.intel.B;
+  assert.deepEqual(browser_tokens_s_by_round, node_tokens_s_by_round);
 });
