@@ -19,7 +19,6 @@ const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 // Open one engine at a time for a round and record what it costs to hold it.
 function laptopEngines(env, memory, openBrowser) {
   let key, engine;
-  env.chrome_args = ["--force_high_performance_gpu"];
   env.loads = { A: [], B: [] };
   async function close() {
     if (!engine) return;
@@ -35,7 +34,9 @@ function laptopEngines(env, memory, openBrowser) {
     if (key !== arm + round) {
       await close();
       const samples = [], info = {}, vram_baseline_mb = vram();
-      const opened = arm === "A" ? await startServer(samples, info) : await openBrowser(info, samples, env.chrome_args);
+      const opened = arm === "A" ? await startServer(samples, info) :
+        // Chrome on Windows ignores powerPreference and would use the integrated GPU.
+        await openBrowser(info, samples, ["--force_high_performance_gpu"]);
       const entry = { round, seconds: info.load.seconds, vram_baseline_mb, ...(arm === "B" && { load: info.load }) };
       engine = { ...opened, entry, samples, arm, round };
       if (arm === "B" && info.load.vendor !== "nvidia") throw Error("Chrome did not select the NVIDIA GPU used by arm A");

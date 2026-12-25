@@ -13,7 +13,9 @@ export async function openBrowser(env, memory, args = []) {
   }
   try {
     await server.listen();
-    browser = await chromium.launch({ channel: "chrome", headless: false, args });
+    // Everything is served from 127.0.0.1. Windows proxy detection can stall even loopback pages.
+    env.chrome_args = ["--no-proxy-server", ...args];
+    browser = await chromium.launch({ channel: "chrome", headless: false, args: env.chrome_args });
     env.browser = browser.version();
     const page = await browser.newPage();
     await page.addInitScript(() => {
