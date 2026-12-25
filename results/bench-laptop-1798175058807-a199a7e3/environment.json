@@ -1,0 +1,216 @@
+{
+  "kind": "benchmark",
+  "runId": "bench-laptop-1798175058807-a199a7e3",
+  "mode": "laptop",
+  "protocol": {
+    "spec": {
+      "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+      "dtype": "q4",
+      "sha256": {
+        "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+        "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+        "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+        "onnx/model_q4.onnx": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+      },
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1,
+        "max_new_tokens": 128,
+        "eos_token_id": [
+          151645,
+          151643
+        ]
+      }
+    },
+    "probes": [
+      {
+        "id": "trial-1",
+        "prompt": "Reply with just the name of the capital of Japan."
+      },
+      {
+        "id": "trial-2",
+        "prompt": "Write only the first five positive integers separated by spaces."
+      }
+    ],
+    "prompts": [
+      {
+        "id": "p01",
+        "prompt": "In two short sentences, explain why a browser caches images."
+      },
+      {
+        "id": "p02",
+        "prompt": "Giải thích bằng hai câu ngắn vì sao trang web cần văn bản thay thế cho hình ảnh."
+      },
+      {
+        "id": "p03",
+        "prompt": "Translate into Vietnamese: The browser downloads the model once and keeps it in memory for later requests."
+      },
+      {
+        "id": "p04",
+        "prompt": "Translate into English: Sau khi tải trang, người dùng có thể tìm kiếm và sắp xếp danh sách sản phẩm."
+      },
+      {
+        "id": "p05",
+        "prompt": "List four ways to reduce the size of a web page. Use one short line per item."
+      },
+      {
+        "id": "p06",
+        "prompt": "Liệt kê ba bước kiểm tra khi một trang web tải chậm. Viết mỗi bước trên một dòng."
+      },
+      {
+        "id": "p07",
+        "prompt": "Return only a JSON object with the keys city, country and currency for Tokyo."
+      },
+      {
+        "id": "p08",
+        "prompt": "Viết một hàm JavaScript tên double nhận mảng số và trả về mảng có từng phần tử gấp đôi. Chỉ viết mã."
+      },
+      {
+        "id": "p09",
+        "prompt": "Summarize in one sentence: The app saves drafts on the device. It uploads them when the connection returns. Users can edit drafts offline."
+      },
+      {
+        "id": "p10",
+        "prompt": "Viết một thông báo ngắn gồm hai câu cho người dùng biết kết nối đã mất và dữ liệu sẽ được đồng bộ khi có mạng."
+      }
+    ],
+    "rounds": 5,
+    "warmups": 2
+  },
+  "started": "2026-12-25T05:04:18.807Z",
+  "node": "v22.20.0",
+  "os": "win32",
+  "release": "10.0.26300",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "ram_bytes": 8301043712,
+  "transformers": "4.3.2",
+  "clock": "Node performance.now() ms, fetch (A) or Playwright (B) send to content ID receipt",
+  "token_count": "generated IDs excluding special tokens",
+  "commit": "a7770dbcb4e8a03e579e63d3e2cf8111bc80be83",
+  "dirty": false,
+  "power": "AC Online, Power Scheme GUID: 85d583c5-cf2e-4197-80fd-3789a227a72c  (Legion Balance Mode )",
+  "loads": {
+    "A": [
+      {
+        "round": 1,
+        "seconds": 7.82799999999952,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2520.776704
+      },
+      {
+        "round": 2,
+        "seconds": 4.75,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2518.679552
+      },
+      {
+        "round": 3,
+        "seconds": 4.639999999999418,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2518.679552
+      },
+      {
+        "round": 4,
+        "seconds": 4.71900000000096,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2520.776704
+      },
+      {
+        "round": 5,
+        "seconds": 3.938000000000102,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2283.798528
+      }
+    ],
+    "B": [
+      {
+        "round": 1,
+        "seconds": 16.013900000000373,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 16.013900000000373,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1771.044864
+      },
+      {
+        "round": 2,
+        "seconds": 14.545700000001117,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 14.545700000001117,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1772.09344
+      },
+      {
+        "round": 3,
+        "seconds": 14.830699999999254,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 14.830699999999254,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1772.09344
+      },
+      {
+        "round": 4,
+        "seconds": 14.1,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 14.1,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1772.09344
+      },
+      {
+        "round": 5,
+        "seconds": 15.85610000000149,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 15.85610000000149,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1772.09344
+      }
+    ]
+  },
+  "memory_method": "process RSS sum via WorkingSet64, decimal MB, 250 ms sleep",
+  "chrome_args": [
+    "--no-proxy-server",
+    "--force_high_performance_gpu"
+  ],
+  "browser": "159.0.8154.113",
+  "network": {
+    "effectiveType": "4g",
+    "rtt_ms": 100
+  }
+}

@@ -68,6 +68,7 @@ Mỗi phiên có thư mục riêng `results/bench-<chế độ>-<thời điểm>
 | [summary.json](results/bench-laptop-1798174435406-41811f21/summary.json) | `headline` là số chính. `prompts` và `rounds` dẫn tới tệp gốc. `loads` là chi phí nạp, `delta` là B − A, `same_output` là số cặp trùng đầu ra. |
 | [chart.svg](results/bench-laptop-1798174435406-41811f21/chart.svg) | Trung vị và min–max của từng prompt. |
 
+- [Phiên a199a7e3](results/bench-laptop-1798175058807-a199a7e3/summary.json) là lần đo lại từ bản clone mới, dùng để kiểm tra khả năng tái lập.
 - `results/trials/` giữ hai phiên thử trước khi chốt mã. Phiên `…54cf9107` nạp hai engine cùng lúc và là lý do nhóm đổi cách đo. Phiên `…cd707ee0` dùng cách đo hiện tại, có thể replay bằng đường dẫn.
 - `results/interrupted/` giữ các phiên bị dừng giữa chừng, không tham gia thống kê.
 - `results/loopback-*` và `results/local-probe-*` là các lượt kiểm tra ban đầu.

@@ -13,7 +13,7 @@ Bản tạm ngày 25/12/2026 theo [mẫu Classroom](https://classroom.google.com
 | Criterion | Max | I claim | Evidence |
 |---|---:|---:|---|
 | 1. Câu hỏi và đối chứng | 15 | 13 | [Câu hỏi, đơn vị và biến cố định](REPORT.md#câu-hỏi-và-đối-chứng). Cùng laptop, GPU, trọng số và prompt, 50/50 cặp trùng đầu ra trong [summary.json](results/bench-laptop-1798174435406-41811f21/summary.json). Hai bên vẫn khác bản ONNX Runtime. |
-| 2. Khả năng tái lập | 30 | 27 | [Một lệnh đo và replay](README.md), [log từng lượt](results/bench-laptop-1798174435406-41811f21/raw), 5 vòng có [trung vị và min–max](results/bench-laptop-1798174435406-41811f21/summary.json). Đo mới cần GPU NVIDIA. |
+| 2. Khả năng tái lập | 30 | 27 | [Một lệnh đo và replay](README.md), [log từng lượt](results/bench-laptop-1798174435406-41811f21/raw), 5 vòng có [trung vị và min–max](results/bench-laptop-1798174435406-41811f21/summary.json). [Đo lại từ clone mới](results/bench-laptop-1798175058807-a199a7e3/summary.json) có 3/4 số trong khoảng, số còn lại lệch 0,11 ms. Đo mới cần GPU NVIDIA. |
 | 3. Phát hiện và khuyến nghị | 20 | 19 | [Chênh lệch và chi phí](REPORT.md#kết-quả), [trường hợp không nên dùng](REPORT.md#khuyến-nghị), [giới hạn](REPORT.md#giới-hạn). |
 | 4. Thuyết trình | 15 | 0 | Có [slide](slides.pdf) và [lời thoại](docs/trinh-bay.md), chưa có bản ghi. |
 | 5. Nguồn và độ chính xác | 10 | 9 | [Nguồn chính thức và ngày đọc](REPORT.md#nguồn), [phiên bản khi chạy](results/bench-laptop-1798174435406-41811f21/environment.json). |

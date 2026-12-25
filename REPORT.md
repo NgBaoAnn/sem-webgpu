@@ -37,6 +37,8 @@ Số chính là trung vị của 5 vòng, trong ngoặc là min–max. Với TTF
 
 WebGPU chậm hơn ở cả hai chỉ số, và khoảng min–max của hai bên không chồng nhau. Khoảng RSS có chồng nhau, nên chưa kết luận được bên nào tốn RAM hơn. WebGPU chiếm ít bộ nhớ GPU hơn. [Biểu đồ theo prompt](results/bench-laptop-1798174435406-41811f21/chart.svg) cho thấy B cần nhiều thời gian hơn ở hai prompt đầu mỗi vòng, dù đã làm nóng: trung vị p01 là 184,01 ms, còn p05 là 77,35 ms. Nhóm chưa xác định nguyên nhân và giữ nguyên các mẫu này.
 
+**Đo lại từ bản clone mới** trên cùng máy, theo README, cho [phiên thứ hai](results/bench-laptop-1798175058807-a199a7e3/summary.json): A 47,35 ms và 64,70 token/s, B 93,66 ms và 32,85 token/s, vẫn 50/50 cặp trùng đầu ra. Ba trong bốn số nằm trong khoảng ở bảng trên. TTFT của A thấp hơn cận dưới 0,11 ms, nên khoảng 5 vòng của một phiên hơi hẹp hơn dao động thật giữa các phiên. Kết luận không đổi.
+
 **Chrome không tự dùng GPU mạnh.** Trên laptop Windows có hai GPU, Chrome bỏ qua `powerPreference` và thường chọn GPU tích hợp ([Chrome](https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips)). Phép so sánh trên phải mở Chrome với `--force_high_performance_gpu`. [Phiên riêng với lựa chọn mặc định](results/bench-local-1798173918476-d5567473/summary.json) chạy trên Intel gen-12lp, đủ 50 lượt, cho TTFT **227,26 ms** [214,78–303,24] và **16,08 token/s** [8,40–16,73]. Hai vòng cuối chỉ còn 8,40 và 8,99 token/s, chưa rõ nguyên nhân. Người dùng bình thường trên máy này sẽ gần với các số đó hơn.
 
 ## Khuyến nghị

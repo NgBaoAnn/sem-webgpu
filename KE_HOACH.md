@@ -18,7 +18,7 @@
 - [x] Đo thử thời gian nạp model từ localhost và mức tăng RSS của Chrome. Ghi công cụ, mức nền, phạm vi bộ nhớ và trạng thái cache.
 - [x] Đo lặp thời gian nạp mới 5 lần mỗi bên trong [phiên chính](results/bench-laptop-1798174435406-41811f21/summary.json).
 - [ ] Xác định các phép toán WebGPU chuyển sang CPU.
-- [ ] Clone repo vào thư mục mới, làm theo README và tính tay một mẫu để kiểm tra kết quả.
+- [x] Clone repo vào thư mục mới, [đo lại theo README](results/bench-laptop-1798175058807-a199a7e3/summary.json) và tính tay một mẫu mỗi bên. Nhật Đạt đã làm trên laptop đo, Bảo An nên kiểm tra replay trên máy khác.
 - [x] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng × 10 prompt cho mỗi phương án trên laptop của Nhật Đạt, xem [log](results/bench-laptop-1798174435406-41811f21/raw).
 - [x] Viết phần môi trường đo local trong `REPORT.md`.
 - [ ] Quay và trình bày demo WebGPU, log, thời gian tải và bộ nhớ.
