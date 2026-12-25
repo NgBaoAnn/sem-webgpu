@@ -7,7 +7,7 @@ import os from "node:os";
 import { setTimeout as sleep } from "node:timers/promises";
 import { capture, connection } from "../cloud/stream.mjs";
 import { protocol, schedule } from "./protocol.mjs";
-import { vram } from "./memory.mjs";
+import { vram, watchGpu } from "./memory.mjs";
 import { startServer } from "./server.mjs";
 import { analyze, chart, displaySummary } from "./analysis.mjs";
 import pkg from "../../package.json" with { type: "json" };
@@ -23,7 +23,10 @@ function laptopEngines(env, memory, openBrowser) {
   async function close() {
     if (!engine) return;
     engine.entry.vram_mb = vram();
-    const { samples, arm, round } = engine;
+    const { samples, arm, round, gpu } = engine;
+    gpu.stop();
+    // Idle gaps would hide the clock the model actually ran at.
+    engine.entry.gpu = gpu.samples.filter(s => engine.busy.some(([from, to]) => s.ms >= from && s.ms <= to));
     await engine.close();
     memory.push(...samples.map(s => ({ arm, round, ...s })));
     engine = null;
@@ -38,7 +41,7 @@ function laptopEngines(env, memory, openBrowser) {
         // Chrome on Windows ignores powerPreference and would use the integrated GPU.
         await openBrowser(info, samples, ["--force_high_performance_gpu"]);
       const entry = { round, seconds: info.load.seconds, vram_baseline_mb, ...(arm === "B" && { load: info.load }) };
-      engine = { ...opened, entry, samples, arm, round };
+      engine = { ...opened, entry, samples, arm, round, busy: [], gpu: watchGpu() };
       if (arm === "B" && info.load.vendor !== "nvidia") throw Error("Chrome did not select the NVIDIA GPU used by arm A");
       const { load, ...rest } = info;
       Object.assign(env, rest);
@@ -46,7 +49,9 @@ function laptopEngines(env, memory, openBrowser) {
       key = arm + round;
       console.log("round", round, arm, "load (s)", entry.seconds.toFixed(2));
     }
-    return engine.run(task);
+    const from = performance.now(), raw = await engine.run(task);
+    if (task.phase === "measure") engine.busy.push([from, performance.now()]);
+    return raw;
   }
   return { run, close };
 }
