@@ -44,15 +44,18 @@
 - [x] Kiểm tra replay không cần key, đối chiếu với kết quả gốc của các phiên hiện có.
 - [x] Kiểm tra đủ 50 lượt hợp lệ mỗi bên trong cùng phiên A/B và ghi lý do chạy lại các mẫu lỗi.
 - [x] Tính trung vị và min–max của 5 vòng cho từng prompt. Tạo biểu đồ và `results/<run_id>/summary.json`. Chọn số liệu chính từ trung vị của 10 prompt mỗi vòng rồi tổng hợp trung vị và min–max qua 5 vòng.
-- [ ] Đọc lại và duyệt phần chênh lệch, chi phí, giới hạn và trường hợp nên hoặc không nên dùng WebGPU. Ghép `REPORT.md` tối đa 3 trang, đặt link repo ở dòng đầu.
+- [x] Đọc lại và duyệt phần chênh lệch, chi phí, giới hạn và trường hợp nên hoặc không nên dùng WebGPU. Ghép `REPORT.md` tối đa 3 trang, đặt link repo ở dòng đầu.
 - [x] Lập [bảng tự chấm](SELF_ASSESSMENT_REPORT.md) theo mẫu Classroom với điểm và bằng chứng cho cả 6 tiêu chí, tổng điểm và phần chưa làm được.
+- [ ] Quay [phần trình bày trang 5–7](docs/trinh-bay.md#gia-an), khoảng 2 phút 30 giây.
 - [ ] Cập nhật điểm sau khi có bản ghi của cả nhóm.
+
+Ngày 25/12, Gia An kiểm tra lại log trên macOS bằng `npm run measure -- --replay` và [kiểm thử đối chiếu](test/evidence.test.mjs). Cả phiên chính và [phiên đo lại](results/bench-laptop-1798175058807-a199a7e3/summary.json) đều cho cùng chiều chênh lệch ở 50/50 cặp. Hai phiên CUDA do Nhật Đạt chạy trên Windows.
 
 Đã có [10 prompt](data/prompts.json), [bộ đo và replay](src/benchmark/run.mjs), [kiểm thử](test/benchmark.test.mjs), [50 mẫu WebGPU riêng](results/bench-local-1797877450073-e49e4ebd/summary.json) và [biểu đồ](results/bench-local-1797877450073-e49e4ebd/chart.svg). Phiên đo trước bị ngắt thủ công, giữ riêng trong `results/interrupted/`. Phiên trên M2 là dữ liệu tham khảo. Số chính nằm trong [phiên A/B](results/bench-laptop-1798174435406-41811f21/summary.json).
 
 ## Kiểm tra và nộp bài
 
-- [ ] Gia An đối chiếu từng số liệu trên slide và báo cáo với log trong `results/`.
+- [x] Gia An đối chiếu số liệu trên [slide](slides.pdf) và [báo cáo](REPORT.md) với log trong `results/`.
 - [ ] Nhật Đạt kiểm tra repo công khai, hướng dẫn chạy, link video và các file cần nộp.
 - [ ] Bảo An đóng gói repo gồm cả `.git`, đặt tên `MSSV1-MSSV2-MSSV3_tong.zip` theo MSSV tăng dần và tổng điểm tự chấm. Nộp trên Classroom bằng tài khoản sinh viên HCMUS và lưu xác nhận.
 

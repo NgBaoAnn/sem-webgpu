@@ -40,8 +40,18 @@
 
 **Công cụ và phạm vi.** OpenAI Codex hỗ trợ đọc rubric, xây bộ prompt, điều phối các lượt đo, kiểm tra replay, tính trung vị, vẽ biểu đồ, tổng hợp báo cáo và chuẩn bị slide.
 
-**Changed.** Bản đầu dùng `execFileSync("ps", ...)` để lấy RSS. Đọc lại [vòng lấy mẫu](src/benchmark/browser.mjs) cho thấy nó có thể chặn luồng Node đang ghi mốc nhận token. Đã chuyển sang `execFile` bất đồng bộ. Phiên đầu dừng thủ công sau 28 lượt đo, giữ trong [thư mục riêng](results/interrupted/bench-local-1797867259349-a5759f18). Phiên sau chạy lại từ đầu, không nối hai phiên hay chọn vòng nhanh hơn.
+**Changed.** Bản đầu dùng `execFileSync("ps", ...)` để lấy RSS. Đọc lại [vòng lấy mẫu](src/benchmark/memory.mjs) cho thấy nó có thể chặn luồng Node đang ghi mốc nhận token. Đã chuyển sang `execFile` bất đồng bộ. Phiên đầu dừng thủ công sau 28 lượt đo, giữ trong [thư mục riêng](results/interrupted/bench-local-1797867259349-a5759f18). Phiên sau chạy lại từ đầu, không nối hai phiên hay chọn vòng nhanh hơn.
 
 **Lỗi và cách phát hiện.** Khi chạy `node --test test/benchmark.test.mjs`, 4/5 test mới thất bại. Test sai ID trả về `invalid_callback` trước khi tới bước so ID. Mã giả lập của Codex dùng `Number(id.slice(1))` cho cả `trial-1`, tạo NaN ở timestamp. Chỉ chuyển hậu tố số cho p01–p10 trong vòng đo, giữ nguyên kiểm tra timestamp của bộ đo. Cả 5 test sau đó đều qua. Hai test bổ sung kiểm tra hết hạn mức và replay A/B. Test replay dùng thư mục tạm tự dọn sau khi chạy, không đưa dữ liệu giả lập vào results/.
 
 **Rejected.** Không dùng tốc độ API 127.0.0.1 trên RTX 3050 Ti làm số A của Modal. Đối chiếu trường deployment, hệ điều hành và GPU trong log cho thấy đó là phép kiểm tra trên máy khác. Chỉ dùng hai prompt chung để kiểm tra ID và cách đếm.
+
+## Gia An (bingsu), 25/12/2026
+
+**Công cụ và phạm vi.** OpenAI Codex hỗ trợ replay trên macOS, tính lại từ log SSE và WebGPU bằng Python, đối chiếu báo cáo, slide và lời thoại với hai phiên A/B, phiên Intel và phiên thử nạp đồng thời hai engine.
+
+**Lỗi và cách phát hiện.** Bản báo cáo cũ gán toàn bộ 1,81 ms chênh lệch TTFT cho chiều Chrome gửi về Node. Đối chiếu mốc gửi lệnh ở Node với thời gian đo bên trong Chrome cho thấy hai khoảng bắt đầu ở các điểm khác nhau. Đã ghi rõ chênh lệch bao gồm cả hai chiều.
+
+**Changed.** Bổ sung [kiểm thử](test/evidence.test.mjs) ghép đúng vòng và prompt của hai phiên A/B, kiểm tra mẫu nhận nhiều token cùng lúc và tính lại khoảng TTFT của phiên thử trên slide 3. Ghi rõ 786 MB được truyền từ localhost trong lúc nạp model.
+
+**Rejected.** Không loại [p08 vòng 2](results/bench-laptop-1798174435406-41811f21/raw/046-measure-2-A-p08.json) chỉ vì có hai ID nhận cùng lúc. Giải mã log SSE cho thấy cả hai nằm giữa luồng, tách biệt với token đầu và cuối dùng để tính tốc độ.
