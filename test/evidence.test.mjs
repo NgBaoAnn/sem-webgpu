@@ -82,6 +82,9 @@ test("a raw replay reproduces the published sensitivity and latency comparisons"
     assert.ok(A.p03_to_p10_tokens_s.min > B.p03_to_p10_tokens_s.max);
     assert.ok(A.send_to_last_content_ms.max < B.send_to_last_content_ms.min);
   }
+  // First-token direction holds everywhere. Throughput direction does not, and the report says so.
+  assert.deepEqual(evidence.sessions.map(s => s.webgpu_later_first_token), [50, 50, 50, 50]);
+  assert.deepEqual(evidence.sessions.map(s => s.webgpu_slower_tokens), [50, 50, 5, 50]);
   const { browser_tokens_s_by_round, node_tokens_s_by_round } = evidence.intel.B;
   assert.deepEqual(browser_tokens_s_by_round, node_tokens_s_by_round);
 });

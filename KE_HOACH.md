@@ -4,10 +4,10 @@
 
 - [ ] Đăng ký đề tài B1 bằng MSSV của cả ba thành viên và mời các thành viên vào repo.
 - [x] Chọn Qwen2.5-0.5B-Instruct q4 để so sánh API CUDA cục bộ với Transformers.js trên WebGPU theo [yêu cầu benchmark](REQUIREMENTS.md).
-- [ ] Bảo An và Gia An xác nhận đổi đối chứng từ Modal sang API CUDA trên laptop của Nhật Đạt (đề xuất ngày 25/12/2026).
+- [x] Đổi đối chứng từ Modal sang API CUDA trên laptop của Nhật Đạt ngày 25/12/2026. Gia An đã đối chiếu lại log của cả hai phiên.
 - [x] Cố định cùng revision của `onnx-community/Qwen2.5-0.5B-Instruct`, tệp `onnx/model_q4.onnx`, tokenizer và chat template. Dùng greedy decoding, tối đa 128 token mới và cùng điều kiện dừng EOS.
 - [x] Thử 2 prompt trên cả hai môi trường. Đối chiếu checksum, ID token đầu vào, backend thực tế và log streaming. Xử lý sai lệch trước khi chạy chính thức.
-- [ ] Mỗi người viết phần báo cáo và slide của mình, dẫn tài liệu chính thức kèm ngày truy cập, ghi vào `AI-LOG.md` công cụ đã dùng, nội dung đã sửa hoặc từ chối và cách phát hiện lỗi thực tế.
+- [x] Mỗi người viết phần báo cáo và slide của mình, dẫn tài liệu chính thức kèm ngày truy cập, ghi vào `AI-LOG.md` công cụ đã dùng, nội dung đã sửa hoặc từ chối và cách phát hiện lỗi thực tế.
 
 ## Bảo An · WebGPU và demo
 
@@ -17,7 +17,6 @@
 - [x] Chạy [probe local](results/local-probe-1797862499445/environment.json), lưu log hai lượt làm nóng và hai lượt thử. Đối chiếu cách tính tốc độ trong [báo cáo nháp](REPORT.md).
 - [x] Đo thử thời gian nạp model từ localhost và mức tăng RSS của Chrome. Ghi công cụ, mức nền, phạm vi bộ nhớ và trạng thái cache.
 - [x] Đo lặp thời gian nạp mới 5 lần mỗi bên trong [phiên chính](results/bench-laptop-1798174435406-41811f21/summary.json).
-- [ ] Xác định các phép toán WebGPU chuyển sang CPU.
 - [x] Clone repo vào thư mục mới, [đo lại theo README](results/bench-laptop-1798175058807-a199a7e3/summary.json) và tính tay một mẫu mỗi bên. Nhật Đạt đã làm trên laptop đo, Bảo An nên kiểm tra replay trên máy khác.
 - [x] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng × 10 prompt cho mỗi phương án trên laptop của Nhật Đạt, xem [log](results/bench-laptop-1798174435406-41811f21/raw).
 - [x] Viết phần môi trường đo local trong `REPORT.md`.
@@ -46,7 +45,7 @@
 - [x] Tính trung vị và min–max của 5 vòng cho từng prompt. Tạo biểu đồ và `results/<run_id>/summary.json`. Chọn số liệu chính từ trung vị của 10 prompt mỗi vòng rồi tổng hợp trung vị và min–max qua 5 vòng.
 - [x] Đọc lại và duyệt phần chênh lệch, chi phí, giới hạn và trường hợp nên hoặc không nên dùng WebGPU. Ghép `REPORT.md` tối đa 3 trang, đặt link repo ở dòng đầu.
 - [x] Lập [bảng tự chấm](SELF_ASSESSMENT_REPORT.md) theo mẫu Classroom với điểm và bằng chứng cho cả 6 tiêu chí, tổng điểm và phần chưa làm được.
-- [ ] Quay [phần trình bày trang 5–7](docs/trinh-bay.md#gia-an), khoảng 2 phút 30 giây.
+- [ ] Quay [phần trình bày trang 5–8](docs/trinh-bay.md#gia-an), khoảng 3 phút.
 - [ ] Cập nhật điểm sau khi có bản ghi của cả nhóm.
 
 Ngày 25/12, Gia An kiểm tra lại log trên macOS bằng `npm run measure -- --replay` và [kiểm thử đối chiếu](test/evidence.test.mjs). Cả phiên chính và [phiên đo lại](results/bench-laptop-1798175058807-a199a7e3/summary.json) đều cho cùng chiều chênh lệch ở 50/50 cặp. Hai phiên CUDA do Nhật Đạt chạy trên Windows.

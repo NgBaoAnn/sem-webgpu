@@ -42,7 +42,9 @@ export function analyze(env, { rows, failure }, memory) {
       return mb.length > 1 ? Math.max(...mb) - mb[0] : null;
     });
     return [arm, { seconds: stats(runs.map(r => r.seconds)), rss_delta_mb: stats(rssDelta),
-      vram_delta_mb: stats(runs.map(r => r.vram_mb - r.vram_baseline_mb)) }];
+      vram_delta_mb: stats(runs.map(r => r.vram_mb - r.vram_baseline_mb)),
+      // Median clock per round while requests ran. Sessions before this field was added omit it.
+      ...(runs.every(r => r.gpu) && { sm_mhz: stats(runs.map(r => stats(r.gpu.map(g => g.sm_mhz)).median)) }) }];
   }));
   const compared = rows.filter(r => "same_output" in r);
   const same_output = compared.length ? { same: compared.filter(r => r.same_output).length, pairs: compared.length } : undefined;
@@ -62,7 +64,7 @@ export function displaySummary(summary) {
   console.table(lines);
   console.log("load", summary.load, "RSS", summary.rss, "B - A", summary.delta);
   for (const [arm, l] of Object.entries(summary.loads ?? {})) {
-    console.log(arm, "load (s)", format(l.seconds), "RSS + (MB)", format(l.rss_delta_mb), "VRAM + (MB)", format(l.vram_delta_mb), "n", l.seconds.n);
+    console.log(arm, "load (s)", format(l.seconds), "RSS + (MB)", format(l.rss_delta_mb), "VRAM + (MB)", format(l.vram_delta_mb), ...(l.sm_mhz ? ["GPU MHz", format(l.sm_mhz)] : []), "n", l.seconds.n);
   }
   if (summary.same_output) console.log("identical output IDs", summary.same_output);
   console.log(summary.mode, summary.complete ? "complete" : "incomplete", summary.failure ?? "");

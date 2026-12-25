@@ -7,6 +7,8 @@ Nhóm so sánh thời gian chờ token đầu tiên (TTFT, ms) và tốc độ s
 | TTFT, trung vị [min–max] của 5 vòng (ms) | 47,78 [47,46–48,45] | 89,09 [87,32–99,63] |
 | Tốc độ, trung vị [min–max] của 5 vòng (token/s) | 60,06 [57,37–64,77] | 32,05 [31,54–39,41] |
 
+**Xung GPU của laptop tự thay đổi, nên số tuyệt đối đổi theo phiên.** Qua [bốn phiên](results/laptop-comparison.json) trên cùng máy, WebGPU chờ token đầu lâu hơn ở 200/200 cặp, nhưng chỉ sinh chậm hơn ở 155/200 cặp. Xem [bảng bốn phiên](REPORT.md#kết-quả).
+
 Không cần tài khoản, khóa API hay trả phí.
 
 ## 1. Tính lại số liệu từ log (mọi máy)
@@ -27,7 +29,9 @@ Replay đọc mốc thời gian và phản hồi gốc trong `raw/`, tính lại
 Chạy `npm run evidence` từ thư mục gốc. Lệnh chạy lại phép tính từ log gốc, kiểm tra từng `summary.json` và `chart.svg`, rồi in [bảng đối chiếu](results/laptop-comparison.json). Không cần cài thêm gói. `npm test` kiểm tra kết quả với tệp đã lưu.
 
 - `comparison` đối chiếu bốn trung vị của phiên đo lại với min–max phiên chính trước khi làm tròn. TTFT của A thấp hơn cận dưới 0,11 ms. Khoảng 5 vòng mô tả một phiên, không bảo đảm mọi lần đo mới đều nằm trong đó.
+- `sessions` liệt kê bốn phiên A/B, số cặp WebGPU chậm hơn ở từng chỉ số và xung GPU nếu phiên có ghi.
 - `main` và `repeat` ghi riêng hai phiên. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa hai phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
+- `first_request_ttft_ms` là TTFT của lượt đầu tiên ngay sau mỗi lần nạp. Đây là lượt làm nóng, không nằm trong số chính. API đã chạy thử 2 token lúc khởi động nên lượt đầu của A không lạnh như B. `sha_and_cuda_check_s` là thời gian của khâu đó cùng kiểm tra SHA-256.
 - `send_to_last_content_ms` tính từ gửi đến token nội dung cuối. `p03_to_p10_*` chỉ dùng tám prompt cuối mỗi vòng để kiểm tra ảnh hưởng của hai prompt đầu. Cả hai phép tính lấy trung vị theo vòng rồi lấy trung vị và min–max qua năm vòng. Bảng chính vẫn dùng đủ 10 prompt.
 - `intel.B` so tốc độ từng vòng theo đồng hồ bên trong Chrome và đồng hồ Node. Hai mốc đo riêng cho phép kiểm tra liệu tốc độ đã giảm ngay trong Chrome hay chỉ giảm khi nhận qua Playwright.
 
@@ -43,7 +47,7 @@ $env:B1_PYTHON = "$env:TEMP/b1-qwen/env/Scripts/python.exe"
 npm run measure -- --laptop
 ```
 
-**Lưu ý về CUDA.** [Gói cài trên laptop](src/cloud/requirements-laptop.txt) ghim CUDA Runtime 12.4.127, còn [tài liệu ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) ghi CUDA 12.8 cho bản dựng 1.23.2. Nhóm giữ nguyên cấu hình đã đo. Log cũ không cho biết chính xác DLL được nạp. Nếu API không khởi động, kiểm tra thư viện trong môi trường Python trước khi so kết quả.
+**Lưu ý về CUDA.** [Gói cài trên laptop](src/cloud/requirements-laptop.txt) ghim CUDA Runtime 12.4.127. [Tài liệu ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) ghi CUDA 12.8 cho bản 1.23, nhưng [gói 1.23.2 tự báo](results/cuda-runtime.txt) được dựng với CUDA 12.2, và [PyPI](https://pypi.org/project/onnxruntime-gpu/1.23.2/) khai báo phụ thuộc `nvidia-cuda-runtime-cu12~=12.0`. Nếu API không khởi động, so thư viện trên máy với tệp đó bằng lệnh sau.
 
 ```powershell
 & $env:B1_PYTHON -c "import onnxruntime as ort; ort.preload_dlls(directory=''); ort.print_debug_info()"
@@ -56,7 +60,7 @@ Lần đầu, lệnh đo tải model khoảng 786 MB và kiểm tra SHA-256. Ph�
 - Mỗi vòng, từng bên chạy trong tiến trình mới, nạp model, làm nóng 2 lượt rồi đo 10 [prompt](data/prompts.json). Thứ tự là A–B ở vòng lẻ, B–A ở vòng chẵn. Hai engine không bao giờ cùng nằm trong bộ nhớ.
 - Bộ đo dừng nếu SHA-256, tham số sinh hoặc ID đầu vào khác nhau, nếu MatMulNBits không chạy trên CUDA, hoặc nếu Chrome không dùng GPU NVIDIA. Nó báo số cặp câu trả lời có ID đầu ra trùng nhau.
 - Chrome trên Windows thường chọn GPU tích hợp, nên bộ đo thêm `--force_high_performance_gpu` để hai bên dùng cùng GPU. Cờ `--no-proxy-server` tránh việc Chrome treo khi dò proxy cho trang tại 127.0.0.1.
-- Kết quả trên máy khác sẽ khác. Hãy so chiều và mức chênh lệch, đồng thời ghi lại GPU, driver và chế độ nguồn trong `environment.json`.
+- Bộ đo ghi mức hoạt động và xung GPU mỗi 500 ms, in trung vị ở cột `GPU MHz`. Khi so hai phiên, xem cột này trước. Kết quả trên máy khác sẽ khác.
 
 Kiểm tra riêng API, không mở Chrome: `& $env:B1_PYTHON -m src.cloud.smoke public/models/qwen`. Kiểm thử Python: `& $env:B1_PYTHON -m unittest discover -s test`.
 
@@ -83,14 +87,21 @@ Mỗi phiên có thư mục riêng `results/bench-<chế độ>-<thời điểm>
 | [summary.json](results/bench-laptop-1798174435406-41811f21/summary.json) | `headline` là số chính. `prompts` và `rounds` dẫn tới tệp gốc. `loads` là chi phí nạp, `delta` là B − A, `same_output` là số cặp trùng đầu ra. |
 | [chart.svg](results/bench-laptop-1798174435406-41811f21/chart.svg) | Trung vị và min–max của từng prompt. |
 
-- [Phiên a199a7e3](results/bench-laptop-1798175058807-a199a7e3/summary.json) là lần đo lại từ bản clone mới, dùng để kiểm tra khả năng tái lập.
+**Tính tay một mẫu.** Ở vòng 1, p01 có 45 token nội dung trên cả hai bên.
+
+- [A](results/bench-laptop-1798174435406-41811f21/raw/003-measure-1-A-p01.json) có TTFT = 12.058,89 − 12.010,55 = 48,34 ms. Tốc độ = 44 / 0,72857 = 60,39 token/s.
+- [B](results/bench-laptop-1798174435406-41811f21/raw/015-measure-1-B-p01.json) có TTFT = 47.952,88 − 47.821,29 = 131,59 ms. Tốc độ = 44 / 1,15976 = 37,94 token/s.
+
+Các thư mục khác trong `results/`:
+
+- [Phiên a199a7e3](results/bench-laptop-1798175058807-a199a7e3/summary.json) là lần đo lại từ bản clone mới, dùng để kiểm tra khả năng tái lập. Phiên [e8d2f703](results/bench-laptop-1798209829124-e8d2f703/summary.json) và [70326e45](results/bench-laptop-1798210728410-70326e45/summary.json) đo buổi tối, khi GPU chạy chậm hơn.
 - `results/trials/` giữ hai phiên thử trước khi chốt mã. Phiên `…54cf9107` nạp hai engine cùng lúc và là lý do nhóm đổi cách đo. Phiên `…cd707ee0` dùng cách đo hiện tại, có thể replay bằng đường dẫn.
 - `results/interrupted/` giữ các phiên bị dừng giữa chừng, không tham gia thống kê.
 - `results/loopback-*` và `results/local-probe-*` là các lượt kiểm tra ban đầu.
 
 ## Chạy demo WebGPU
 
-Dùng Node.js 22.19.0, 24 hoặc 26, npm, curl và Google Chrome có tăng tốc phần cứng. Chừa dung lượng cho dependencies và model q4 khoảng 786 MB. Chạy tại thư mục gốc của repo.
+Dùng Node.js từ 22.12, npm, curl và Google Chrome có tăng tốc phần cứng. Chừa dung lượng cho dependencies và model q4 khoảng 786 MB. Chạy tại thư mục gốc của repo.
 
 ```sh
 npm ci

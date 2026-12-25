@@ -1,12 +1,12 @@
 # Lời thoại và cách ghép video
 
-Dùng chung [slides.pdf](../slides.pdf), 7 trang. Tổng khoảng 7 phút, giới hạn 8 phút. Mỗi người nói một phần.
+Dùng chung [slides.pdf](../slides.pdf), 8 trang. Tổng khoảng 7 phút 30 giây, giới hạn 8 phút. Mỗi người nói một phần.
 
 | Người nói | Trang | Thời lượng |
 |---|---|---:|
 | Nhật Đạt | 1–3 và phần chạy lệnh | 2 phút 30 giây |
 | Bảo An | Demo WebGPU và trang 4 | 2 phút |
-| Gia An | 5–7 | 2 phút 30 giây |
+| Gia An | 5–8 | 3 phút |
 
 ## Nhật Đạt
 
@@ -26,21 +26,23 @@ npm run measure -- --replay results/bench-laptop-1798174435406-41811f21
 
 ## Bảo An
 
-**Demo.** Mở `npm run dev`, chạy một prompt, chỉ vào thời gian nạp, TTFT và tốc độ. Nói rõ đây là bản minh họa, số chính thức nằm trong log.
+**Demo.** Mở `npm run dev`. Lượt đầu sau khi nạp luôn chậm vài giây, nên **chạy một lượt nháp trước rồi mới quay lượt thứ hai**. Chỉ vào tên GPU ở góc phải, thời gian nạp, TTFT và tốc độ. Nói rõ đây là bản minh họa trên máy đang quay, số chính thức nằm trong log.
 
 **Trang 4.** “Có một điều dễ bỏ sót. Laptop này có hai GPU. Trang web xin GPU hiệu năng cao, nhưng Chrome trên Windows bỏ qua yêu cầu đó và dùng GPU Intel. Khi đó người dùng chờ khoảng 227 mili giây và chỉ nhận khoảng 16 token mỗi giây. Ép Chrome dùng card NVIDIA thì còn 89 mili giây và 32 token mỗi giây. Nếu không kiểm tra, nhóm đã so nhầm hai GPU khác nhau.”
 
 ## Gia An
 
-**Trang 5.** “Sau khi mô hình sẵn sàng, người dùng phải chờ bao lâu để thấy câu trả lời bắt đầu? Với API CUDA là gần 48 mili giây, còn với WebGPU là 89 mili giây. Như vậy thời gian chờ tăng khoảng 41 mili giây, tức 86,5 phần trăm. Sau token đầu tiên, tốc độ giảm từ khoảng 60 xuống 32 token mỗi giây, giảm 46,6 phần trăm.
+**Trang 5.** “Đây là phiên chính. Sau khi mô hình sẵn sàng, người dùng phải chờ bao lâu để thấy câu trả lời bắt đầu? Với API CUDA là gần 48 mili giây, còn với WebGPU là 89 mili giây. Như vậy thời gian chờ tăng khoảng 41 mili giây, tức 86,5 phần trăm. Sau token đầu tiên, tốc độ giảm từ khoảng 60 xuống 32 token mỗi giây, giảm 46,6 phần trăm.
 
-Mỗi vòng, nhóm lấy trung vị của 10 câu hỏi, rồi lấy trung vị của 5 vòng. Các khoảng bên dưới là giá trị nhỏ nhất và lớn nhất qua 5 vòng. Khi so từng câu trong cùng một vòng, WebGPU chờ lâu hơn và sinh chậm hơn ở cả 50 cặp. Đo lại từ bản clone mới cũng cho kết quả cùng chiều ở cả 50 cặp.”
+Mỗi vòng, nhóm lấy trung vị của 10 câu hỏi, rồi lấy trung vị của 5 vòng. Các khoảng bên dưới là giá trị nhỏ nhất và lớn nhất qua 5 vòng. Khi so từng câu trong cùng một vòng, WebGPU chờ lâu hơn và sinh chậm hơn ở cả 50 cặp.”
 
-**Trang 6.** “Nếu vừa mở ứng dụng thì còn phải chờ nạp mô hình. API mất gần 5 giây, Chrome mất gần 16 giây. Trong thời gian đó, Chrome nhận khoảng 786 MB trọng số từ chính laptop này. Nhóm chưa đo thời gian tải qua Internet.
+**Trang 6.** “Nhưng đo lại thì sao? Nhóm chạy thêm ba phiên trong ngày. Thời gian chờ token đầu rất nhất quán, WebGPU lâu hơn ở cả 200 cặp. Tốc độ sinh thì không. Phiên 21 giờ 43, API CUDA tụt còn khoảng 27 token mỗi giây, thấp hơn cả WebGPU. Phiên cuối nhóm ghi thêm trạng thái GPU, và thấy driver tự hạ mức hoạt động của card. Khi đó WebGPU chỉ còn khoảng 12 token mỗi giây, rồi lên 34 khi card trở lại mức cao. Nên nhóm chỉ kết luận chắc về thời gian chờ, còn tốc độ phải kèm điều kiện.”
+
+**Trang 7.** “Nếu vừa mở ứng dụng thì còn phải chờ nạp mô hình. API mất gần 5 giây, Chrome mất gần 16 giây. Câu hỏi đầu tiên sau đó trên WebGPU còn phải chờ khoảng 2,8 giây. API chưa tới 0,1 giây, nhưng nó đã tự chạy thử lúc khởi động nên đừng so thẳng hai số này. Từ câu thứ hai, WebGPU mới nhanh trở lại. Trong lúc nạp, Chrome nhận khoảng 786 MB trọng số từ chính laptop này. Nhóm chưa đo thời gian tải qua Internet.
 
 Về RAM, hai khoảng đo chồng nhau nên chưa thể nói bên nào tốn hơn. Cuối mỗi vòng, nhóm cũng đọc mức bộ nhớ của toàn card so với trước khi nạp. Tính theo trung vị, mức tăng của WebGPU thấp hơn khoảng 747 MB. Đây là số cuối vòng, còn mức đỉnh có thể cao hơn.”
 
-**Trang 7.** “Cả hai cách đều giữ câu hỏi trên máy. WebGPU phù hợp khi muốn mở trình duyệt là dùng được, không cần cài Python và CUDA. Nếu hỏi nhiều câu liên tiếp thì chỉ cần nạp mô hình một lần. Nếu đã có CUDA và cần phản hồi nhanh, nhóm chọn API cục bộ.
+**Trang 8.** “Cả hai cách đều giữ câu hỏi trên máy. WebGPU phù hợp khi muốn mở trình duyệt là dùng được, không cần cài Python và CUDA. Nếu hỏi nhiều câu liên tiếp thì chỉ cần nạp mô hình một lần. Không nên dùng nếu chỉ hỏi một câu, hoặc khi đã có CUDA và cần token đầu tiên nhanh nhất. Khi đó nhóm chọn API cục bộ.
 
 Nhóm mới thử một mô hình nhỏ trên một laptop với 10 câu hỏi ngắn. Trước khi triển khai, hãy kiểm tra GPU mà trình duyệt thực sự chọn và chuẩn bị phương án dự phòng cho máy ít RAM hoặc thiếu WebGPU.”
 

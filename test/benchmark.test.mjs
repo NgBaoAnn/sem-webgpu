@@ -12,7 +12,8 @@ import { summarize } from "../src/local/metrics.js";
 const base = { protocol, runId: "fixture", mode: "ab", load: { seconds: 5 } };
 const env = base;
 const loads = Object.fromEntries(["A", "B"].map((arm, i) => [arm, [3, 1, 2, 5, 4].map(n =>
-  ({ seconds: n + i, load: { seconds: n + i }, vram_baseline_mb: 0, vram_mb: 10 * n }))]));
+  ({ seconds: n + i, load: { seconds: n + i }, vram_baseline_mb: 0, vram_mb: 10 * n,
+    gpu: [{ sm_mhz: 100 * n }, { sm_mhz: 100 * n }, { sm_mhz: 2000 }] }))]));
 
 // Synthetic data only. Run the real SSE decoder and scheduler without any I/O.
 function simulate({ mode = "ab", differ, restart, single, mismatch, fail, badGPU, logs, exhausted } = {}) {
@@ -90,6 +91,7 @@ test("laptop mode pairs the loopback API with WebGPU, repeated loads and output 
   assert.deepEqual(s.loads.A.seconds, { n: 5, median: 3, min: 1, max: 5 });
   assert.deepEqual(s.loads.B.rss_delta_mb, { n: 5, median: 300, min: 100, max: 500 });
   assert.equal(s.loads.B.vram_delta_mb.median, 30);
+  assert.deepEqual(s.loads.A.sm_mhz, { n: 5, median: 300, min: 100, max: 500 });
   assert.deepEqual(s.same_output, { same: 45, pairs: 50 });
   assert.match(chart(s), /CUDA API/);
 });

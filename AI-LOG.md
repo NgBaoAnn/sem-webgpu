@@ -1,4 +1,4 @@
-# Nhật ký AI · WebGPU và Modal
+# Nhật ký AI · WebGPU và API CUDA
 
 ## Bảo An · Codex
 
@@ -63,3 +63,17 @@
 **Changed.** Tính thời gian từ khi gửi đến ID nội dung cuối bằng hai mốc của từng lượt. Đoạn [phân tích](scripts/evidence.mjs) tính lại trung vị theo vòng cho p03–p10 ở cả hai bên để kiểm tra ảnh hưởng của hai prompt đầu. Vẫn giữ đủ 10 prompt cho kết quả chính.
 
 **Rejected.** Không quy tốc độ thấp trên Intel cho việc chuyển token về Node. Trong [kết quả đối chiếu](results/laptop-comparison.json), hai dãy trung vị từng vòng của Chrome và Node khớp khi làm tròn đến hai chữ số thập phân. Chưa có số liệu để kết luận nguyên nhân. Cũng không suy ra bản DLL CUDA thực nạp từ phiên bản gói cài đặt.
+
+## Nhật Đạt, 25/12/2026 · Rà soát trước khi nộp
+
+**Công cụ và phạm vi.** Claude Code hỗ trợ tính lại toàn bộ số trong báo cáo bằng một đoạn Python riêng không dùng mã của nhóm, mở từng nguồn, chạy lại từ clone mới và thử trang demo.
+
+**Bỏ sót và cách phát hiện.** Báo cáo do AI hỗ trợ viết loại các lượt làm nóng khỏi thống kê nhưng không nói lượt đầu chậm đến đâu. Khi thử demo, lượt đầu hiện TTFT hơn 6 giây lúc máy đang bận cài gói. Đối chiếu các dòng `warmup` trong [summary.json](results/bench-laptop-1798174435406-41811f21/summary.json) cho thấy WebGPU cần 2.766,44 ms ở lượt đầu, API CUDA cần 87,07 ms. Đã thêm vào bảng kết quả, slide 6, khuyến nghị và [phép tính từ log](scripts/evidence.mjs).
+
+**So sánh sai của chính bản sửa đó.** Claude ghi B chậm hơn A 2.679,37 ms ở lượt đầu. Đọc lại [engine.py](src/cloud/engine.py) thấy API đã sinh 2 token lúc khởi động để kiểm tra CUDA, nên lượt đầu của A không còn lạnh. Đã bỏ phép trừ, ghi rõ khác biệt và thêm thời gian khâu kiểm tra (1,25 s gồm cả SHA-256).
+
+**Sửa một phát biểu sai về phiên bản.** Bản nháp trước của Claude ghi ONNX Runtime 1.23 cần CUDA 12.8, chỉ dựa vào bảng trong tài liệu. Chạy `ort.print_debug_info()` thì [gói 1.23.2 báo](results/cuda-runtime.txt) được dựng với CUDA 12.2 và nạp đúng các DLL 12.4 đã ghim. Báo cáo nay ghi cả hai nguồn.
+
+**Rejected.** Không đưa lượt đầu vào trung vị chính, vì mỗi vòng chỉ có một lượt như vậy và nó đo việc khởi động. Để thành một hàng riêng.
+
+**Kết luận quá chắc từ hai phiên gần nhau.** Báo cáo cũ nói WebGPU sinh chậm hơn 46,6% và phiên đo lại khớp, nhưng hai phiên chỉ cách nhau 11 phút. Khi chạy lại từ clone mới lúc 21:43, API CUDA còn 26,69 token/s và WebGPU đạt 30,79. Claude đoán do môi trường Python mới, nhưng chạy lại bằng môi trường cũ cũng chậm như vậy, nên loại giả thuyết này. `nvidia-smi` cho thấy card đổi mức hoạt động trong lúc chạy. Đã thêm [ghi xung GPU](src/benchmark/memory.mjs) vào bộ đo, chạy thêm [một phiên](results/bench-laptop-1798210728410-70326e45/summary.json), giữ cả phiên bất lợi và sửa kết luận: chỉ TTFT là nhất quán ở 200/200 cặp.

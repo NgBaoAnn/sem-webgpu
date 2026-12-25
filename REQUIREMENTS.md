@@ -89,11 +89,11 @@ Chọn prompt có thể công khai. Tách thông tin xác thực khỏi dữ li�
 
 ## 4. Kiểm tra nghiệm thu
 
-- [ ] Clone repo công khai vào thư mục mới, làm đúng README và chạy một lệnh để nhận số liệu ở terminal cùng log mới trong `results/`.
-- [ ] Đối chiếu SHA-256 của model q4, ID token đầu vào và tham số sinh giữa API CUDA và WebGPU. Kiểm tra backend, trạng thái cache và số lượt theo từng phương án.
-- [ ] Tính tay một lượt mỗi bên từ log, đối chiếu TTFT, số token, tốc độ và đơn vị. Thử thêm trường hợp metadata đầu luồng, một chunk nhiều token, một token duy nhất và thời gian bằng 0.
-- [ ] Chạy replay khi không có API key. Đối chiếu kết quả với bản tổng hợp gốc theo cùng quy tắc làm tròn và xác nhận không phát sinh yêu cầu trả phí.
-- [ ] Đối chiếu lần đo mới với khoảng phân tán công bố. Điều tra và ghi lại khác biệt về máy, mạng, cache hoặc cấu hình nếu lệch. Rubric cho phép giảng viên dùng kết quả chạy lại để chấm nếu nằm ngoài khoảng đã báo cáo.
+- [x] Clone repo công khai vào thư mục mới, làm đúng README và chạy một lệnh để nhận số liệu ở terminal cùng log mới trong `results/`.
+- [x] Đối chiếu SHA-256 của model q4, ID token đầu vào và tham số sinh giữa API CUDA và WebGPU. Kiểm tra backend, trạng thái cache và số lượt theo từng phương án.
+- [x] Tính tay một lượt mỗi bên từ log, đối chiếu TTFT, số token, tốc độ và đơn vị. Thử thêm trường hợp metadata đầu luồng, một chunk nhiều token, một token duy nhất và thời gian bằng 0.
+- [x] Chạy replay khi không có API key. Đối chiếu kết quả với bản tổng hợp gốc theo cùng quy tắc làm tròn và xác nhận không phát sinh yêu cầu trả phí.
+- [x] Đối chiếu lần đo mới với khoảng phân tán công bố. Điều tra và ghi lại khác biệt về máy, mạng, cache hoặc cấu hình nếu lệch. Rubric cho phép giảng viên dùng kết quả chạy lại để chấm nếu nằm ngoài khoảng đã báo cáo.
 - [ ] Lần theo từng số liệu thực nghiệm trong báo cáo và slide đến log. Mở video bằng cửa sổ riêng tư, kiểm tra thời lượng và khả năng đọc số trên slide.
 - [ ] Giải nén ZIP thử, kiểm tra có `.git`, đủ file, không có secret và tổng điểm trong tên file khớp bảng tự chấm.
 
