@@ -55,3 +55,11 @@
 **Changed.** Bổ sung [kiểm thử](test/evidence.test.mjs) ghép đúng vòng và prompt của hai phiên A/B, kiểm tra mẫu nhận nhiều token cùng lúc và tính lại khoảng TTFT của phiên thử trên slide 3. Ghi rõ 786 MB được truyền từ localhost trong lúc nạp model.
 
 **Rejected.** Không loại [p08 vòng 2](results/bench-laptop-1798174435406-41811f21/raw/046-measure-2-A-p08.json) chỉ vì có hai ID nhận cùng lúc. Giải mã log SSE cho thấy cả hai nằm giữa luồng, tách biệt với token đầu và cuối dùng để tính tốc độ.
+
+## Gia An (bingsu), 25/12/2026 · Kiểm tra kết luận
+
+**Công cụ và phạm vi.** OpenAI Codex hỗ trợ đối chiếu hai phiên A/B và phiên Intel từ log gốc, kiểm tra tài liệu chính thức và bổ sung lệnh `npm run evidence`. Đã đối chiếu `dist.integrity` của ONNX Runtime Web trên npm với [tệp khóa](package-lock.json).
+
+**Changed.** Tính thời gian từ khi gửi đến ID nội dung cuối bằng hai mốc của từng lượt. Đoạn [phân tích](scripts/evidence.mjs) tính lại trung vị theo vòng cho p03–p10 ở cả hai bên để kiểm tra ảnh hưởng của hai prompt đầu. Vẫn giữ đủ 10 prompt cho kết quả chính.
+
+**Rejected.** Không quy tốc độ thấp trên Intel cho việc chuyển token về Node. Trong [kết quả đối chiếu](results/laptop-comparison.json), hai dãy trung vị từng vòng của Chrome và Node khớp khi làm tròn đến hai chữ số thập phân. Chưa có số liệu để kết luận nguyên nhân. Cũng không suy ra bản DLL CUDA thực nạp từ phiên bản gói cài đặt.

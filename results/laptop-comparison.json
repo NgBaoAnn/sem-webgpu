@@ -1,0 +1,244 @@
+{
+  "comparison": {
+    "A_ttft_ms": {
+      "main_range": [
+        47.46,
+        48.45
+      ],
+      "rerun": 47.35,
+      "in_range": false,
+      "distance_outside": 0.11
+    },
+    "A_tokens_s": {
+      "main_range": [
+        57.37,
+        64.77
+      ],
+      "rerun": 64.7,
+      "in_range": true,
+      "distance_outside": 0
+    },
+    "B_ttft_ms": {
+      "main_range": [
+        87.32,
+        99.63
+      ],
+      "rerun": 93.66,
+      "in_range": true,
+      "distance_outside": 0
+    },
+    "B_tokens_s": {
+      "main_range": [
+        31.54,
+        39.41
+      ],
+      "rerun": 32.85,
+      "in_range": true,
+      "distance_outside": 0
+    }
+  },
+  "main": {
+    "runId": "bench-laptop-1798174435406-41811f21",
+    "commit": "4a3803c80afeaaaa879ffeef5fbbfd6fbc894fe8",
+    "controls": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+      "power": "AC Online, Power Scheme GUID: 85d583c5-cf2e-4197-80fd-3789a227a72c  (Legion Balance Mode )",
+      "os": "10.0.26300",
+      "node": "v22.20.0",
+      "chrome": "159.0.8154.113",
+      "transformers": "4.3.2",
+      "backend": {
+        "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 546.30",
+        "onnxruntime": "1.23.2"
+      },
+      "browser": {
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "runtime": "1.31.0-dev.20260914-8d85527a0",
+        "transfer_bytes": 786157120
+      }
+    },
+    "A": {
+      "send_to_last_content_ms": {
+        "median": 823.5,
+        "min": 766.78,
+        "max": 856.36
+      },
+      "p03_to_p10_ttft_ms": {
+        "median": 48.11,
+        "min": 47.76,
+        "max": 48.99
+      },
+      "p03_to_p10_tokens_s": {
+        "median": 60.67,
+        "min": 57.95,
+        "max": 64.9
+      }
+    },
+    "B": {
+      "send_to_last_content_ms": {
+        "median": 1710.67,
+        "min": 1326.95,
+        "max": 1794.13
+      },
+      "p03_to_p10_ttft_ms": {
+        "median": 85.9,
+        "min": 79.77,
+        "max": 89.51
+      },
+      "p03_to_p10_tokens_s": {
+        "median": 33.22,
+        "min": 32.64,
+        "max": 40.25
+      },
+      "node_minus_browser_ttft_ms": {
+        "median": 1.81,
+        "min": 1.21,
+        "max": 5.64
+      },
+      "browser_tokens_s_by_round": [
+        39.4,
+        32.28,
+        32.01,
+        32.04,
+        31.53
+      ],
+      "node_tokens_s_by_round": [
+        39.41,
+        32.29,
+        32.05,
+        32.04,
+        31.54
+      ]
+    }
+  },
+  "repeat": {
+    "runId": "bench-laptop-1798175058807-a199a7e3",
+    "commit": "a7770dbcb4e8a03e579e63d3e2cf8111bc80be83",
+    "controls": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+      "power": "AC Online, Power Scheme GUID: 85d583c5-cf2e-4197-80fd-3789a227a72c  (Legion Balance Mode )",
+      "os": "10.0.26300",
+      "node": "v22.20.0",
+      "chrome": "159.0.8154.113",
+      "transformers": "4.3.2",
+      "backend": {
+        "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 546.30",
+        "onnxruntime": "1.23.2"
+      },
+      "browser": {
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "runtime": "1.31.0-dev.20260914-8d85527a0",
+        "transfer_bytes": 786157120
+      }
+    },
+    "A": {
+      "send_to_last_content_ms": {
+        "median": 775.21,
+        "min": 741.24,
+        "max": 791.4
+      },
+      "p03_to_p10_ttft_ms": {
+        "median": 47.17,
+        "min": 46.91,
+        "max": 48.47
+      },
+      "p03_to_p10_tokens_s": {
+        "median": 64.87,
+        "min": 62.18,
+        "max": 65.42
+      }
+    },
+    "B": {
+      "send_to_last_content_ms": {
+        "median": 1644.82,
+        "min": 1352.31,
+        "max": 1786.75
+      },
+      "p03_to_p10_ttft_ms": {
+        "median": 85.7,
+        "min": 81.06,
+        "max": 113.89
+      },
+      "p03_to_p10_tokens_s": {
+        "median": 33.63,
+        "min": 29.2,
+        "max": 37.67
+      },
+      "node_minus_browser_ttft_ms": {
+        "median": 1.87,
+        "min": 1.21,
+        "max": 23.08
+      },
+      "browser_tokens_s_by_round": [
+        36.78,
+        33.17,
+        30.95,
+        32.83,
+        28.84
+      ],
+      "node_tokens_s_by_round": [
+        36.79,
+        33.17,
+        31.01,
+        32.85,
+        28.88
+      ]
+    }
+  },
+  "intel": {
+    "runId": "bench-local-1798173918476-d5567473",
+    "commit": "314d6c8d903c4fde409cff99aa15aaab5727b5c5",
+    "controls": {
+      "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+      "power": "AC Online, Power Scheme GUID: 85d583c5-cf2e-4197-80fd-3789a227a72c  (Legion Balance Mode )",
+      "os": "10.0.26300",
+      "node": "v22.20.0",
+      "chrome": "159.0.8154.113",
+      "transformers": "4.3.2",
+      "browser": {
+        "vendor": "intel",
+        "architecture": "gen-12lp",
+        "runtime": "1.31.0-dev.20260914-8d85527a0",
+        "transfer_bytes": 786157120
+      }
+    },
+    "B": {
+      "send_to_last_content_ms": {
+        "median": 3395.27,
+        "min": 2962.96,
+        "max": 5721.51
+      },
+      "p03_to_p10_ttft_ms": {
+        "median": 233.33,
+        "min": 214.78,
+        "max": 303.24
+      },
+      "p03_to_p10_tokens_s": {
+        "median": 15.02,
+        "min": 8.4,
+        "max": 17
+      },
+      "node_minus_browser_ttft_ms": {
+        "median": 1.89,
+        "min": 1.11,
+        "max": 10.43
+      },
+      "browser_tokens_s_by_round": [
+        16.62,
+        16.73,
+        16.08,
+        8.4,
+        8.99
+      ],
+      "node_tokens_s_by_round": [
+        16.62,
+        16.73,
+        16.08,
+        8.4,
+        8.99
+      ]
+    }
+  }
+}
