@@ -28,6 +28,7 @@ Chạy `npm run evidence` từ thư mục gốc. Lệnh chạy lại phép tính
 
 - `comparison` đối chiếu bốn trung vị của phiên đo lại với min–max phiên chính trước khi làm tròn. TTFT của A thấp hơn cận dưới 0,11 ms. Khoảng 5 vòng mô tả một phiên, không bảo đảm mọi lần đo mới đều nằm trong đó.
 - `main` và `repeat` ghi riêng hai phiên. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa hai phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
+- `first_request_ttft_ms` là TTFT của lượt đầu tiên ngay sau mỗi lần nạp. Đây là lượt làm nóng, không nằm trong số chính. API đã chạy thử 2 token lúc khởi động nên lượt đầu của A không lạnh như B. `sha_and_cuda_check_s` là thời gian của khâu đó cùng kiểm tra SHA-256.
 - `send_to_last_content_ms` tính từ gửi đến token nội dung cuối. `p03_to_p10_*` chỉ dùng tám prompt cuối mỗi vòng để kiểm tra ảnh hưởng của hai prompt đầu. Cả hai phép tính lấy trung vị theo vòng rồi lấy trung vị và min–max qua năm vòng. Bảng chính vẫn dùng đủ 10 prompt.
 - `intel.B` so tốc độ từng vòng theo đồng hồ bên trong Chrome và đồng hồ Node. Hai mốc đo riêng cho phép kiểm tra liệu tốc độ đã giảm ngay trong Chrome hay chỉ giảm khi nhận qua Playwright.
 
@@ -43,7 +44,7 @@ $env:B1_PYTHON = "$env:TEMP/b1-qwen/env/Scripts/python.exe"
 npm run measure -- --laptop
 ```
 
-**Lưu ý về CUDA.** [Gói cài trên laptop](src/cloud/requirements-laptop.txt) ghim CUDA Runtime 12.4.127, còn [tài liệu ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) ghi CUDA 12.8 cho bản dựng 1.23.2. Nhóm giữ nguyên cấu hình đã đo. Log cũ không cho biết chính xác DLL được nạp. Nếu API không khởi động, kiểm tra thư viện trong môi trường Python trước khi so kết quả.
+**Lưu ý về CUDA.** [Gói cài trên laptop](src/cloud/requirements-laptop.txt) ghim CUDA Runtime 12.4.127. [Tài liệu ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) ghi CUDA 12.8 cho bản 1.23, nhưng [gói 1.23.2 tự báo](results/cuda-runtime.txt) được dựng với CUDA 12.2, và [PyPI](https://pypi.org/project/onnxruntime-gpu/1.23.2/) khai báo phụ thuộc `nvidia-cuda-runtime-cu12~=12.0`. Nếu API không khởi động, so thư viện trên máy với tệp đó bằng lệnh sau.
 
 ```powershell
 & $env:B1_PYTHON -c "import onnxruntime as ort; ort.preload_dlls(directory=''); ort.print_debug_info()"
@@ -90,7 +91,7 @@ Mỗi phiên có thư mục riêng `results/bench-<chế độ>-<thời điểm>
 
 ## Chạy demo WebGPU
 
-Dùng Node.js 22.19.0, 24 hoặc 26, npm, curl và Google Chrome có tăng tốc phần cứng. Chừa dung lượng cho dependencies và model q4 khoảng 786 MB. Chạy tại thư mục gốc của repo.
+Dùng Node.js từ 22.12, npm, curl và Google Chrome có tăng tốc phần cứng. Chừa dung lượng cho dependencies và model q4 khoảng 786 MB. Chạy tại thư mục gốc của repo.
 
 ```sh
 npm ci

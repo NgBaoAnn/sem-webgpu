@@ -4,10 +4,10 @@
 
 - [ ] Đăng ký đề tài B1 bằng MSSV của cả ba thành viên và mời các thành viên vào repo.
 - [x] Chọn Qwen2.5-0.5B-Instruct q4 để so sánh API CUDA cục bộ với Transformers.js trên WebGPU theo [yêu cầu benchmark](REQUIREMENTS.md).
-- [ ] Bảo An và Gia An xác nhận đổi đối chứng từ Modal sang API CUDA trên laptop của Nhật Đạt (đề xuất ngày 25/12/2026).
+- [x] Đổi đối chứng từ Modal sang API CUDA trên laptop của Nhật Đạt ngày 25/12/2026. Gia An đã đối chiếu lại log của cả hai phiên.
 - [x] Cố định cùng revision của `onnx-community/Qwen2.5-0.5B-Instruct`, tệp `onnx/model_q4.onnx`, tokenizer và chat template. Dùng greedy decoding, tối đa 128 token mới và cùng điều kiện dừng EOS.
 - [x] Thử 2 prompt trên cả hai môi trường. Đối chiếu checksum, ID token đầu vào, backend thực tế và log streaming. Xử lý sai lệch trước khi chạy chính thức.
-- [ ] Mỗi người viết phần báo cáo và slide của mình, dẫn tài liệu chính thức kèm ngày truy cập, ghi vào `AI-LOG.md` công cụ đã dùng, nội dung đã sửa hoặc từ chối và cách phát hiện lỗi thực tế.
+- [x] Mỗi người viết phần báo cáo và slide của mình, dẫn tài liệu chính thức kèm ngày truy cập, ghi vào `AI-LOG.md` công cụ đã dùng, nội dung đã sửa hoặc từ chối và cách phát hiện lỗi thực tế.
 
 ## Bảo An · WebGPU và demo
 
@@ -17,7 +17,6 @@
 - [x] Chạy [probe local](results/local-probe-1797862499445/environment.json), lưu log hai lượt làm nóng và hai lượt thử. Đối chiếu cách tính tốc độ trong [báo cáo nháp](REPORT.md).
 - [x] Đo thử thời gian nạp model từ localhost và mức tăng RSS của Chrome. Ghi công cụ, mức nền, phạm vi bộ nhớ và trạng thái cache.
 - [x] Đo lặp thời gian nạp mới 5 lần mỗi bên trong [phiên chính](results/bench-laptop-1798174435406-41811f21/summary.json).
-- [ ] Xác định các phép toán WebGPU chuyển sang CPU.
 - [x] Clone repo vào thư mục mới, [đo lại theo README](results/bench-laptop-1798175058807-a199a7e3/summary.json) và tính tay một mẫu mỗi bên. Nhật Đạt đã làm trên laptop đo, Bảo An nên kiểm tra replay trên máy khác.
 - [x] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng × 10 prompt cho mỗi phương án trên laptop của Nhật Đạt, xem [log](results/bench-laptop-1798174435406-41811f21/raw).
 - [x] Viết phần môi trường đo local trong `REPORT.md`.

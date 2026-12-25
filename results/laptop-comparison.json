@@ -73,6 +73,16 @@
         "median": 60.67,
         "min": 57.95,
         "max": 64.9
+      },
+      "first_request_ttft_ms": {
+        "median": 87.07,
+        "min": 75.35,
+        "max": 96.33
+      },
+      "sha_and_cuda_check_s": {
+        "median": 1.25,
+        "min": 1.25,
+        "max": 1.33
       }
     },
     "B": {
@@ -90,6 +100,11 @@
         "median": 33.22,
         "min": 32.64,
         "max": 40.25
+      },
+      "first_request_ttft_ms": {
+        "median": 2766.44,
+        "min": 1870.37,
+        "max": 2898.21
       },
       "node_minus_browser_ttft_ms": {
         "median": 1.81,
@@ -148,6 +163,16 @@
         "median": 64.87,
         "min": 62.18,
         "max": 65.42
+      },
+      "first_request_ttft_ms": {
+        "median": 92.01,
+        "min": 73.25,
+        "max": 96.63
+      },
+      "sha_and_cuda_check_s": {
+        "median": 1.28,
+        "min": 1.25,
+        "max": 1.53
       }
     },
     "B": {
@@ -165,6 +190,11 @@
         "median": 33.63,
         "min": 29.2,
         "max": 37.67
+      },
+      "first_request_ttft_ms": {
+        "median": 1894.02,
+        "min": 1398.53,
+        "max": 3496.39
       },
       "node_minus_browser_ttft_ms": {
         "median": 1.87,

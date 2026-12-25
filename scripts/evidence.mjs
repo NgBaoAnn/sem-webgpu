@@ -52,6 +52,8 @@ async function session(runId) {
   for (const item of browser) assert.deepEqual(item, browser[0]);
   const controls = { cpu: env.cpu, power: env.power, os: env.release, node: env.node,
     chrome: env.browser, transformers: env.transformers, backend, browser: browser[0] };
+  // The headline excludes warmups. Report the first request after each fresh load separately.
+  const cold = env.mode === "laptop" ? s.rows.filter(r => r.phase === "warmup" && r.id === "trial-1") : [];
   for (const arm of Object.keys(s.results)) {
     const side = rows.filter(r => r.arm === arm);
     const later = side.filter(r => !["p01", "p02"].includes(r.id));
@@ -60,9 +62,13 @@ async function session(runId) {
       send_to_last_content_ms: spread(byRound(side, r => r.last_ms - r.sent_ms)),
       p03_to_p10_ttft_ms: spread(byRound(later, r => r.ttft_ms)),
       p03_to_p10_tokens_s: spread(byRound(later, r => r.tokens_s)),
+      ...(cold.length && { first_request_ttft_ms: spread(byRound(cold.filter(r => r.arm === arm), r => r.ttft_ms)) }),
     };
   }
   const b = [...chrome.keys()];
+  // Arm A runs two tokens while starting to prove CUDA works, so its first request is not fully cold.
+  if (cold.length) arms.A.sha_and_cuda_check_s = spread(cold.filter(r => r.arm === "A")
+    .map(r => r.init_s - env.loads.A[r.round - 1].seconds));
   arms.B.node_minus_browser_ttft_ms = spread(b.map(r => r.ttft_ms - chrome.get(r).ttft_ms));
   arms.B.browser_tokens_s_by_round = byRound(b, r => chrome.get(r).tokens_per_second).map(round);
   arms.B.node_tokens_s_by_round = byRound(b, r => r.tokens_s).map(round);

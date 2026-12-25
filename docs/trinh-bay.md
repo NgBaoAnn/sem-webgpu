@@ -26,7 +26,7 @@ npm run measure -- --replay results/bench-laptop-1798174435406-41811f21
 
 ## Bảo An
 
-**Demo.** Mở `npm run dev`, chạy một prompt, chỉ vào thời gian nạp, TTFT và tốc độ. Nói rõ đây là bản minh họa, số chính thức nằm trong log.
+**Demo.** Mở `npm run dev`. Lượt đầu sau khi nạp luôn chậm vài giây, nên **chạy một lượt nháp trước rồi mới quay lượt thứ hai**. Chỉ vào tên GPU ở góc phải, thời gian nạp, TTFT và tốc độ. Nói rõ đây là bản minh họa trên máy đang quay, số chính thức nằm trong log.
 
 **Trang 4.** “Có một điều dễ bỏ sót. Laptop này có hai GPU. Trang web xin GPU hiệu năng cao, nhưng Chrome trên Windows bỏ qua yêu cầu đó và dùng GPU Intel. Khi đó người dùng chờ khoảng 227 mili giây và chỉ nhận khoảng 16 token mỗi giây. Ép Chrome dùng card NVIDIA thì còn 89 mili giây và 32 token mỗi giây. Nếu không kiểm tra, nhóm đã so nhầm hai GPU khác nhau.”
 
@@ -36,11 +36,11 @@ npm run measure -- --replay results/bench-laptop-1798174435406-41811f21
 
 Mỗi vòng, nhóm lấy trung vị của 10 câu hỏi, rồi lấy trung vị của 5 vòng. Các khoảng bên dưới là giá trị nhỏ nhất và lớn nhất qua 5 vòng. Khi so từng câu trong cùng một vòng, WebGPU chờ lâu hơn và sinh chậm hơn ở cả 50 cặp. Đo lại từ bản clone mới cũng cho kết quả cùng chiều ở cả 50 cặp.”
 
-**Trang 6.** “Nếu vừa mở ứng dụng thì còn phải chờ nạp mô hình. API mất gần 5 giây, Chrome mất gần 16 giây. Trong thời gian đó, Chrome nhận khoảng 786 MB trọng số từ chính laptop này. Nhóm chưa đo thời gian tải qua Internet.
+**Trang 6.** “Nếu vừa mở ứng dụng thì còn phải chờ nạp mô hình. API mất gần 5 giây, Chrome mất gần 16 giây. Câu hỏi đầu tiên sau đó trên WebGPU còn phải chờ khoảng 2,8 giây. API chưa tới 0,1 giây, nhưng nó đã tự chạy thử lúc khởi động nên đừng so thẳng hai số này. Từ câu thứ hai, WebGPU mới nhanh trở lại. Trong lúc nạp, Chrome nhận khoảng 786 MB trọng số từ chính laptop này. Nhóm chưa đo thời gian tải qua Internet.
 
 Về RAM, hai khoảng đo chồng nhau nên chưa thể nói bên nào tốn hơn. Cuối mỗi vòng, nhóm cũng đọc mức bộ nhớ của toàn card so với trước khi nạp. Tính theo trung vị, mức tăng của WebGPU thấp hơn khoảng 747 MB. Đây là số cuối vòng, còn mức đỉnh có thể cao hơn.”
 
-**Trang 7.** “Cả hai cách đều giữ câu hỏi trên máy. WebGPU phù hợp khi muốn mở trình duyệt là dùng được, không cần cài Python và CUDA. Nếu hỏi nhiều câu liên tiếp thì chỉ cần nạp mô hình một lần. Nếu đã có CUDA và cần phản hồi nhanh, nhóm chọn API cục bộ.
+**Trang 7.** “Cả hai cách đều giữ câu hỏi trên máy. WebGPU phù hợp khi muốn mở trình duyệt là dùng được, không cần cài Python và CUDA. Nếu hỏi nhiều câu liên tiếp thì chỉ cần nạp mô hình một lần. Không nên dùng nếu chỉ hỏi một câu, hoặc khi đã có CUDA và cần phản hồi nhanh nhất. Khi đó nhóm chọn API cục bộ.
 
 Nhóm mới thử một mô hình nhỏ trên một laptop với 10 câu hỏi ngắn. Trước khi triển khai, hãy kiểm tra GPU mà trình duyệt thực sự chọn và chuẩn bị phương án dự phòng cho máy ít RAM hoặc thiếu WebGPU.”
 

@@ -118,7 +118,7 @@ line(432, "Phải đọc adapter.info để biết GPU nào đang chạy.", 23, 
 footer(f"Phiên {intel['runId']} và {main['runId'].split('-')[-1]}. Hai phiên đo riêng.")
 
 line(84, "WebGPU chậm hơn ở cả hai chỉ số", 38, bold=True)
-line(130, "Trung vị của 5 vòng, bên dưới là min–max. Đủ 50 lượt mỗi bên.", 21, color=muted)
+line(130, "Sau khi làm nóng. Trung vị của 5 vòng, bên dưới là min–max, đủ 50 lượt mỗi bên.", 21, color=muted)
 for right, title, color in [(470, "A. API CUDA", orange), (690, "B. WebGPU", accent), (906, "B so với A", ink)]:
     line(200, title, 20, color=color, bold=True, right=right)
 for y, label, unit, key in [(272, "TTFT", "ms", "ttft_ms"), (372, "Tốc độ", "token/s", "tokens_s")]:
@@ -134,25 +134,29 @@ for y, label, unit, key in [(272, "TTFT", "ms", "ttft_ms"), (372, "Tốc độ",
 line(456, "Khoảng dao động của hai bên không chồng nhau.", 21)
 footer(source)
 
-line(84, "Chi phí để có mô hình trên máy", 38, bold=True)
-line(130, "Trung vị của 5 lần nạp mới, bên dưới là min–max.", 21, color=muted)
+line(84, "Chi phí trước câu trả lời đầu tiên", 38, bold=True)
+line(126, "Trung vị của 5 lần nạp mới, bên dưới là min–max.", 21, color=muted)
 for right, title, color in [(640, "A. API CUDA", orange), (906, "B. WebGPU", accent)]:
-    line(180, title, 20, color=color, bold=True, right=right)
-for y, label, key in [(232, "Thời gian nạp từ máy (s)", "seconds"), (310, "RAM tăng tối đa (MB)", "rss_delta_mb"),
-                      (388, "Bộ nhớ GPU tăng (MB)", "vram_delta_mb")]:
+    line(166, title, 20, color=color, bold=True, right=right)
+for arm in "AB":  # first warmup of each round, excluded from the headline
+    first = sorted(r["ttft_ms"] for r in main["rows"] if r["arm"] == arm and r["phase"] == "warmup" and r["id"] == "trial-1")
+    assert len(first) == 5
+    main["loads"][arm]["first"] = {"median": first[2], "min": first[0], "max": first[-1]}
+for y, label, key in [(210, "Thời gian nạp từ máy (s)", "seconds"), (278, "TTFT của lượt hỏi đầu tiên (ms)", "first"),
+                      (346, "RAM tăng tối đa (MB)", "rss_delta_mb"), (414, "Bộ nhớ GPU tăng (MB)", "vram_delta_mb")]:
     line(y, label, 23, bold=True)
     for right, arm, color in [(640, "A", orange), (906, "B", accent)]:
         v = main["loads"][arm][key]
-        line(y, fmt(v["median"]), 32, color=color, bold=True, right=right)
-        line(y + 26, spread(v), 17, color=muted, right=right)
-line(462, "Lần đầu, trình duyệt còn phải tải khoảng 786 MB trọng số.", 21)
+        line(y, fmt(v["median"]), 30, color=color, bold=True, right=right)
+        line(y + 23, spread(v), 16, color=muted, right=right)
+line(472, "A đã tự chạy thử 2 token lúc khởi động nên lượt đầu không lạnh như B. Chưa đo tải qua Internet.", 18)
 footer(source + ". RAM là tổng RSS của các tiến trình.")
 
 line(84, "Khi nào nên dùng WebGPU?", 38, bold=True)
 for y, title, rows, color in [
-    (150, "Nên dùng", ["Không muốn người dùng cài Python và CUDA.",
-                       "Prompt cần ở lại trên máy, phiên có nhiều lượt hỏi."], accent),
-    (250, "Không nên", [f'Chỉ hỏi một câu, vì phải chờ nạp {fmt(main["loads"]["B"]["seconds"]["median"])} s.',
+    (150, "Nên dùng", ["Muốn mở trình duyệt là dùng được, không cài Python và CUDA.",
+                       "Hỏi nhiều lượt trong một phiên để chia đều thời gian nạp."], accent),
+    (250, "Không nên", [f'Chỉ hỏi một câu, vì phải nạp {fmt(main["loads"]["B"]["seconds"]["median"])} s và lượt đầu chờ {fmt(main["loads"]["B"]["first"]["median"] / 1000)} s.',
                         "Máy ít RAM, cần tốc độ cao nhất hoặc mọi trình duyệt."], orange),
     (350, "Giới hạn", ["Một laptop, một model nhỏ, 10 prompt ngắn. Không đo cloud.",
                        "GPU, driver hoặc bản Chrome khác có thể đổi kết quả."], ink),
