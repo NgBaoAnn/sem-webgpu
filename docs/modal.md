@@ -1,4 +1,6 @@
-# Vận hành API đối chứng
+# Phương án phụ: API trên Modal
+
+Nhóm chưa chạy phương án này và không dùng nó trong [báo cáo](../REPORT.md). Đối chứng chính là API CUDA trên laptop, xem [README](../README.md).
 
 **Chỉ thực hiện trên workspace nhóm sở hữu, sau khi được duyệt chi phí.** Phần này chưa chạy trên Modal. Replay và thử GPU laptop trong [README](../README.md) không dùng dịch vụ này.
 
@@ -12,7 +14,7 @@
 
 ## Khởi động và gửi hai prompt
 
-Dùng PowerShell 7 và môi trường Python theo README. Máy dùng Modal chỉ cần cài `modal==1.7.1` trong môi trường này. Đăng nhập bằng CLI chính thức với tài khoản riêng và tạo [Proxy Token](https://modal.com/docs/guide/webhook-proxy-auth) cho dịch vụ. Giữ thông tin xác thực ngoài thư mục repo, cả khi nén ZIP kèm `.git`.
+Dùng Windows PowerShell 5.1 hoặc PowerShell 7 và môi trường Python theo README. Máy dùng Modal chỉ cần cài `modal==1.7.1` trong môi trường này. Đăng nhập bằng CLI chính thức với tài khoản riêng và tạo [Proxy Token](https://modal.com/docs/guide/webhook-proxy-auth) cho dịch vụ. Giữ thông tin xác thực ngoài thư mục repo, cả khi nén ZIP kèm `.git`.
 
 Trong terminal máy chủ, sau khi đã kiểm tra ngân sách, chạy từ gốc repo.
 
@@ -31,14 +33,16 @@ $env:B1_ZERO_SPEND_CONFIRMED = Read-Host "Nhập yes khi đã xác minh spend li
 $env:B1_CREDIT_USD = Read-Host "Credit khả dụng hiện tại (USD)"
 $env:B1_ZERO_SPEND_CONFIRMED = Read-Host "Nhập yes sau khi kiểm tra lại spend limit 0 USD"
 $env:B1_ENDPOINT = Read-Host "URL đầy đủ gồm /generate"
-$env:B1_PROXY_KEY = Read-Host "Proxy Token ID" -MaskInput
-$env:B1_PROXY_SECRET = Read-Host "Proxy Token Secret" -MaskInput
+$env:B1_PROXY_KEY = [Net.NetworkCredential]::new("", (Read-Host "Proxy Token ID" -AsSecureString)).Password
+$env:B1_PROXY_SECRET = [Net.NetworkCredential]::new("", (Read-Host "Proxy Token Secret" -AsSecureString)).Password
 try {
   npm run measure -- --cloud
 } finally {
   Remove-Item Env:B1_PROXY_KEY, Env:B1_PROXY_SECRET -ErrorAction SilentlyContinue
 }
 ```
+
+Lượt gọi đầu có thể phải chờ container khởi động. Máy chủ cho phép tối đa 180 giây, còn client dừng sau 120 giây. Nếu lệnh thử báo `timeout`, xem log ở terminal máy chủ, đợi container sẵn sàng rồi chạy lại. Chỉ mở phiên `--ab` ngay sau khi `--cloud` thành công, vì container có thể tắt sau 60 giây nhàn rỗi. Hai lượt thử này cộng với 54 lượt A là 56, vẫn dưới hạn mức 64.
 
 Nhấn Ctrl+C ở terminal máy chủ ngay khi xong. Kiểm tra ứng dụng đã dừng, đối chiếu usage theo ứng dụng, credit đã trừ, phí ngoài credit, thời gian và mã lỗi. Nếu hóa đơn chưa cập nhật, ghi trạng thái chờ. Không suy ra chi phí thực từ TTFT.
 

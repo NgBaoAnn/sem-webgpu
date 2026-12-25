@@ -1,0 +1,66 @@
+{
+  "task": {
+    "runId": "bench-laptop-1798174435406-41811f21",
+    "file": "098-warmup-5-A-trial-2.json",
+    "arm": "A",
+    "round": 5,
+    "phase": "warmup",
+    "retry": null,
+    "id": "trial-2",
+    "prompt": "Write only the first five positive integers separated by spaces."
+  },
+  "raw": {
+    "id": "trial-2",
+    "prompt": "Write only the first five positive integers separated by spaces.",
+    "deployment": "loopback",
+    "started": "2026-12-25T04:58:39.429Z",
+    "chunks": [
+      {
+        "at_ms": 285607.763,
+        "base64": "ZGF0YTogeyJ0eXBlIjogIm1ldGEiLCAibW9kZWwiOiAib25ueC1jb21tdW5pdHkvUXdlbjIuNS0wLjVCLUluc3RydWN0IiwgInJldmlzaW9uIjogIjIyOTQyY2I3ZDdiYTRjYzgxYmI0NjczNTQ5Y2E0ZDQ2MTQ0NjliNWUiLCAiZHR5cGUiOiAicTQiLCAic2hhMjU2IjogeyJjb25maWcuanNvbiI6ICI3NzdlMDFmMGZiYjMzNDZlYjIyOWNiNmZiMjc4ZWQ2NTMzYzFlNGRjYjllYmY0YmVkMGY2ZTk0ZWYxN2ZhMWI1IiwgImdlbmVyYXRpb25fY29uZmlnLmpzb24iOiAiZjdlN2NlNDU4NjU4YjJkNDBkOWViMjEzYjkxYjc3YThiZjY5ODg0NWFiODkzNjA5NzY3MjJkN2FjNDY5MjhhMyIsICJ0b2tlbml6ZXIuanNvbiI6ICJhODUwNmU3MTExYjgwYzZkODYzNTk1MWEwMmVhYjBmNGUxYThlNGU1NzcyZGE4Mzg0NjU3OWU5N2IxNmY2MWJmIiwgInRva2VuaXplcl9jb25maWcuanNvbiI6ICI2YTE0MjQzZjBhZTA0ODg0ZTU5N2IzZjAzMmMwNWUxNWRlOWY0MTczMThmZGNhYzI0YWI0ZTI2ODBlNjkxNDMwIiwgIm9ubngvbW9kZWxfcTQub25ueCI6ICIwOTIzNWEzYjFjMTM1Y2QwNGVmNTcwZTUwNTNiNWMwNzllMDI4MDc4YTJjYzVmNzZiYTZhMjUxZTkxYmYzMjk2In0sICJnZW5lcmF0aW9uIjogeyJkb19zYW1wbGUiOiBmYWxzZSwgIm51bV9iZWFtcyI6IDEsICJyZXBldGl0aW9uX3BlbmFsdHkiOiAxLjAsICJtYXhfbmV3X3Rva2VucyI6IDEyOCwgImVvc190b2tlbl9pZCI6IFsxNTE2NDUsIDE1MTY0M119LCAiZ3B1IjogIk5WSURJQSBHZUZvcmNlIFJUWCAzMDUwIFRpIExhcHRvcCBHUFUsIDU0Ni4zMCIsICJvbm54cnVudGltZSI6ICIxLjIzLjIiLCAibnVtcHkiOiAiMi4yLjYiLCAidG9rZW5pemVycyI6ICIwLjIyLjEiLCAicHJvYmVfb3BzIjogeyJDUFVFeGVjdXRpb25Qcm92aWRlciI6IHsiR2F0aGVyIjogNDkyLCAiVW5zcXVlZXplIjogMzkwLCAiQ29uY2F0IjogMzQwLCAiQWRkIjogNTAsICJFcXVhbCI6IDEwMCwgIldoZXJlIjogMTAwfSwgIkNVREFFeGVjdXRpb25Qcm92aWRlciI6IHsiR2F0aGVyIjogOTgsICJTaW1wbGlmaWVkTGF5ZXJOb3JtYWxpemF0aW9uIjogOTgsICJTaGFwZSI6IDI5OCwgIk1hdE11bE5CaXRzIjogMzM2LCAiQWRkIjogMzkwLCAiUmVzaGFwZSI6IDI5NiwgIlNsaWNlIjogMTQ4LCAiVW5zcXVlZXplIjogMjA4LCAiVHJhbnNwb3NlIjogMTkyLCAiU3BsaXQiOiA5NiwgIk5lZyI6IDk2LCAiQ29uY2F0IjogMTk0LCAiTXVsIjogMjQyLCAiRXhwYW5kIjogMTA4LCAiRnVzZWRNYXRNdWwiOiA0OCwgIlJhbmdlIjogMTAsICJHcmVhdGVyIjogMiwgIkNhc3QiOiA0LCAiQ29uc3RhbnRPZlNoYXBlIjogMiwgIlRyaWx1IjogMiwgIkVxdWFsIjogMiwgIldoZXJlIjogMiwgIlNjYXR0ZXJORCI6IDIsICJTb2Z0bWF4IjogNDgsICJNYXRNdWwiOiA1MCwgIlF1aWNrR2VsdSI6IDQ4fX0sICJsb2FkX3MiOiA0LjkzNjk5OTk5OTk5OTg5OCwgImluaXRfcyI6IDYuMTg2OTk5OTk5OTk5ODk4LCAiZGVwbG95bWVudCI6ICJsb29wYmFjayIsICJjb250YWluZXIiOiAiZjM2ZWIyOGYwZDhmNDRhZDk3OThiYmYxZjY2MjJjYzYiLCAiY29sZF9zdGFydCI6IGZhbHNlLCAic2xvdCI6IDIsICJpbnB1dF9pZHMiOiBbMTUxNjQ0LCA4OTQ4LCAxOTgsIDI2MTAsIDUyNSwgMTIwNywgMTY5NDgsIDExLCAzNDY1LCA1NTMsIDU0MzY0LCAxNDgxNywgMTMsIDE0NDYsIDUyNSwgMjY0LCAxMDk1MCwgMTc4NDcsIDEzLCAxNTE2NDUsIDE5OCwgMTUxNjQ0LCA4NzIsIDE5OCwgNzk4NSwgMTE3MiwgMjc5LCAxMTU2LCA0MjM2LCA2Nzg1LCAyNTc4MCwgMTg2NjMsIDU1MywgMTI2MjEsIDEzLCAxNTE2NDUsIDE5OCwgMTUxNjQ0LCA3NzA5MSwgMTk4XX0KCg=="
+      },
+      {
+        "at_ms": 285653.5136,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMTYsICJkZWx0YSI6ICIxIn0KCg=="
+      },
+      {
+        "at_ms": 285671.0828,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMjIwLCAiZGVsdGEiOiAiICJ9Cgo="
+      },
+      {
+        "at_ms": 285688.9172,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMTcsICJkZWx0YSI6ICIyIn0KCg=="
+      },
+      {
+        "at_ms": 285703.4665,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMjIwLCAiZGVsdGEiOiAiICJ9Cgo="
+      },
+      {
+        "at_ms": 285724.5031,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMTgsICJkZWx0YSI6ICIzIn0KCg=="
+      },
+      {
+        "at_ms": 285739.2803,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMjIwLCAiZGVsdGEiOiAiICJ9Cgo="
+      },
+      {
+        "at_ms": 285757.2123,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMTksICJkZWx0YSI6ICI0In0KCg=="
+      },
+      {
+        "at_ms": 285772.8076,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMjIwLCAiZGVsdGEiOiAiICJ9Cgo="
+      },
+      {
+        "at_ms": 285787.3726,
+        "base64": "ZGF0YTogeyJ0eXBlIjogInRva2VuIiwgImlkIjogMjAsICJkZWx0YSI6ICI1In0KCg=="
+      },
+      {
+        "at_ms": 285805.8537,
+        "base64": "ZGF0YTogeyJ0eXBlIjogImRvbmUiLCAiY291bnQiOiA5LCAidGV4dCI6ICIxIDIgMyA0IDUiLCAiZmluaXNoIjogImVvcyJ9Cgo="
+      }
+    ],
+    "sent_ms": 285605.9845,
+    "http": 200
+  }
+}

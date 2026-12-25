@@ -100,9 +100,9 @@ async function replay(dir) {
 const [mode, arg, extra] = process.argv.slice(2);
 try {
   if (extra) throw Error("Too many arguments");
-  if ((!mode && process.env.B1_MODE) || mode === "--ab" || mode === "--local") {
+  if ((!mode && process.env.B1_MODE) || mode === "--ab" || mode === "--laptop" || mode === "--local") {
     const selected = mode?.slice(2) ?? process.env.B1_MODE;
-    if (arg || !["ab", "local"].includes(selected)) throw Error("Expected ab or local");
+    if (arg || !["ab", "laptop", "local"].includes(selected)) throw Error("Expected laptop, ab or local");
     await (await import("../benchmark/run.mjs")).runBenchmark(selected);
   } else if (mode === "--cloud" && !arg) await run();
   else if (mode === "--loopback" && Number(arg) > 0) await run(Number(arg));
@@ -113,7 +113,7 @@ try {
       if (!names.length) throw Error("No saved runs");
       for (const name of names) await replay(join("results", name));
     }
-  } else throw Error("Expected --replay [run_dir] or --cloud, --local, --ab");
+  } else throw Error("Expected --replay [run_dir] or --laptop, --local, --cloud, --ab");
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

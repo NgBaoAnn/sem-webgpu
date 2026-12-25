@@ -32,10 +32,21 @@ export function analyze(env, { rows, failure }, memory) {
     return { difference: b - a, percent: a === 0 ? null : 100 * (b - a) / a };
   }) : null;
   const peak = memory.reduce((max, sample) => Math.max(max, sample.mb), 0);
-  const rss = memory.length > 1 && !env.memory_error ? {
+  const rss = memory.length > 1 && !env.memory_error && !env.loads ? {
     baseline_mb: memory[0].mb, peak_mb: peak, delta_mb: peak - memory[0].mb, samples: memory.length,
   } : null;
-  return { runId: env.runId, mode: env.mode, complete, failure, load: env.load, rss, results, delta, rows };
+  // Laptop runs load each engine once per round. RSS covers loading and that round's requests.
+  const loads = env.loads && Object.fromEntries(Object.entries(env.loads).map(([arm, runs]) => {
+    const rssDelta = runs.map((_, i) => {
+      const mb = memory.filter(s => s.arm === arm && s.round === i + 1).map(s => s.mb);
+      return mb.length > 1 ? Math.max(...mb) - mb[0] : null;
+    });
+    return [arm, { seconds: stats(runs.map(r => r.seconds)), rss_delta_mb: stats(rssDelta),
+      vram_delta_mb: stats(runs.map(r => r.vram_mb - r.vram_baseline_mb)) }];
+  }));
+  const compared = rows.filter(r => "same_output" in r);
+  const same_output = compared.length ? { same: compared.filter(r => r.same_output).length, pairs: compared.length } : undefined;
+  return { runId: env.runId, mode: env.mode, complete, failure, load: env.load, loads, same_output, rss, results, delta, rows };
 }
 
 export function displaySummary(summary) {
@@ -50,6 +61,10 @@ export function displaySummary(summary) {
   }
   console.table(lines);
   console.log("load", summary.load, "RSS", summary.rss, "B - A", summary.delta);
+  for (const [arm, l] of Object.entries(summary.loads ?? {})) {
+    console.log(arm, "load (s)", format(l.seconds), "RSS + (MB)", format(l.rss_delta_mb), "VRAM + (MB)", format(l.vram_delta_mb), "n", l.seconds.n);
+  }
+  if (summary.same_output) console.log("identical output IDs", summary.same_output);
   console.log(summary.mode, summary.complete ? "complete" : "incomplete", summary.failure ?? "");
 }
 
@@ -57,7 +72,7 @@ export function displaySummary(summary) {
 export function chart(summary) {
   const svg = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 630" width="1040" height="630" font-family="Arial,sans-serif" fill="#112b44">
 <rect width="1040" height="630" fill="white"/>
-<text x="36" y="40" font-size="23" font-weight="bold">${summary.mode === "ab" ? "A · Modal   /   B · WebGPU" : "B · WebGPU (local only)"} — ${summary.complete ? "5 rounds" : "incomplete"}</text>
+<text x="36" y="40" font-size="23" font-weight="bold">${{ ab: "A · Modal   /   B · WebGPU", laptop: "A · CUDA API   /   B · WebGPU", local: "B · WebGPU (local only)" }[summary.mode]} — ${summary.complete ? "5 rounds" : "incomplete"}</text>
 <text x="36" y="70">Median and min–max per prompt · valid samples in parentheses</text>`];
   const sides = Object.entries(summary.results);
   metrics.forEach((key, i) => {
