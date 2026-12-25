@@ -79,6 +79,17 @@ const main = await session("bench-laptop-1798174435406-41811f21");
 const repeat = await session("bench-laptop-1798175058807-a199a7e3");
 const intel = await session("bench-local-1798173918476-d5567473");
 assert.deepEqual(main.evidence.controls, repeat.evidence.controls);
+// Same laptop and code, evening. Kept because the throughput result changes with the GPU state.
+const later = [await session("bench-laptop-1798209829124-e8d2f703"), await session("bench-laptop-1798210728410-70326e45")];
+const sessions = [main, repeat, ...later].map(({ summary: s, evidence }) => {
+  const rows = s.rows.filter(r => r.phase === "measure");
+  const pairs = rows.filter(r => r.arm === "A").map(a => [a, rows.find(b => b.arm === "B" && b.round === a.round && b.id === a.id)]);
+  return { runId: evidence.runId, pairs: pairs.length,
+    webgpu_later_first_token: pairs.filter(([a, b]) => b.ttft_ms > a.ttft_ms).length,
+    webgpu_slower_tokens: pairs.filter(([a, b]) => b.tokens_s < a.tokens_s).length,
+    ...Object.fromEntries(["A", "B"].map(arm => [arm, { ttft_ms: round(s.results[arm].headline.ttft_ms.median),
+      tokens_s: round(s.results[arm].headline.tokens_s.median), gpu_mhz: s.loads[arm].sm_mhz ?? null }])) };
+});
 // Compare unrounded estimates to the original ranges, even when the rerun falls outside.
 const comparison = {};
 for (const arm of ["A", "B"]) {
@@ -92,4 +103,4 @@ for (const arm of ["A", "B"]) {
     };
   }
 }
-console.log(JSON.stringify({ comparison, main: main.evidence, repeat: repeat.evidence, intel: intel.evidence }, null, 2));
+console.log(JSON.stringify({ comparison, sessions, main: main.evidence, repeat: repeat.evidence, intel: intel.evidence }, null, 2));

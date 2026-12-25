@@ -75,3 +75,5 @@
 **Sửa một phát biểu sai về phiên bản.** Bản nháp trước của Claude ghi ONNX Runtime 1.23 cần CUDA 12.8, chỉ dựa vào bảng trong tài liệu. Chạy `ort.print_debug_info()` thì [gói 1.23.2 báo](results/cuda-runtime.txt) được dựng với CUDA 12.2 và nạp đúng các DLL 12.4 đã ghim. Báo cáo nay ghi cả hai nguồn.
 
 **Rejected.** Không đưa lượt đầu vào trung vị chính, vì mỗi vòng chỉ có một lượt như vậy và nó đo việc khởi động. Để thành một hàng riêng.
+
+**Kết luận quá chắc từ hai phiên gần nhau.** Báo cáo cũ nói WebGPU sinh chậm hơn 46,6% và phiên đo lại khớp, nhưng hai phiên chỉ cách nhau 11 phút. Khi chạy lại từ clone mới lúc 21:43, API CUDA còn 26,69 token/s và WebGPU đạt 30,79. Claude đoán do môi trường Python mới, nhưng chạy lại bằng môi trường cũ cũng chậm như vậy, nên loại giả thuyết này. `nvidia-smi` cho thấy card đổi mức hoạt động trong lúc chạy. Đã thêm [ghi xung GPU](src/benchmark/memory.mjs) vào bộ đo, chạy thêm [một phiên](results/bench-laptop-1798210728410-70326e45/summary.json), giữ cả phiên bất lợi và sửa kết luận: chỉ TTFT là nhất quán ở 200/200 cặp.

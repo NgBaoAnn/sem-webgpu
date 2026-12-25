@@ -27,6 +27,7 @@ def load(path, replay=True):
 
 
 main, intel, shared = load(args.run), load(args.default_gpu), load(args.shared, replay=False)
+sessions = json.loads(Path("results/laptop-comparison.json").read_text("utf8"))["sessions"]  # checked by npm test
 if main["mode"] != "laptop" or not main["complete"] or not intel["complete"] or intel["load"]["vendor"] != "intel":
     raise ValueError("Expected a complete laptop run and a complete run on the integrated GPU")
 pairs = main["same_output"]
@@ -117,7 +118,7 @@ for y, label, v, color in [(262, "Mặc định, GPU Intel", I, orange), (342, "
 line(432, "Phải đọc adapter.info để biết GPU nào đang chạy.", 23, bold=True)
 footer(f"Phiên {intel['runId']} và {main['runId'].split('-')[-1]}. Hai phiên đo riêng.")
 
-line(84, "WebGPU chậm hơn ở cả hai chỉ số", 38, bold=True)
+line(84, "Phiên chính: WebGPU chậm hơn", 38, bold=True)
 line(130, "Sau khi làm nóng. Trung vị của 5 vòng, bên dưới là min–max, đủ 50 lượt mỗi bên.", 21, color=muted)
 for right, title, color in [(470, "A. API CUDA", orange), (690, "B. WebGPU", accent), (906, "B so với A", ink)]:
     line(200, title, 20, color=color, bold=True, right=right)
@@ -131,8 +132,23 @@ for y, label, unit, key in [(272, "TTFT", "ms", "ttft_ms"), (372, "Tốc độ",
     sign = "+" if delta["difference"] > 0 else "−"
     line(y, sign + fmt(abs(delta["percent"]), 1) + "%", 30, bold=True, right=906)
     line(y + 28, f'{sign}{fmt(abs(delta["difference"]))} {unit}', 18, color=muted, right=906)
-line(456, "Khoảng dao động của hai bên không chồng nhau.", 21)
+line(456, "Khoảng dao động trong phiên không chồng nhau. Còn khi đo lại thì sao?", 21)
 footer(source)
+
+line(84, "Đo lại: TTFT chắc, tốc độ thì không", 38, bold=True)
+line(126, "Bốn phiên cùng ngày, cùng laptop. A là API CUDA, B là WebGPU.", 21, color=muted)
+for right, title in [(400, "TTFT A / B (ms)"), (660, "Tốc độ A / B (token/s)"), (906, "B sinh chậm hơn")]:
+    line(180, title, 18, bold=True, right=right)
+for i, (s, when) in enumerate(zip(sessions, ["11:53", "12:04", "21:43", "21:58"], strict=True)):
+    y, odd = 228 + 48 * i, s["webgpu_slower_tokens"] < 25
+    line(y, when, 22, bold=True)
+    line(y, f'{fmt(s["A"]["ttft_ms"])} / {fmt(s["B"]["ttft_ms"])}', 23, right=400)
+    line(y, f'{fmt(s["A"]["tokens_s"])} / {fmt(s["B"]["tokens_s"])}', 23, right=660, color=orange if odd else ink, bold=odd)
+    line(y, f'{s["webgpu_slower_tokens"]}/{s["pairs"]} cặp', 23, right=906, color=orange if odd else ink, bold=odd)
+total = sum(s["pairs"] for s in sessions)
+line(424, f'Token đầu: WebGPU lâu hơn ở {sum(s["webgpu_later_first_token"] for s in sessions)}/{total} cặp.', 24, color=accent, bold=True)
+line(462, "Phiên 21:58, tốc độ của B tăng hẳn khi GPU giữ được mức hoạt động cao.", 22)
+footer("Số đầy đủ trong results/laptop-comparison.json. Phiên 21:58 có ghi xung GPU.")
 
 line(84, "Chi phí trước câu trả lời đầu tiên", 38, bold=True)
 line(126, "Trung vị của 5 lần nạp mới, bên dưới là min–max.", 21, color=muted)
@@ -157,9 +173,9 @@ for y, title, rows, color in [
     (150, "Nên dùng", ["Muốn mở trình duyệt là dùng được, không cài Python và CUDA.",
                        "Hỏi nhiều lượt trong một phiên để chia đều thời gian nạp."], accent),
     (250, "Không nên", [f'Chỉ hỏi một câu, vì phải nạp {fmt(main["loads"]["B"]["seconds"]["median"])} s và lượt đầu chờ {fmt(main["loads"]["B"]["first"]["median"] / 1000)} s.',
-                        "Máy ít RAM, cần tốc độ cao nhất hoặc mọi trình duyệt."], orange),
+                        "Máy ít RAM, cần token đầu nhanh nhất hoặc mọi trình duyệt."], orange),
     (350, "Giới hạn", ["Một laptop, một model nhỏ, 10 prompt ngắn. Không đo cloud.",
-                       "GPU, driver hoặc bản Chrome khác có thể đổi kết quả."], ink),
+                       "Chưa khóa xung GPU, nên số tuyệt đối đổi theo phiên."], ink),
 ]:
     line(y, title, 24, color=color, bold=True)
     for i, text in enumerate(rows):

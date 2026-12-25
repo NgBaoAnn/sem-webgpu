@@ -37,6 +37,82 @@
       "distance_outside": 0
     }
   },
+  "sessions": [
+    {
+      "runId": "bench-laptop-1798174435406-41811f21",
+      "pairs": 50,
+      "webgpu_later_first_token": 50,
+      "webgpu_slower_tokens": 50,
+      "A": {
+        "ttft_ms": 47.78,
+        "tokens_s": 60.06,
+        "gpu_mhz": null
+      },
+      "B": {
+        "ttft_ms": 89.09,
+        "tokens_s": 32.05,
+        "gpu_mhz": null
+      }
+    },
+    {
+      "runId": "bench-laptop-1798175058807-a199a7e3",
+      "pairs": 50,
+      "webgpu_later_first_token": 50,
+      "webgpu_slower_tokens": 50,
+      "A": {
+        "ttft_ms": 47.35,
+        "tokens_s": 64.7,
+        "gpu_mhz": null
+      },
+      "B": {
+        "ttft_ms": 93.66,
+        "tokens_s": 32.85,
+        "gpu_mhz": null
+      }
+    },
+    {
+      "runId": "bench-laptop-1798209829124-e8d2f703",
+      "pairs": 50,
+      "webgpu_later_first_token": 50,
+      "webgpu_slower_tokens": 5,
+      "A": {
+        "ttft_ms": 98.46,
+        "tokens_s": 26.69,
+        "gpu_mhz": null
+      },
+      "B": {
+        "ttft_ms": 151.69,
+        "tokens_s": 30.79,
+        "gpu_mhz": null
+      }
+    },
+    {
+      "runId": "bench-laptop-1798210728410-70326e45",
+      "pairs": 50,
+      "webgpu_later_first_token": 50,
+      "webgpu_slower_tokens": 50,
+      "A": {
+        "ttft_ms": 83.46,
+        "tokens_s": 52.69,
+        "gpu_mhz": {
+          "n": 5,
+          "median": 780,
+          "min": 780,
+          "max": 780
+        }
+      },
+      "B": {
+        "ttft_ms": 201.95,
+        "tokens_s": 12.32,
+        "gpu_mhz": {
+          "n": 5,
+          "median": 780,
+          "min": 611,
+          "max": 780
+        }
+      }
+    }
+  ],
   "main": {
     "runId": "bench-laptop-1798174435406-41811f21",
     "commit": "4a3803c80afeaaaa879ffeef5fbbfd6fbc894fe8",
