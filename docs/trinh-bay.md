@@ -56,5 +56,3 @@ Slide lấy số trực tiếp từ log sau khi replay khớp. Dùng môi trư�
 Công cụ ghép cần FFmpeg có ffprobe, libx264 và AAC trên PATH. Nó chuẩn hóa video 1080p 30 fps, từ chối ghi đè và dừng nếu tổng quá 480 giây. Đặt video ngoài thư mục Git.
 
 Trước khi nộp, xem toàn bộ bản ghép để kiểm tra tiếng, thứ tự và đủ ba người nói. Sau khi chia sẻ video bằng liên kết, mở thử trong cửa sổ riêng tư, rồi ghi URL vào `TALK.md`.
-
-[Ba trang trước đây của Gia An](gia-an.pdf) dùng riêng số liệu Apple M2, được giữ làm tư liệu và không nằm trong `slides.pdf`.
