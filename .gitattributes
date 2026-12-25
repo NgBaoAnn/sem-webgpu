@@ -1,0 +1,2 @@
+# Replay compares generated files byte for byte, including on Windows.
+* text=auto eol=lf

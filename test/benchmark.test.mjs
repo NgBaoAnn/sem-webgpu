@@ -9,10 +9,14 @@ import { protocol, schedule } from "../src/benchmark/protocol.mjs";
 import { model, generation } from "../src/local/config.js";
 import { summarize } from "../src/local/metrics.js";
 
-const env = { protocol, runId: "fixture", mode: "ab", load: { seconds: 5 } };
+const base = { protocol, runId: "fixture", mode: "ab", load: { seconds: 5 } };
+const env = base;
+const loads = Object.fromEntries(["A", "B"].map((arm, i) => [arm, [3, 1, 2, 5, 4].map(n =>
+  ({ seconds: n + i, load: { seconds: n + i }, vram_baseline_mb: 0, vram_mb: 10 * n }))]));
 
 // Synthetic data only. Run the real SSE decoder and scheduler without any I/O.
-function simulate({ restart, single, mismatch, fail, badGPU, logs, exhausted } = {}) {
+function simulate({ mode = "ab", differ, restart, single, mismatch, fail, badGPU, logs, exhausted } = {}) {
+  const env = { ...base, mode, ...(mode === "laptop" && { loads }) };
   const plan = schedule(env);
   let state = plan.next(), slot = exhausted ? 63 : 0, container = "first";
   while (!state.done) {
@@ -21,26 +25,31 @@ function simulate({ restart, single, mismatch, fail, badGPU, logs, exhausted } =
     const raw = { id, prompt, sent_ms: 10 };
     if (arm === "A") {
       if (restart && round && container === "first") container = "second";
-      const meta = { type: "meta", ...protocol.spec, deployment: "modal",
+      const deployment = mode === "ab" ? "modal" : "loopback";
+      const meta = { type: "meta", ...protocol.spec, deployment, ...(mode === "laptop" && { load_s: loads.A[round - 1].seconds }),
         probe_ops: { CUDAExecutionProvider: { MatMulNBits: 2 } }, input_ids: [10], container,
         cold_start: slot === 0, slot: ++slot };
       const chunk = (at_ms, data) => ({ at_ms, base64: Buffer.from("data: " + JSON.stringify(data) + "\n\n").toString("base64") });
-      raw.deployment = "modal";
+      raw.deployment = deployment;
       raw.http = fail ? 429 : 200;
       raw.chunks = [chunk(11, meta), chunk(20, { type: "token", id: 7 }),
-        chunk(120, { type: "token", id: 8 }), chunk(130, { type: "done", count: 2, text: "ok" })];
+        chunk(120, { type: "token", id: differ && id === "p02" ? 9 : 8 }), chunk(130, { type: "done", count: 2, text: "ok" })];
     } else {
-      const first = 20 + round * 10 + (round ? Number(id.slice(1)) : 0);
+      const first = 20 + round * 10 + (id.startsWith("p") ? Number(id.slice(1)) : 0);
       const events = [{ ms: first, raw: [7], ids: [7] }];
       if (!(single && id === "p01" && round === 1)) events.push({ ms: first + 50, raw: [8], ids: [8] });
       events.push({ ms: first + 55, raw: [151645], ids: [] });
       raw.deployment = "webgpu";
-      raw.local = { backend: "webgpu", prompt, load: env.load, model, generation, gpu_dispatches: badGPU ? 0 : 12,
+      raw.local = { backend: "webgpu", prompt, load: mode === "laptop" ? loads.B[round - 1].load : env.load, model, generation, gpu_dispatches: badGPU ? 0 : 12,
         input_ids: [mismatch ? 9 : 10], events, metrics: summarize(events) };
       raw.received = events.map(e => ({ at_ms: 10 + e.ms, ids: e.raw }));
     }
     logs?.push({ task, raw });
     state = plan.next({ task, raw });
+  }
+  if (mode === "laptop") {
+    return analyze(env, state.value, ["A", "B"].flatMap(arm => [1, 2, 3, 4, 5].flatMap(round =>
+      [{ arm, round, mb: 50 }, { arm, round, mb: 50 + 100 * round }])));
   }
   return analyze(env, state.value, [{ mb: 460 }, { mb: 710 }, { mb: 600 }]);
 }
@@ -69,6 +78,20 @@ test("5 alternating rounds, 50 per arm, nested medians, signed and percentage de
   assert.deepEqual(s.results.B.prompts.p01.ttft_ms, { n: 5, median: 51, min: 31, max: 71 });
   assert.deepEqual(s.delta.tokens_s, { difference: 10, percent: 100 });
   assert.deepEqual(s.delta.ttft_ms, { difference: 45.5, percent: 455 });
+});
+
+test("laptop mode pairs the loopback API with WebGPU, repeated loads and output agreement", () => {
+  const s = simulate({ mode: "laptop", differ: true });
+  assert.ok(s.complete);
+  assert.equal(s.rows.length, 120);
+  assert.equal(s.rows.filter(r => r.phase === "measure").map(r => r.arm).join(""),
+    ["A", "B", "B", "A", "A", "B", "B", "A", "A", "B"].map(a => a.repeat(10)).join(""));
+  assert.deepEqual(s.results.A.counts, { ttft_ms: 50, tokens_s: 50 });
+  assert.deepEqual(s.loads.A.seconds, { n: 5, median: 3, min: 1, max: 5 });
+  assert.deepEqual(s.loads.B.rss_delta_mb, { n: 5, median: 300, min: 100, max: 500 });
+  assert.equal(s.loads.B.vram_delta_mb.median, 30);
+  assert.deepEqual(s.same_output, { same: 45, pairs: 50 });
+  assert.match(chart(s), /CUDA API/);
 });
 
 test("changed container without cold flag costs a separate attempt and two fresh warmups", () => {

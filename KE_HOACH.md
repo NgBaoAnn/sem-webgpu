@@ -34,7 +34,7 @@
 - [ ] Viết phần đối chứng, chi phí và giới hạn do mạng, máy chủ hoặc khác biệt model. Trình bày câu hỏi nghiên cứu và các biến giữ cố định.
 - [ ] Ghép `slides.pdf` và video có đủ 3 người trình bày, tối đa 8 phút. Ghi link vào `TALK.md` và kiểm tra quyền xem bằng cửa sổ riêng tư.
 
-Đã chuẩn bị [API](src/cloud/modal_app.py), [cách kiểm soát chi phí](docs/modal.md), [phần báo cáo](REPORT.md), [slide](docs/nhat-dat.pdf), [lời thoại và cách ghép](docs/trinh-bay.md). Đã [đối chiếu hai prompt](test/cloud.test.mjs) với log WebGPU của Bảo An và kiểm tra trạng thái cache trong [báo cáo](REPORT.md). Chưa triển khai Modal hay đo A/B chính thức.
+Đã chuẩn bị [API](src/cloud/modal_app.py), [cách kiểm soát chi phí](docs/modal.md), [phần báo cáo](REPORT.md), [slide](docs/nhat-dat.pdf), [lời thoại và cách ghép](docs/trinh-bay.md). Đã [đối chiếu hai prompt](test/cloud.test.mjs) với log WebGPU của Bảo An và kiểm tra trạng thái cache trong [báo cáo](REPORT.md). Ngày 25/12 đã sửa [replay trên Windows](.gitattributes) và nạp thử mã Modal ngoại tuyến với SDK 1.7.1. Chưa triển khai Modal hay đo A/B chính thức.
 
 ## Gia An · Benchmark và phân tích
 

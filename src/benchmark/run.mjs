@@ -4,14 +4,51 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { isDeepStrictEqual as equal } from "node:util";
 import os from "node:os";
+import { setTimeout as sleep } from "node:timers/promises";
 import { capture, connection } from "../cloud/stream.mjs";
 import { protocol, schedule } from "./protocol.mjs";
+import { vram } from "./memory.mjs";
+import { startServer } from "./server.mjs";
 import { analyze, chart, displaySummary } from "./analysis.mjs";
 import pkg from "../../package.json" with { type: "json" };
 
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 const save = (path, data) => writeFile(path, JSON.stringify(data, null, 2) + "\n", { flag: "wx" });
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
+
+// Open one engine at a time for a round and record what it costs to hold it.
+function laptopEngines(env, memory, openBrowser) {
+  let key, engine;
+  env.chrome_args = ["--force_high_performance_gpu"];
+  env.loads = { A: [], B: [] };
+  async function close() {
+    if (!engine) return;
+    engine.entry.vram_mb = vram();
+    const { samples, arm, round } = engine;
+    await engine.close();
+    memory.push(...samples.map(s => ({ arm, round, ...s })));
+    engine = null;
+    await sleep(3000); // let the driver release memory before the next baseline
+  }
+  async function run(task) {
+    const { arm, round } = task;
+    if (key !== arm + round) {
+      await close();
+      const samples = [], info = {}, vram_baseline_mb = vram();
+      const opened = arm === "A" ? await startServer(samples, info) : await openBrowser(info, samples, env.chrome_args);
+      const entry = { round, seconds: info.load.seconds, vram_baseline_mb, ...(arm === "B" && { load: info.load }) };
+      engine = { ...opened, entry, samples, arm, round };
+      if (arm === "B" && info.load.vendor !== "nvidia") throw Error("Chrome did not select the NVIDIA GPU used by arm A");
+      const { load, ...rest } = info;
+      Object.assign(env, rest);
+      env.loads[arm].push(entry);
+      key = arm + round;
+      console.log("round", round, arm, "load (s)", entry.seconds.toFixed(2));
+    }
+    return engine.run(task);
+  }
+  return { run, close };
+}
 
 export async function runBenchmark(mode) {
   if (mode === "ab") connection(); // validate credentials and budget before starting Chrome
@@ -30,20 +67,25 @@ export async function runBenchmark(mode) {
     env.budget = { credit_usd: Number(process.env.B1_CREDIT_USD), zero_spend_confirmed: true,
       max_slots: 64, source: "operator confirmation, not a billing statement" };
   }
-  const memory = [];
+  if (env.os === "win32") {
+    env.power = execFileSync("powershell", ["-NoProfile", "-Command", "Add-Type -A System.Windows.Forms;" +
+      "'AC ' + [Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus + ', ' + (powercfg /getactivescheme)"],
+      { encoding: "utf8" }).trim();
+  }
+  const memory = [], laptop = mode === "laptop";
   console.log(dir);
-  const browser = await openBrowser(env, memory);
+  const browser = laptop ? laptopEngines(env, memory, openBrowser) : await openBrowser(env, memory);
   let state;
   try {
     await mkdir("results", { recursive: true });
     await mkdir(dir);
     await mkdir(join(dir, "raw"));
-    await save(join(dir, "environment.json"), env);
+    if (!laptop) await save(join(dir, "environment.json"), env);
     const plan = schedule(env);
     state = plan.next();
     while (!state.done) {
       const task = state.value;
-      const raw = task.arm === "A" ? await capture(task) : await browser.run(task);
+      const raw = task.arm === "A" && !laptop ? await capture(task) : await browser.run(task);
       const entry = { task, raw };
       await save(join(dir, "raw", task.file), entry);
       console.log(task.file, raw.error ?? "");
@@ -51,6 +93,7 @@ export async function runBenchmark(mode) {
     }
   } finally {
     await browser.close();
+    if (laptop) await save(join(dir, "environment.json"), env); // loads are known only now
   }
   await save(join(dir, "memory.json"), { samples: memory, error: env.memory_error ?? null });
   const summary = analyze(env, state.value, memory);
@@ -62,7 +105,7 @@ export async function runBenchmark(mode) {
 }
 
 export async function replayBenchmark(dir, env) {
-  if (!equal(env.protocol, protocol) || !["ab", "local"].includes(env.mode)) throw Error("Protocol mismatch");
+  if (!equal(env.protocol, protocol) || !["ab", "laptop", "local"].includes(env.mode)) throw Error("Protocol mismatch");
   const plan = schedule(env);
   let state = plan.next();
   while (!state.done) state = plan.next(await read(join(dir, "raw", state.value.file)));

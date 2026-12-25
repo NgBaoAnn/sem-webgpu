@@ -22,7 +22,7 @@ Trên PowerShell có chặn script, thay `npm` bằng `npm.cmd`. Replay chỉ c�
 | check-vi | 97 | 220,05 | 53,56 |
 | check-en | 1 | 52,91 | Không đủ token |
 
-Với API, replay giải mã lại các byte gốc trong `raw/*.json`, tính số đo rồi mới so với `summary.json`. Lệnh in `Replay matches summary.json` nếu khớp và trả mã lỗi khi có chênh lệch hoặc mẫu lỗi. Không sửa log gốc. [Phép tính tay, giới hạn và nguồn](REPORT.md) giải thích vì sao hai lượt này chưa đo được chênh lệch WebGPU và Modal.
+Với API, replay giải mã lại các byte gốc trong `raw/*.json`, tính số đo rồi mới so với `summary.json`. Lệnh in `Replay matches summary.json` nếu khớp và trả mã lỗi khi có chênh lệch hoặc mẫu lỗi. Không sửa log gốc. [.gitattributes](.gitattributes) giữ ký tự xuống dòng LF trên Windows để biểu đồ khớp từng byte. [Phép tính tay, giới hạn và nguồn](REPORT.md) giải thích vì sao hai lượt này chưa đo được chênh lệch WebGPU và Modal.
 
 ## Chạy mới hoàn toàn trên laptop NVIDIA
 
@@ -62,7 +62,7 @@ Có thể dùng `npm run measure -- --local` trên cả PowerShell. Bộ đo ki�
 
 ### Đo cả Modal và WebGPU
 
-Bảo An chạy trên cùng laptop với WebGPU sau khi Nhật Đạt xác nhận ngân sách và mở [endpoint của nhóm](docs/modal.md). Cài dependencies và tải model trước khi mở phiên tính phí. Dùng đúng các biến phía client trong hướng dẫn Modal và **thay** lệnh thử `--cloud` bằng `npm run measure -- --ab` trong khối `try`. Trên macOS, với biến xác thực đã cấp cho shell, lệnh tương đương là `B1_MODE=ab npm run measure`. Không lưu khóa trong repo. Chế độ này tự chạy cả 2 prompt thử nên không cần gọi thêm `--cloud`.
+Bảo An chạy trên cùng laptop với WebGPU sau khi Nhật Đạt xác nhận ngân sách và mở [endpoint của nhóm](docs/modal.md). Cài dependencies và tải model trước khi mở phiên tính phí. Dùng đúng các biến phía client trong hướng dẫn Modal. Trong khối `try`, chạy `npm run measure -- --cloud` để đánh thức container, rồi chạy ngay `npm run measure -- --ab` nếu lệnh đầu thành công. Trên macOS, với biến xác thực đã cấp cho shell, lệnh tương đương là `B1_MODE=ab npm run measure`. Không lưu khóa trong repo. Chế độ này tự chạy lại 2 prompt thử trong cùng phiên. Lệnh `--cloud` trước đó dùng thêm 2 lượt và chỉ để tránh hết giờ chờ khi container khởi động.
 
 - Mỗi phía có 2 lượt thử và 2 lượt làm nóng. Bộ đo so khớp revision, checksum, tham số sinh, ID đầu vào và kiểm tra backend. Lần lượt gửi A rồi B cho mỗi prompt ở vòng lẻ, B rồi A ở vòng chẵn. Không ghép hai phiên riêng lẻ thành một cặp.
 - Mỗi phía cần 50 mẫu chính. A dùng 54 lượt nếu không có sự cố. Hạn mức của máy chủ là 64 lượt cho cùng mã ngân sách. Khi container đổi hoặc báo khởi động lại, lượt đó không vào thống kê. Bộ đo làm nóng lại A hai lần trước khi đo tiếp và lưu lý do cùng đường dẫn lượt cũ trong `retry`.

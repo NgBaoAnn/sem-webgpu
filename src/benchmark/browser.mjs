@@ -1,24 +1,19 @@
 import { chromium } from "playwright-core";
 import { createServer } from "vite";
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
-import { setTimeout as sleep } from "node:timers/promises";
-
-const exec = promisify(execFile);
+import { watchMemory } from "./memory.mjs";
 
 // Timestamp at the Node client, just like capture() does for SSE. Keep the
 // original browser times separately to quantify the automation overhead.
-export async function openBrowser(env, memory) {
+export async function openBrowser(env, memory, args = []) {
   const server = await createServer({ server: { host: "127.0.0.1", port: 0, hmr: false }, logLevel: "error" });
-  let browser, sampling = false, sampler, active;
+  let browser, watcher, active;
   async function close() {
-    sampling = false;
-    await sampler;
+    await watcher?.stop();
     try { await browser?.close(); } finally { await server.close(); }
   }
   try {
     await server.listen();
-    browser = await chromium.launch({ channel: "chrome", headless: false });
+    browser = await chromium.launch({ channel: "chrome", headless: false, args });
     env.browser = browser.version();
     const page = await browser.newPage();
     await page.addInitScript(() => {
@@ -42,25 +37,10 @@ export async function openBrowser(env, memory) {
       await window.api.checkGPU();
       return { effectiveType: navigator.connection?.effectiveType, rtt_ms: navigator.connection?.rtt };
     });
-    if (process.platform === "darwin") {
+    if (["darwin", "win32"].includes(process.platform)) {
       const cdp = await browser.newBrowserCDPSession();
-      async function sample() {
-        const { processInfo } = await cdp.send("SystemInfo.getProcessInfo");
-        const pids = processInfo.map(p => p.id).filter(id => id > 0);
-        const { stdout: rss } = await exec("ps", ["-o", "rss=", "-p", pids.join(",")], { encoding: "utf8" });
-        const mb = rss.trim().split(/\s+/).reduce((sum, kb) => sum + Number(kb), 0) * 1024 / 1e6;
-        memory.push({ ms: performance.now(), phase: active?.id ?? (env.load ? "ready" : "load"), mb });
-      }
-      env.memory_method = "CDP Chrome process RSS sum via ps, decimal MB, 250 ms sleep";
-      await sample();
-      memory[0].phase = "baseline";
-      sampling = true;
-      sampler = (async () => {
-        while (sampling) {
-          await sleep(250);
-          if (sampling) await sample();
-        }
-      })().catch(() => { env.memory_error = "RSS sampling interrupted"; });
+      const pids = async () => (await cdp.send("SystemInfo.getProcessInfo")).processInfo.map(p => p.id).filter(id => id > 0);
+      watcher = await watchMemory(pids, () => active?.id ?? (env.load ? "ready" : "load"), memory, env);
     }
     env.load = await page.evaluate(async () => {
       window.engine = await window.api.loadLocal();

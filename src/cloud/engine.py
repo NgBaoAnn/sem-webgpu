@@ -49,6 +49,7 @@ class Engine:
 
         start = time.monotonic()
         verify(root)
+        load_start = time.monotonic()
         self.tokenizer = tokenizers.Tokenizer.from_file(str(root / "tokenizer.json"))
         template = json.loads((root / "tokenizer_config.json").read_text("utf8"))["chat_template"]
         self.chat = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True).from_string(template)
@@ -66,6 +67,7 @@ class Engine:
             if self.session.get_providers()[0] != "CUDAExecutionProvider":
                 raise RuntimeError("CUDA is unavailable")
             self.session.disable_fallback()
+            load_s = time.monotonic() - load_start
             self.cache_names = {
                 v.name.replace("present.", "past_key_values."): v.name
                 for v in self.session.get_outputs() if v.name.startswith("present.")
@@ -79,7 +81,7 @@ class Engine:
             ops = profile_ops(trace)
         self.info = dict(**SPEC, gpu=gpu, onnxruntime=ort.__version__, numpy=np.__version__,
                          tokenizers=tokenizers.__version__, probe_ops=ops,
-                         init_s=time.monotonic() - start)
+                         load_s=load_s, init_s=time.monotonic() - start)
 
     def encode(self, prompt):
         text = self.chat.render(messages=[{"role": "user", "content": prompt}],

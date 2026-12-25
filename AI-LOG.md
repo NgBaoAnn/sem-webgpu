@@ -20,6 +20,14 @@
 
 **Changed khi tích hợp.** Công cụ đối chiếu đầu tiên của Codex dùng Transformers.js 3.8.1 và giả định kết quả áp dụng chat template là một mảng. Khi chạy với bản 4.3.2 trong package-lock của nhóm, kiểm thử báo nhận object chứa cả input_ids và attention_mask. Đã sửa để dùng đúng hai bước như [mã WebGPU](src/local/index.js), sau đó kiểm tra lại cả bốn prompt với 4.3.2. [Hai prompt chung](results/loopback-2026-12-21T14-27-59.116Z-ccc27de9/raw) có dãy ID đầu vào và đầu ra trùng log Chrome.
 
+## Nhật Đạt, 25/12/2026
+
+**Công cụ và phạm vi.** Claude Code hỗ trợ đọc lại đề, chạy kiểm thử trên Windows, rà mã Modal ngoại tuyến và sửa hướng dẫn.
+
+**Lỗi và cách phát hiện.** Sau khi kéo bản có benchmark WebGPU về Windows, `npm run measure -- --replay` báo `Replay differs` và 1/16 test thất bại, dù log không đổi. `git ls-files --eol` cho thấy Git đã đổi LF thành CRLF trong `chart.svg`, còn [replay](src/benchmark/run.mjs) so từng byte. Trong một bản clone tạm, chỉ đổi tệp này về LF thì replay khớp.
+
+**Changed.** Thêm [.gitattributes](.gitattributes) để mọi bản clone dùng LF, giữ nguyên phép so chặt của replay. Clone mới trên Windows với `core.autocrlf=true` qua đủ 16 test. Sửa [hướng dẫn Modal](docs/modal.md) vì bản cũ dùng `Read-Host -MaskInput`, tham số không có trong Windows PowerShell 5.1. Bổ sung bước đánh thức container vì client chỉ chờ 120 giây trong khi máy chủ cho phép khởi động 180 giây.
+
 ## Gia An (bingsu), 21–22/12/2026
 
 **Công cụ và phạm vi.** OpenAI Codex hỗ trợ đọc rubric, xây bộ prompt, điều phối các lượt đo, kiểm tra replay, tính trung vị, vẽ biểu đồ, tổng hợp báo cáo và chuẩn bị slide.
