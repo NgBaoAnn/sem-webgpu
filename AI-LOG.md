@@ -28,6 +28,14 @@
 
 **Changed.** Thêm [.gitattributes](.gitattributes) để mọi bản clone dùng LF, giữ nguyên phép so chặt của replay. Clone mới trên Windows với `core.autocrlf=true` qua đủ 16 test. Sửa [hướng dẫn Modal](docs/modal.md) vì bản cũ dùng `Read-Host -MaskInput`, tham số không có trong Windows PowerShell 5.1. Bổ sung bước đánh thức container vì client chỉ chờ 120 giây trong khi máy chủ cho phép khởi động 180 giây.
 
+**Đo sai thứ cần đo.** Bản đầu của Claude nạp API CUDA và WebGPU cùng lúc rồi gửi xen kẽ. Phép thử chạy trọn vẹn, không báo lỗi. Khi đọc [log](results/trials/bench-laptop-1798172558345-54cf9107/environment.json) thấy hai bên chiếm khoảng 2.521 và 1.599 MB, gần hết card 4 GB, và TTFT của A dao động 53,74–93,90 ms giữa các vòng. Đã đổi sang mỗi lúc một engine, tiến trình mới mỗi vòng. Phiên chính còn 47,46–48,45 ms.
+
+**Kiểm tra giả định về GPU.** Mã demo có sẵn chỉ kiểm tra adapter không phải bản giả lập. Khi in `adapter.info` trên laptop hai GPU, Chrome trả về Intel dù trang xin `high-performance`. [Tài liệu Chrome](https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips) xác nhận tùy chọn này không có tác dụng trên Windows. Bộ đo nay dừng nếu không phải GPU NVIDIA, và nhóm đo thêm một phiên với GPU mặc định.
+
+**Phiên chính thức đầu tiên bị dừng.** Ở vòng 5, Chrome hết giờ khi mở trang tại 127.0.0.1. Thử riêng cho thấy Node nhận trang trong 57 ms còn Chrome treo, và hết treo khi thêm `--no-proxy-server`. Đã thêm cờ này, giữ [log bị dừng](results/interrupted/bench-laptop-1798173510097-7dd36adb) và đo lại từ đầu, không ghép hai phiên.
+
+**Rejected.** Không dùng 50 lượt trên Apple M2 làm bên B cho API trên RTX 3050 Ti vì khác máy. Không kết luận WebGPU tốn RAM hơn, dù trung vị cao hơn, vì khoảng min–max của hai bên chồng nhau.
+
 ## Gia An (bingsu), 21–22/12/2026
 
 **Công cụ và phạm vi.** OpenAI Codex hỗ trợ đọc rubric, xây bộ prompt, điều phối các lượt đo, kiểm tra replay, tính trung vị, vẽ biểu đồ, tổng hợp báo cáo và chuẩn bị slide.

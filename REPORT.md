@@ -1,49 +1,64 @@
 https://github.com/NgBaoAnn/sem-webgpu
 
-# B1 · Qwen2.5 trên WebGPU và qua API Modal
+# B1 · Qwen2.5 trong trình duyệt bằng WebGPU so với API CUDA trên cùng laptop
 
 ## Câu hỏi và đối chứng
 
-Trên cùng laptop và tập prompt, chuyển Qwen2.5-0.5B-Instruct q4 từ API Modal sang WebGPU trong trình duyệt làm thay đổi thời gian chờ token đầu tiên (ms) và tốc độ sinh (token/s) bao nhiêu? Người dùng cần thêm bao nhiêu thời gian tải (s) và bộ nhớ (MB)?
+Trên cùng một laptop và cùng GPU, khi chuyển Qwen2.5-0.5B-Instruct q4 từ API cục bộ dùng CUDA vào trình duyệt dùng WebGPU, thời gian chờ token đầu tiên (TTFT, ms) và tốc độ sinh (token/s) thay đổi bao nhiêu? Người dùng trả thêm bao nhiêu thời gian nạp (s) và bộ nhớ (MB)?
 
-**A** dùng FastAPI và ONNX Runtime trên Modal, dự kiến GPU T4. Máy chủ gửi từng ID token qua SSE. **B** dùng Transformers.js với WebGPU. Nhóm giữ cố định laptop, hệ điều hành, trình duyệt, 10 prompt, trọng số q4, tokenizer và chat template tại [cùng revision](src/cloud/model.json). Mỗi lượt gửi một yêu cầu độc lập. Mỗi bước chọn token có xác suất cao nhất, hệ số phạt lặp 1, dừng ở ID 151645 hoặc 151643 hoặc sau 128 token mới. Mỗi phía cần hai lượt làm nóng trước năm vòng đo, đảo thứ tự A/B giữa các vòng.
+- **A, đối chứng.** FastAPI và ONNX Runtime 1.23.2 với CUDA, gửi từng ID token qua SSE tại 127.0.0.1.
+- **B, thay đổi.** Transformers.js 4.3.2 và ONNX Runtime Web 1.31.0-dev trong Chrome 159, dùng WebGPU.
+- **Giữ cố định.** Laptop, GPU, nguồn điện, [tệp trọng số q4, tokenizer và tham số sinh](src/cloud/model.json) có cùng SHA-256, [10 prompt tiếng Việt và tiếng Anh](data/prompts.json), một yêu cầu mỗi lần, chọn token xác suất cao nhất, tối đa 128 token mới.
 
-## WebGPU trên Apple M2
+Thứ thay đổi là nơi thực thi, gồm cả trình duyệt lẫn backend GPU đi kèm. Phép đo không tách riêng phần của từng lớp. ID đầu vào giống nhau, và **50/50 cặp câu trả lời có ID đầu ra trùng khớp**, nên hai bên sinh cùng số token.
 
-Sau khi model đã sẵn sàng, [50 lượt WebGPU](results/bench-local-1797877450073-e49e4ebd/summary.json) cho **TTFT trung vị 134,45 ms** và **34,65 token/s**. Chưa có phiên Modal được xác nhận ngân sách và endpoint, nên chưa thể tính chênh lệch A/B. Hai phép thử API qua localhost chỉ kiểm tra cách đo.
+## Cách đo
 
-[Môi trường](results/bench-local-1797877450073-e49e4ebd/environment.json) ngày 22/12/2026 giờ Việt Nam gồm Apple M2, RAM 8 GiB, macOS 26.6, Chrome 159.0.8154.112, Node 22.19.0, Transformers.js 4.3.2 và ONNX Runtime Web 1.31.0-dev.20260914-8d85527a0. Phiên chạy từ commit `91e7880` với cây mã đo sạch. Mỗi lượt có lệnh compute trên WebGPU. Chưa xác định được từng phép toán chạy trên CPU.
+[Môi trường](results/bench-laptop-1798174435406-41811f21/environment.json) ngày 25/12/2026 gồm Intel Core i5-12500H, RAM 8 GB, RTX 3050 Ti Laptop 4 GB (driver 546.30), Windows 11, Node 22.20.0, cắm sạc. Mã đo ở commit `4a3803c`, cây mã sạch.
 
-Nhóm tách hai lượt thử và hai lượt làm nóng, sau đó chạy tuần tự [10 prompt tiếng Việt và tiếng Anh](data/prompts.json) trong mỗi vòng. Mỗi ô vòng là trung vị của 10 prompt. Hai cột cuối tổng hợp 5 trung vị đó, trước khi làm tròn. Cả hai chỉ số đều đủ 50 mẫu. Phiên [bị ngắt trước đó](results/interrupted/bench-local-1797867259349-a5759f18) không tham gia thống kê.
+Lệnh `npm run measure -- --laptop` chạy 5 vòng và đảo thứ tự A/B giữa các vòng. Mỗi vòng mở tiến trình mới cho từng bên, nạp model, làm nóng 2 lượt rồi đo 10 prompt. **Mỗi lúc chỉ có một engine trong bộ nhớ.** Trong [phiên thử đầu](results/trials/bench-laptop-1798172558345-54cf9107/summary.json), hai engine được nạp cùng lúc và TTFT của A dao động 53,74–93,90 ms giữa các vòng. Khi tách ra, khoảng này còn 47,46–48,45 ms.
 
-| Chỉ số | Vòng 1 | Vòng 2 | Vòng 3 | Vòng 4 | Vòng 5 | Trung vị | Min–max |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| TTFT (ms) | 138,31 | 133,22 | 132,16 | 134,45 | 147,35 | **134,45** | 132,16–147,35 |
-| Tốc độ (token/s) | 34,95 | 34,65 | 34,78 | 33,82 | 31,75 | **34,65** | 31,75–34,95 |
+Client Node dùng một đồng hồ `performance.now()` cho cả hai bên, từ lúc gửi đến lúc nhận ID nội dung. Với N token, tốc độ bằng (N − 1) chia số giây từ token đầu đến token cuối. Tính tay với p01, vòng 1, 45 token:
 
-[Biểu đồ từng prompt](results/bench-local-1797877450073-e49e4ebd/chart.svg) cho thấy khoảng theo vòng che bớt biến động của từng yêu cầu. Với p09, cả 5 câu trả lời đều có 22 token nhưng TTFT dao động từ 153,18 đến **456,80 ms**. [Lượt chờ lâu nhất](results/bench-local-1797877450073-e49e4ebd/raw/013-measure-1-B-p09.json) vẫn đạt 36,63 token/s sau token đầu. Chưa đủ bằng chứng xác định nguyên nhân, nên nhóm giữ nguyên mẫu.
+- [A](results/bench-laptop-1798174435406-41811f21/raw/003-measure-1-A-p01.json): TTFT = 12.058,89 − 12.010,55 = 48,34 ms. Tốc độ = 44 / 0,72857 = 60,39 token/s.
+- [B](results/bench-laptop-1798174435406-41811f21/raw/015-measure-1-B-p01.json): TTFT = 47.952,88 − 47.821,29 = 131,59 ms. Tốc độ = 44 / 1,15976 = 37,94 token/s.
 
-## Đo và đối chiếu
+## Kết quả
 
-Client Node dùng `performance.now()` từ lúc gửi tới khi nhận ID nội dung qua Playwright (B) hoặc SSE (A). B tính cả thời gian chuyển dữ liệu giữa Chrome và Node. A còn chịu ảnh hưởng của mạng, hàng đợi và cách gộp sự kiện. Nhiều ID trong một lần đọc SSE có chung mốc nhận. Tốc độ khi đó phản ánh thời điểm nhận ở client, không suy ra thời điểm GPU sinh từng ID. Bỏ qua metadata và ID đặc biệt. Với N ≥ 2 và hai mốc khác nhau, tốc độ bằng (N − 1) chia số giây từ ID đầu đến ID cuối.
+Số chính là trung vị của 5 vòng, trong ngoặc là min–max. Với TTFT và tốc độ, giá trị mỗi vòng là trung vị của 10 prompt. [Đủ 50 lượt hợp lệ mỗi bên, không có lỗi](results/bench-laptop-1798174435406-41811f21/summary.json).
 
-- [WebGPU p01, vòng 1](results/bench-local-1797877450073-e49e4ebd/raw/005-measure-1-B-p01.json) có 45 token. TTFT = 20.981,3534 − 20.806,2162 ≈ 175,14 ms. Tốc độ = 44 / 1,234816 ≈ 35,63 token/s.
-- [API thử trên Windows, RTX 3050 Ti](results/loopback-2026-12-21T14-17-19.610Z-e9485a70/raw) dùng ONNX Runtime 1.23.2. Mẫu tiếng Việt có TTFT = 353,3762 − 133,3232 ≈ 220,05 ms. Với 97 token, tốc độ = 96 / 1,792364 ≈ 53,56 token/s. Mẫu tiếng Anh có TTFT 52,91 ms và chỉ một token nên không tính tốc độ.
-- Với [hai prompt chung](src/cloud/probes.json), [API laptop](results/loopback-2026-12-21T14-27-59.116Z-ccc27de9/raw) và [Chrome](results/bench-local-1797877450073-e49e4ebd/raw) khớp cả 40 ID đầu vào mỗi prompt, cùng trả “Tokyo” và “1 2 3 4 5”. [Kiểm thử](test/cloud.test.mjs) đối chiếu cấu hình, ID và đầu ra của lần thử gốc. Phiên A/B phải kiểm tra lại trên Modal, tách từng lần đổi container và làm nóng lại trước khi đo.
+| Chỉ số | A · API CUDA | B · WebGPU | B − A |
+|---|---:|---:|---:|
+| TTFT (ms) | 47,78 [47,46–48,45] | **89,09** [87,32–99,63] | +41,31 (+86,47%) |
+| Tốc độ (token/s) | 60,06 [57,37–64,77] | **32,05** [31,54–39,41] | −28,01 (−46,64%) |
+| Nạp model từ máy (s) | 4,88 [4,47–5,03] | 15,82 [14,46–16,32] | +10,95 |
+| RSS tăng tối đa (MB) | 2.855,50 [2.601,98–3.082,65] | 3.050,47 [2.958,33–3.491,67] | +194,97 |
+| Bộ nhớ GPU tăng (MB) | 2.518,68 [2.269,12–2.520,78] | 1.772,09 [1.771,04–1.772,09] | −746,59 |
 
-## Chi phí và khuyến nghị
+WebGPU chậm hơn ở cả hai chỉ số, và khoảng min–max của hai bên không chồng nhau. Khoảng RSS có chồng nhau, nên chưa kết luận được bên nào tốn RAM hơn. WebGPU chiếm ít bộ nhớ GPU hơn. [Biểu đồ theo prompt](results/bench-laptop-1798174435406-41811f21/chart.svg) cho thấy B cần nhiều thời gian hơn ở hai prompt đầu mỗi vòng, dù đã làm nóng: trung vị p01 là 184,01 ms, còn p05 là 77,35 ms. Nhóm chưa xác định nguyên nhân và giữ nguyên các mẫu này.
 
-Một lần nạp từ localhost mất **11,29 s**, truyền 786.157.120 byte trọng số qua HTTP, chưa tính tải từ Hugging Face. [427 mẫu RSS](results/bench-local-1797877450073-e49e4ebd/memory.json) cho thấy Chrome tăng từ 663,06 MB lên đỉnh 1.904,66 MB khi nạp, tăng **1.241,60 MB**. Nhóm dùng CDP lấy PID và cộng RSS bằng `ps`, nghỉ 250 ms giữa các mẫu. RSS có thể đếm trùng bộ nhớ dùng chung, bỏ sót đỉnh ngắn và không đo riêng VRAM. Chưa đo lặp tải theo trạng thái cache.
+**Chrome không tự dùng GPU mạnh.** Trên laptop Windows có hai GPU, Chrome bỏ qua `powerPreference` và thường chọn GPU tích hợp ([Chrome](https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips)). Phép so sánh trên phải mở Chrome với `--force_high_performance_gpu`. [Phiên riêng với lựa chọn mặc định](results/bench-local-1798173918476-d5567473/summary.json) chạy trên Intel gen-12lp, đủ 50 lượt, cho TTFT **227,26 ms** [214,78–303,24] và **16,08 token/s** [8,40–16,73]. Hai vòng cuối chỉ còn 8,40 và 8,99 token/s, chưa rõ nguyên nhân. Người dùng bình thường trên máy này sẽ gần với các số đó hơn.
 
-Với 50 yêu cầu dùng chung một lần nạp, chi phí nạp phân bổ khoảng **0,23 s/yêu cầu** (11,29 / 50). Người dùng đầu tiên vẫn phải chờ toàn bộ thời gian nạp. Nên thử WebGPU cho phiên nhiều lượt trên máy đủ bộ nhớ, nhất là khi cần giữ prompt tại máy. Với tác vụ một lần, máy thiếu RAM hoặc trình duyệt không cấp GPU phần cứng, nên có lựa chọn API. Chưa thể khẳng định API nhanh hơn hoặc rẻ hơn.
+## Khuyến nghị
 
-[Dự toán Modal](docs/modal.md) cho 30 phút với một T4, hai lõi CPU và 8 GiB RAM là khoảng 0,35 USD trước credit và chi phí khác. Chưa phát sinh lượt gọi Modal trong phép đo này. Chỉ tính B − A và 100 × (B − A) / A khi có đủ hai phía cùng phiên, bỏ phần trăm nếu A bằng 0. Kết quả hiện tại giới hạn ở một máy, một lần nạp và tập prompt trên.
+- **Nên dùng WebGPU** khi không muốn người dùng cài Python và CUDA, khi prompt cần ở lại trên máy, và khi một phiên có nhiều lượt hỏi để bù thời gian nạp. Tốc độ 32,05 token/s vẫn hiển thị được theo luồng.
+- **Không nên dùng** cho câu hỏi đơn lẻ, vì phải chờ thêm 15,82 s để nạp, chưa kể lần đầu tải 786.157.120 byte. Cũng nên tránh khi máy ít RAM, khi cần tốc độ cao nhất, hoặc khi phải chạy trên mọi trình duyệt. MDN xếp WebGPU vào nhóm [chưa đạt Baseline](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API). Nên có phương án dự phòng.
+- **Trước khi triển khai**, đọc `adapter.info` để biết GPU thực tế và đo trên GPU tích hợp.
 
-## Nguồn kỹ thuật
+## Giới hạn
 
-Đọc ngày 21/12/2026, đối chiếu bổ sung ngày 22/12/2026.
+- Kết quả thuộc về một laptop, một model 0,5B và 10 prompt ngắn. GPU, driver, chế độ nguồn, nhiệt độ hoặc phiên bản Chrome khác có thể đổi kết quả. Nhóm không đo cloud, nên không kết luận về mạng hay chi phí thuê máy chủ.
+- Hai bên dùng hai bản ONNX Runtime và hai kênh truyền khác nhau. TTFT của B gồm khoảng 1,81 ms (trung vị) chuyển từ Chrome sang Node, tính bằng hiệu giữa mốc Node và `local.metrics.ttft_ms` trong từng log.
+- Một số phép toán của A như Gather và Concat chạy trên CPU, xem `probe_ops` trong log. B có lệnh WebGPU compute ở mọi lượt, nhưng nhóm chưa xác định được phép toán nào chạy trên CPU.
+- Thư viện CUDA là bản 12.4 để hợp với driver 546.30, trong khi [tài liệu ONNX Runtime](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) ghi bản build 1.23 cần CUDA 12.8. Chương trình chạy đúng và đã xác nhận MatMulNBits trên CUDA, nhưng bản đúng khuyến nghị có thể cho tốc độ khác.
+- RSS cộng theo tiến trình có thể đếm trùng vùng nhớ dùng chung. Bộ nhớ GPU là số của cả card, đọc cuối mỗi vòng, nên có thể bỏ sót đỉnh ngắn. Thời gian nạp không gồm mở tiến trình và kiểm tra SHA-256.
+- [50 lượt trên Apple M2](results/bench-local-1797877450073-e49e4ebd/summary.json) là dữ liệu tham khảo từ máy khác, không dùng để tính chênh lệch.
 
-- Client · [Node 22.19.0](https://nodejs.org/en/blog/release/v22.19.0), [đồng hồ](https://nodejs.org/api/perf_hooks.html#performancenow), [Playwright](https://playwright.dev/docs/api/class-page#page-expose-function), [gói ONNX Runtime Web](https://www.npmjs.com/package/onnxruntime-web/v/1.31.0-dev.20260914-8d85527a0). Phiên bản trên máy lấy từ log và [khóa phụ thuộc](package-lock.json).
-- Hugging Face · [trọng số ONNX](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/tree/main/onnx), [cấu hình sinh](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/blob/main/generation_config.json), [Transformers.js 4.3.2](https://github.com/huggingface/transformers.js/releases/tag/4.3.2) và [q4 trên WebGPU](https://huggingface.co/docs/transformers.js/en/guides/dtypes).
-- Microsoft · [ONNX Runtime 1.23.2](https://pypi.org/project/onnxruntime-gpu/1.23.2/), [CUDA](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html), [I/O Binding](https://onnxruntime.ai/docs/api/python/api_summary.html) và [profiling](https://onnxruntime.ai/docs/performance/tune-performance/profiling-tools.html).
-- Modal · [SDK 1.7.1](https://pypi.org/project/modal/1.7.1/), [streaming](https://modal.com/docs/guide/streaming-endpoints), [giá](https://modal.com/pricing), [thanh toán](https://modal.com/docs/guide/billing) và [ngân sách](https://modal.com/docs/guide/budgets).
+## Nguồn
+
+Các nguồn ghi (25/12) được đọc ngày 25/12/2026, các nguồn còn lại ngày 21–22/12/2026. Phiên bản thực tế lấy từ log và [khóa phụ thuộc](package-lock.json).
+
+- WebGPU: [chọn GPU trong Chrome trên Windows](https://developer.chrome.com/docs/web-platform/webgpu/troubleshooting-tips) (25/12), [trạng thái trên MDN](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API) (25/12), [`powerPreference` chỉ là gợi ý](https://developer.mozilla.org/en-US/docs/Web/API/GPU/requestAdapter) (25/12).
+- ONNX Runtime: [yêu cầu CUDA](https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html) (25/12), [bản 1.23.2](https://pypi.org/project/onnxruntime-gpu/1.23.2/), [bản Web](https://www.npmjs.com/package/onnxruntime-web/v/1.31.0-dev.20260914-8d85527a0), [I/O Binding](https://onnxruntime.ai/docs/api/python/api_summary.html).
+- Hugging Face: [trọng số](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/tree/main/onnx), [Transformers.js 4.3.2](https://github.com/huggingface/transformers.js/releases/tag/4.3.2), [q4 trên WebGPU](https://huggingface.co/docs/transformers.js/en/guides/dtypes).
+- Client: [Node 22.20.0](https://nodejs.org/en/blog/release/v22.20.0) (25/12), [đồng hồ](https://nodejs.org/api/perf_hooks.html#performancenow), [Playwright](https://playwright.dev/docs/api/class-page#page-expose-function).

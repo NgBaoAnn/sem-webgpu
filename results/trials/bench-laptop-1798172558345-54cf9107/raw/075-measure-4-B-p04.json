@@ -1,0 +1,390 @@
+{
+  "task": {
+    "runId": "bench-laptop-1798172558345-54cf9107",
+    "file": "075-measure-4-B-p04.json",
+    "arm": "B",
+    "round": 4,
+    "phase": "measure",
+    "retry": null,
+    "id": "p04",
+    "prompt": "Translate into English: Sau khi tải trang, người dùng có thể tìm kiếm và sắp xếp danh sách sản phẩm."
+  },
+  "raw": {
+    "id": "p04",
+    "prompt": "Translate into English: Sau khi tải trang, người dùng có thể tìm kiếm và sắp xếp danh sách sản phẩm.",
+    "deployment": "webgpu",
+    "started": "2026-12-25T04:28:07.147Z",
+    "received": [
+      {
+        "at_ms": 330682.7922,
+        "ids": [
+          12522
+        ]
+      },
+      {
+        "at_ms": 330709.042,
+        "ids": [
+          498
+        ]
+      },
+      {
+        "at_ms": 330743.649,
+        "ids": [
+          3003
+        ]
+      },
+      {
+        "at_ms": 330768.8933,
+        "ids": [
+          23293
+        ]
+      },
+      {
+        "at_ms": 330795.1701,
+        "ids": [
+          279
+        ]
+      },
+      {
+        "at_ms": 330822.2638,
+        "ids": [
+          2150
+        ]
+      },
+      {
+        "at_ms": 330850.5915,
+        "ids": [
+          11
+        ]
+      },
+      {
+        "at_ms": 330878.4436,
+        "ids": [
+          3847
+        ]
+      },
+      {
+        "at_ms": 330905.7233,
+        "ids": [
+          646
+        ]
+      },
+      {
+        "at_ms": 330936.2031,
+        "ids": [
+          2711
+        ]
+      },
+      {
+        "at_ms": 330965.4051,
+        "ids": [
+          323
+        ]
+      },
+      {
+        "at_ms": 330992.1815,
+        "ids": [
+          30235
+        ]
+      },
+      {
+        "at_ms": 331021.3471,
+        "ids": [
+          279
+        ]
+      },
+      {
+        "at_ms": 331050.5144,
+        "ids": [
+          1140
+        ]
+      },
+      {
+        "at_ms": 331078.2073,
+        "ids": [
+          315
+        ]
+      },
+      {
+        "at_ms": 331107.4636,
+        "ids": [
+          3871
+        ]
+      },
+      {
+        "at_ms": 331137.1639,
+        "ids": [
+          13
+        ]
+      },
+      {
+        "at_ms": 331164.0326,
+        "ids": [
+          151645
+        ]
+      }
+    ],
+    "sent_ms": 330592.2887,
+    "local": {
+      "started_at": "2026-12-25T04:28:07.148Z",
+      "backend": "webgpu",
+      "prompt": "Translate into English: Sau khi tải trang, người dùng có thể tìm kiếm và sắp xếp danh sách sản phẩm.",
+      "input_ids": [
+        151644,
+        8948,
+        198,
+        2610,
+        525,
+        1207,
+        16948,
+        11,
+        3465,
+        553,
+        54364,
+        14817,
+        13,
+        1446,
+        525,
+        264,
+        10950,
+        17847,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        27473,
+        1119,
+        6364,
+        25,
+        41016,
+        94994,
+        130897,
+        489,
+        524,
+        11,
+        128251,
+        128469,
+        28776,
+        128254,
+        128611,
+        130158,
+        47742,
+        134406,
+        134143,
+        98896,
+        95082,
+        85636,
+        79479,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "model": {
+        "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+        "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+        "dtype": "q4",
+        "sha256": {
+          "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+          "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+          "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+          "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+          "onnx/model_q4.onnx": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+        }
+      },
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 128,
+        "repetition_penalty": 1,
+        "eos_token_id": [
+          151645,
+          151643
+        ]
+      },
+      "load": {
+        "seconds": 14.4935,
+        "source": "localhost",
+        "transfer_bytes": 786157120,
+        "cache": "server",
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "runtime": "1.31.0-dev.20260914-8d85527a0"
+      },
+      "events": [
+        {
+          "ms": 88.80000000074506,
+          "raw": [
+            12522
+          ],
+          "ids": [
+            12522
+          ]
+        },
+        {
+          "ms": 115.5,
+          "raw": [
+            498
+          ],
+          "ids": [
+            498
+          ]
+        },
+        {
+          "ms": 146.10000000149012,
+          "raw": [
+            3003
+          ],
+          "ids": [
+            3003
+          ]
+        },
+        {
+          "ms": 175.30000000074506,
+          "raw": [
+            23293
+          ],
+          "ids": [
+            23293
+          ]
+        },
+        {
+          "ms": 201.60000000149012,
+          "raw": [
+            279
+          ],
+          "ids": [
+            279
+          ]
+        },
+        {
+          "ms": 228.80000000074506,
+          "raw": [
+            2150
+          ],
+          "ids": [
+            2150
+          ]
+        },
+        {
+          "ms": 257,
+          "raw": [
+            11
+          ],
+          "ids": [
+            11
+          ]
+        },
+        {
+          "ms": 284.80000000074506,
+          "raw": [
+            3847
+          ],
+          "ids": [
+            3847
+          ]
+        },
+        {
+          "ms": 312,
+          "raw": [
+            646
+          ],
+          "ids": [
+            646
+          ]
+        },
+        {
+          "ms": 342.5,
+          "raw": [
+            2711
+          ],
+          "ids": [
+            2711
+          ]
+        },
+        {
+          "ms": 371.80000000074506,
+          "raw": [
+            323
+          ],
+          "ids": [
+            323
+          ]
+        },
+        {
+          "ms": 398.2000000011176,
+          "raw": [
+            30235
+          ],
+          "ids": [
+            30235
+          ]
+        },
+        {
+          "ms": 427.7000000011176,
+          "raw": [
+            279
+          ],
+          "ids": [
+            279
+          ]
+        },
+        {
+          "ms": 456.80000000074506,
+          "raw": [
+            1140
+          ],
+          "ids": [
+            1140
+          ]
+        },
+        {
+          "ms": 484.6000000014901,
+          "raw": [
+            315
+          ],
+          "ids": [
+            315
+          ]
+        },
+        {
+          "ms": 513.9000000003725,
+          "raw": [
+            3871
+          ],
+          "ids": [
+            3871
+          ]
+        },
+        {
+          "ms": 543.5,
+          "raw": [
+            13
+          ],
+          "ids": [
+            13
+          ]
+        },
+        {
+          "ms": 570.4000000003725,
+          "raw": [
+            151645
+          ],
+          "ids": []
+        }
+      ],
+      "response": "Once you've downloaded the page, users can search and organize the list of products.",
+      "metrics": {
+        "count": 17,
+        "first_content_ms": 88.80000000074506,
+        "last_content_ms": 543.5,
+        "ttft_ms": 88.80000000074506,
+        "tokens_per_second": 35.18803606779463
+      },
+      "gpu_dispatches": 26244
+    }
+  }
+}

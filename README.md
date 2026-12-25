@@ -1,12 +1,17 @@
-# B1 · Qwen2.5 trên WebGPU và qua API Modal
+# B1 · Qwen2.5 trên WebGPU so với API CUDA trên cùng laptop
 
-Nhóm so sánh thời gian chờ token đầu tiên (TTFT, ms) và tốc độ sinh (token/s) trên cùng một laptop. Xem [đề tài](topic.md), [phân công](KE_HOACH.md), [quy trình](REQUIREMENTS.md) và [phần đối chứng](REPORT.md).
+Nhóm so sánh thời gian chờ token đầu tiên (TTFT, ms) và tốc độ sinh (token/s) của cùng một mô hình khi chạy qua API CUDA cục bộ (A) và khi chạy trong Chrome bằng WebGPU (B). Xem [báo cáo](REPORT.md), [đề tài](topic.md), [phân công](KE_HOACH.md) và [quy trình](REQUIREMENTS.md).
 
-**Trạng thái** — Đã có demo WebGPU và API FastAPI. Repo lưu phép đo WebGPU 5 vòng trên Apple M2, một phiên thử Chrome và hai phiên API chạy qua 127.0.0.1 trên RTX 3050 Ti. Chưa chạy T4 trên Modal hay thí nghiệm A/B năm vòng. Không so sánh hiệu năng giữa các máy này.
+| [Phiên chính, RTX 3050 Ti](results/bench-laptop-1798174435406-41811f21/summary.json) | A · CUDA | B · WebGPU |
+|---|---:|---:|
+| TTFT, trung vị [min–max] của 5 vòng (ms) | 47,78 [47,46–48,45] | 89,09 [87,32–99,63] |
+| Tốc độ, trung vị [min–max] của 5 vòng (token/s) | 60,06 [57,37–64,77] | 32,05 [31,54–39,41] |
 
-## Chạy lại từ bản clone
+Không cần tài khoản, khóa API hay trả phí.
 
-Replay dùng Node.js từ 22.12 trở lên, đã thử với 22.20.0. Phiên benchmark WebGPU dùng Node 22.19.0. Mở terminal tại thư mục muốn chứa repo. Các thay đổi cần có trên nhánh được clone. Nếu nhận ZIP, giải nén và mở terminal ngay tại thư mục chứa `package.json`.
+## 1. Tính lại số liệu từ log (mọi máy)
+
+Cần Git và Node.js từ 22.12, đã thử với 22.20.0. Không cần GPU, Python hay `npm install`.
 
 ```sh
 git clone https://github.com/NgBaoAnn/sem-webgpu.git
@@ -15,76 +20,57 @@ npm run measure -- --replay
 npm test
 ```
 
-Trên PowerShell có chặn script, thay `npm` bằng `npm.cmd`. Replay chỉ cần các module tích hợp của Node, không cần mạng, Python, GPU hay khóa. Khi chưa đặt `B1_MODE`, `npm run measure` mặc định replay. Cờ `--replay` luôn chạy ngoại tuyến kể cả khi đã cấu hình Modal. Thêm đường dẫn sau `--replay` để chọn một thư mục lượt chạy. Bỏ đường dẫn sẽ đọc toàn bộ `results/local-probe-*`, `results/loopback-*`, `results/modal-*` và `results/bench-*`. Với Chrome, kiểm tra lại ID, thời gian và RSS từ log, tách riêng hai lượt warm-up.
+Replay đọc mốc thời gian và phản hồi gốc trong `raw/`, tính lại toàn bộ rồi so với `summary.json` và `chart.svg`. Lệnh in `Replay matches ...` cho từng phiên và trả mã khác 0 nếu có sai lệch. Thêm đường dẫn sau `--replay` để chọn một phiên. Khi không có tham số, `npm run measure` cũng chạy replay. Nếu PowerShell chặn script, thay `npm` bằng `npm.cmd`. [.gitattributes](.gitattributes) giữ ký tự xuống dòng LF trên Windows để biểu đồ khớp từng byte.
 
-| Mẫu [chạy thử trên laptop](results/loopback-2026-12-21T14-17-19.610Z-e9485a70/summary.json) | ID sinh ra | TTFT (ms) | Tốc độ (token/s) |
-|---|---:|---:|---:|
-| check-vi | 97 | 220,05 | 53,56 |
-| check-en | 1 | 52,91 | Không đủ token |
+## 2. Đo lại A và B (Windows, GPU NVIDIA)
 
-Với API, replay giải mã lại các byte gốc trong `raw/*.json`, tính số đo rồi mới so với `summary.json`. Lệnh in `Replay matches summary.json` nếu khớp và trả mã lỗi khi có chênh lệch hoặc mẫu lỗi. Không sửa log gốc. [.gitattributes](.gitattributes) giữ ký tự xuống dòng LF trên Windows để biểu đồ khớp từng byte. [Phép tính tay, giới hạn và nguồn](REPORT.md) giải thích vì sao hai lượt này chưa đo được chênh lệch WebGPU và Modal.
-
-## Chạy mới hoàn toàn trên laptop NVIDIA
-
-Ví dụ cho Windows PowerShell, CPython 3.12 x64, GPU hỗ trợ CUDA 12 và driver tương thích. Dùng thư mục tạm bên ngoài repo cho môi trường Python và model. Nếu không có `py`, dùng đường dẫn đầy đủ đến CPython 3.12. Không cần đăng nhập Modal.
-
-```powershell
-$work = Join-Path $env:TEMP 'b1-qwen'
-py -3.12 -m venv "$work/env"
-$python = "$work/env/Scripts/python.exe"
-& $python -m pip install -r src/cloud/requirements.txt uvicorn==0.38.0 httpx==0.28.1 modal==1.7.1
-& $python -m pip install nvidia-cublas-cu12==12.4.5.8 nvidia-cuda-runtime-cu12==12.4.127 nvidia-cufft-cu12==11.2.1.3 nvidia-cudnn-cu12==9.6.0.74 nvidia-cuda-nvrtc-cu12==12.4.127
-& $python -m unittest discover -s test -v
-& $python -m src.cloud.engine "$work/model"
-& $python -m src.cloud.smoke "$work/model"
-```
-
-Lệnh tải model chỉ cần chạy một lần. Tệp ONNX khoảng 786 MB, thư viện GPU cần thêm vài GB. Mỗi lần chạy `smoke` kiểm tra lại năm SHA-256, thử hai bước trên CUDA, mở FastAPI tại 127.0.0.1 trên cổng tạm, gọi Node để đo hai [prompt kiểm tra](src/cloud/probes.json), ghi một thư mục mới dưới `results/` và đóng máy chủ. Nếu thiếu CUDA hoặc trace không có MatMulNBits trên CUDA, chương trình dừng.
-
-Hai lượt mới dùng cùng prompt với Chrome, khác hai mẫu minh họa phía trên. [Test đối chiếu](test/cloud.test.mjs) kiểm tra log đã lưu, gồm cấu hình, ID đầu vào, đầu ra và nội dung. Để kiểm tra độc lập cách đặt chat template, ID đầu vào và giải mã đầu ra với Transformers.js, dùng cùng thư mục model. Có thể thay thư mục kết quả bằng lần chạy mới.
+Cần Windows 11, GPU NVIDIA có khoảng 4 GB bộ nhớ, driver hỗ trợ CUDA 12, Google Chrome, CPython 3.12 x64 và khoảng 5 GB trống. Chạy trong PowerShell tại thư mục gốc của repo.
 
 ```powershell
 npm ci --ignore-scripts
-node tools/check-tokenizer.mjs "$work/model" results/loopback-2026-12-21T14-27-59.116Z-ccc27de9
+py -3.12 -m venv "$env:TEMP/b1-qwen/env"
+$env:B1_PYTHON = "$env:TEMP/b1-qwen/env/Scripts/python.exe"
+& $env:B1_PYTHON -m pip install -r src/cloud/requirements-laptop.txt
+npm run measure -- --laptop
 ```
 
-## Đo 5 vòng trên laptop
+Nếu không có `py`, thay bằng đường dẫn đầy đủ tới `python.exe` của bản 3.12. Khi mở terminal mới, chỉ cần đặt lại `B1_PYTHON` rồi chạy dòng cuối.
 
-Dùng macOS có Chrome hỗ trợ WebGPU phần cứng, Node 22.19.0 và npm như [phiên WebGPU](results/bench-local-1797877450073-e49e4ebd/environment.json). Giữ Chrome mở, tránh chuyển chế độ nguồn hoặc chạy tác vụ nặng. Cần mạng khi cài đặt và tải model lần đầu.
+Lần đầu, lệnh đo tải model khoảng 786 MB và kiểm tra SHA-256. Phép đo mất khoảng 8 phút. Cửa sổ Chrome tự mở và đóng 5 lần. Hãy cắm sạc, đóng ứng dụng nặng và để yên máy đến khi có dòng `laptop complete`.
+
+- Mỗi vòng, từng bên chạy trong tiến trình mới, nạp model, làm nóng 2 lượt rồi đo 10 [prompt](data/prompts.json). Thứ tự là A–B ở vòng lẻ, B–A ở vòng chẵn. Hai engine không bao giờ cùng nằm trong bộ nhớ.
+- Bộ đo dừng nếu SHA-256, tham số sinh hoặc ID đầu vào khác nhau, nếu MatMulNBits không chạy trên CUDA, hoặc nếu Chrome không dùng GPU NVIDIA. Nó báo số cặp câu trả lời có ID đầu ra trùng nhau.
+- Chrome trên Windows thường chọn GPU tích hợp, nên bộ đo thêm `--force_high_performance_gpu` để hai bên dùng cùng GPU. Cờ `--no-proxy-server` tránh việc Chrome treo khi dò proxy cho trang tại 127.0.0.1.
+- Kết quả trên máy khác sẽ khác. Hãy so chiều và mức chênh lệch, đồng thời ghi lại GPU, driver và chế độ nguồn trong `environment.json`.
+
+Kiểm tra riêng API, không mở Chrome: `& $env:B1_PYTHON -m src.cloud.smoke public/models/qwen`. Kiểm thử Python: `& $env:B1_PYTHON -m unittest discover -s test`.
+
+## 3. Đo riêng WebGPU (Windows hoặc macOS)
+
+Chỉ cần Node, Chrome có WebGPU phần cứng và khoảng 1 GB trống. Chế độ này để Chrome tự chọn GPU, nạp model một lần rồi chạy 5 vòng.
 
 ```sh
 npm ci --ignore-scripts
-npm run model
-B1_MODE=local npm run measure
+npm run measure -- --local
 ```
 
-Có thể dùng `npm run measure -- --local` trên cả PowerShell. Bộ đo kiểm tra lại 5 SHA-256, mở Chrome riêng, nạp model một lần, chạy 2 prompt thử, 2 lượt làm nóng rồi chạy 5 vòng × [10 prompt](data/prompts.json). Chế độ này chỉ đo B. RSS tự động dùng CDP và `ps` trên macOS. Hệ khác không có số RSS.
+Repo có hai phiên loại này: [GPU Intel tích hợp trên laptop chính](results/bench-local-1798173918476-d5567473/summary.json) và [Apple M2](results/bench-local-1797877450073-e49e4ebd/summary.json). Không ghép số của hai máy khác nhau thành một cặp A/B.
 
-### Đo cả Modal và WebGPU
+## 4. Đọc kết quả
 
-Bảo An chạy trên cùng laptop với WebGPU sau khi Nhật Đạt xác nhận ngân sách và mở [endpoint của nhóm](docs/modal.md). Cài dependencies và tải model trước khi mở phiên tính phí. Dùng đúng các biến phía client trong hướng dẫn Modal. Trong khối `try`, chạy `npm run measure -- --cloud` để đánh thức container, rồi chạy ngay `npm run measure -- --ab` nếu lệnh đầu thành công. Trên macOS, với biến xác thực đã cấp cho shell, lệnh tương đương là `B1_MODE=ab npm run measure`. Không lưu khóa trong repo. Chế độ này tự chạy lại 2 prompt thử trong cùng phiên. Lệnh `--cloud` trước đó dùng thêm 2 lượt và chỉ để tránh hết giờ chờ khi container khởi động.
+Mỗi phiên có thư mục riêng `results/bench-<chế độ>-<thời điểm>-<mã>/` và không ghi đè phiên cũ.
 
-- Mỗi phía có 2 lượt thử và 2 lượt làm nóng. Bộ đo so khớp revision, checksum, tham số sinh, ID đầu vào và kiểm tra backend. Lần lượt gửi A rồi B cho mỗi prompt ở vòng lẻ, B rồi A ở vòng chẵn. Không ghép hai phiên riêng lẻ thành một cặp.
-- Mỗi phía cần 50 mẫu chính. A dùng 54 lượt nếu không có sự cố. Hạn mức của máy chủ là 64 lượt cho cùng mã ngân sách. Khi container đổi hoặc báo khởi động lại, lượt đó không vào thống kê. Bộ đo làm nóng lại A hai lần trước khi đo tiếp và lưu lý do cùng đường dẫn lượt cũ trong `retry`.
-- Lỗi HTTP, timeout, sai ID hoặc sai backend làm dừng phiên. Xem `failure` và `rows`, kiểm tra ngân sách trước khi chạy phiên mới, ghi lý do vào nhật ký đo. Một token vẫn có TTFT. Không bù mẫu thiếu tốc độ bằng số 0. Nếu ngắt tiến trình trước khi ghi tổng hợp, giữ cả thư mục trong `results/interrupted/` và chạy lại từ đầu.
-
-### Đọc và kiểm tra kết quả
-
-Mỗi phiên có thư mục riêng `results/bench-<mode>-<timestamp>-<id>/`. Lần đo mới ghi thêm thư mục. Replay tính lại, so khớp toàn bộ JSON tổng hợp và SVG, trả mã khác 0 nếu sai hoặc thiếu mẫu.
-
-```sh
-npm run measure -- --replay results/bench-local-1797877450073-e49e4ebd
-```
-
-| Tệp mẫu | Cách đọc |
+| Tệp | Nội dung |
 |---|---|
-| [environment.json](results/bench-local-1797877450073-e49e4ebd/environment.json) | Máy, Git, phiên bản, đồng hồ, cấu hình, prompt, cache và tải model. |
-| [Lượt p01 vòng 1](results/bench-local-1797877450073-e49e4ebd/raw/005-measure-1-B-p01.json) | `task` định danh lượt. `raw.sent_ms` và `raw.received` ghi ở Node. B giữ cả ID và văn bản trong `raw.local`. A lưu byte SSE trong `raw.chunks` kèm mốc nhận. |
-| [memory.json](results/bench-local-1797877450073-e49e4ebd/memory.json) | Mẫu RSS từ trước khi nạp đến cuối phiên. |
-| [summary.json](results/bench-local-1797877450073-e49e4ebd/summary.json) | `rows` có đường dẫn raw, mốc đầu và cuối, số token, trạng thái và lỗi. `results.B.prompts` và `rounds` chứa trung vị, min, max và file gốc. `headline` chỉ tính các vòng đủ 10 mẫu cho chỉ số đó. |
-| [Biểu đồ](results/bench-local-1797877450073-e49e4ebd/chart.svg) | Chấm là trung vị, đoạn thẳng là min–max, số trong ngoặc là số mẫu hợp lệ. |
+| [environment.json](results/bench-laptop-1798174435406-41811f21/environment.json) | Máy, nguồn điện, commit, phiên bản, cấu hình, thời gian nạp và bộ nhớ GPU của từng vòng. |
+| [raw/](results/bench-laptop-1798174435406-41811f21/raw) | Từng lượt. `task` cho biết vòng, bên và prompt. A lưu byte SSE trong `raw.chunks`, B lưu ID trong `raw.received` và `raw.local`. Tất cả kèm mốc thời gian. |
+| [memory.json](results/bench-laptop-1798174435406-41811f21/memory.json) | Mẫu RSS theo bên và vòng. |
+| [summary.json](results/bench-laptop-1798174435406-41811f21/summary.json) | `headline` là số chính. `prompts` và `rounds` dẫn tới tệp gốc. `loads` là chi phí nạp, `delta` là B − A, `same_output` là số cặp trùng đầu ra. |
+| [chart.svg](results/bench-laptop-1798174435406-41811f21/chart.svg) | Trung vị và min–max của từng prompt. |
 
-Chỉ so sánh khi `mode=ab` và `complete=true`. `delta` dùng B − A và 100 × (B − A) / A, bỏ trống phần trăm khi A bằng 0. TTFT thấp hơn và tốc độ cao hơn là tốt hơn. Xem [báo cáo](REPORT.md) về giới hạn của đồng hồ và cách tính.
+- `results/trials/` giữ hai phiên thử trước khi chốt mã. Phiên `…54cf9107` nạp hai engine cùng lúc và là lý do nhóm đổi cách đo. Phiên `…cd707ee0` dùng cách đo hiện tại, có thể replay bằng đường dẫn.
+- `results/interrupted/` giữ các phiên bị dừng giữa chừng, không tham gia thống kê.
+- `results/loopback-*` và `results/local-probe-*` là các lượt kiểm tra ban đầu.
 
 ## Chạy demo WebGPU
 
@@ -131,4 +117,6 @@ Mỗi sự kiện có `ms` tính từ trước khi áp dụng chat template, `ra
 
 ## Trình bày
 
-[Ba slide mở đầu của Nhật Đạt](docs/nhat-dat.pdf) · [Phần kết của Gia An](docs/gia-an.pdf) · [Lời thoại và cách ghép ba phần](docs/trinh-bay.md) · [Nhật ký AI](AI-LOG.md). Chỉ tạo `slides.pdf` và thêm đường dẫn video vào `TALK.md` sau khi nhận đủ bản của cả nhóm.
+[slides.pdf](slides.pdf) · [Lời thoại và cách ghép video](docs/trinh-bay.md) · [Nhật ký AI](AI-LOG.md) · [Tự chấm](SELF_ASSESSMENT_REPORT.md). Đường dẫn video sẽ nằm trong `TALK.md` khi nhóm quay xong.
+
+Phương án ban đầu dùng API trên Modal vẫn còn trong [tài liệu riêng](docs/modal.md). Nhóm chưa chạy phương án này và không dùng nó trong báo cáo.

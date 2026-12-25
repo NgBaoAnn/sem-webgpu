@@ -1,0 +1,1257 @@
+{
+  "runId": "bench-local-1798173918476-d5567473",
+  "mode": "local",
+  "complete": true,
+  "failure": null,
+  "load": {
+    "seconds": 17.978200000001117,
+    "source": "localhost",
+    "transfer_bytes": 786157120,
+    "cache": "server",
+    "vendor": "intel",
+    "architecture": "gen-12lp",
+    "runtime": "1.31.0-dev.20260914-8d85527a0"
+  },
+  "rss": {
+    "baseline_mb": 598.05696,
+    "peak_mb": 3951.505408,
+    "delta_mb": 3353.448448,
+    "samples": 948
+  },
+  "results": {
+    "B": {
+      "counts": {
+        "ttft_ms": 50,
+        "tokens_s": 50
+      },
+      "errors": 0,
+      "restarts": 0,
+      "partial": 0,
+      "prompts": {
+        "p01": {
+          "files": [
+            "raw/005-measure-1-B-p01.json",
+            "raw/015-measure-2-B-p01.json",
+            "raw/025-measure-3-B-p01.json",
+            "raw/035-measure-4-B-p01.json",
+            "raw/045-measure-5-B-p01.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 281.89300000001094,
+            "min": 189.761599999998,
+            "max": 429.5109999999986
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 12.562104977114563,
+            "min": 9.1503112478371,
+            "max": 16.585427598520948
+          }
+        },
+        "p02": {
+          "files": [
+            "raw/006-measure-1-B-p02.json",
+            "raw/016-measure-2-B-p02.json",
+            "raw/026-measure-3-B-p02.json",
+            "raw/036-measure-4-B-p02.json",
+            "raw/046-measure-5-B-p02.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 301.23199999999633,
+            "min": 224.14370000000054,
+            "max": 353.5229999999865
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 14.427003322937892,
+            "min": 7.4086946170127375,
+            "max": 16.58400130103254
+          }
+        },
+        "p03": {
+          "files": [
+            "raw/007-measure-1-B-p03.json",
+            "raw/017-measure-2-B-p03.json",
+            "raw/027-measure-3-B-p03.json",
+            "raw/037-measure-4-B-p03.json",
+            "raw/047-measure-5-B-p03.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 216.4899000000005,
+            "min": 193.6255999999994,
+            "max": 300.1892999999982
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 15.419889522422249,
+            "min": 8.293015456522143,
+            "max": 16.658872236637425
+          }
+        },
+        "p04": {
+          "files": [
+            "raw/008-measure-1-B-p04.json",
+            "raw/018-measure-2-B-p04.json",
+            "raw/028-measure-3-B-p04.json",
+            "raw/038-measure-4-B-p04.json",
+            "raw/048-measure-5-B-p04.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 231.93399999999383,
+            "min": 216.35080000000016,
+            "max": 357.56810000000405
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 16.345354456162536,
+            "min": 7.824486211225828,
+            "max": 16.978314235913317
+          }
+        },
+        "p05": {
+          "files": [
+            "raw/009-measure-1-B-p05.json",
+            "raw/019-measure-2-B-p05.json",
+            "raw/029-measure-3-B-p05.json",
+            "raw/039-measure-4-B-p05.json",
+            "raw/049-measure-5-B-p05.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 204.46319999999832,
+            "min": 192.21280000000115,
+            "max": 306.2857999999833
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 15.91344359758409,
+            "min": 8.600359898599109,
+            "max": 17.109151550265164
+          }
+        },
+        "p06": {
+          "files": [
+            "raw/010-measure-1-B-p06.json",
+            "raw/020-measure-2-B-p06.json",
+            "raw/030-measure-3-B-p06.json",
+            "raw/040-measure-4-B-p06.json",
+            "raw/050-measure-5-B-p06.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 311.7741999999853,
+            "min": 221.38100000000122,
+            "max": 391.71220000000903
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 14.120805043773675,
+            "min": 6.9817719567904675,
+            "max": 17.166304345005166
+          }
+        },
+        "p07": {
+          "files": [
+            "raw/011-measure-1-B-p07.json",
+            "raw/021-measure-2-B-p07.json",
+            "raw/031-measure-3-B-p07.json",
+            "raw/041-measure-4-B-p07.json",
+            "raw/051-measure-5-B-p07.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 221.93330000000424,
+            "min": 193.5457000000024,
+            "max": 340.74520000000484
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 16.307627077183884,
+            "min": 8.510208131424891,
+            "max": 17.382716638003778
+          }
+        },
+        "p08": {
+          "files": [
+            "raw/012-measure-1-B-p08.json",
+            "raw/022-measure-2-B-p08.json",
+            "raw/032-measure-3-B-p08.json",
+            "raw/042-measure-4-B-p08.json",
+            "raw/052-measure-5-B-p08.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 241.0118000000075,
+            "min": 217.45590000000084,
+            "max": 383.9517999999807
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 14.06156674308812,
+            "min": 8.96584998809978,
+            "max": 16.32387220552018
+          }
+        },
+        "p09": {
+          "files": [
+            "raw/013-measure-1-B-p09.json",
+            "raw/023-measure-2-B-p09.json",
+            "raw/033-measure-3-B-p09.json",
+            "raw/043-measure-4-B-p09.json",
+            "raw/053-measure-5-B-p09.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 277.3738000000012,
+            "min": 219.63990000000922,
+            "max": 317.0461999999825
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 8.740168403067608,
+            "min": 6.218017920919882,
+            "max": 17.606324594224642
+          }
+        },
+        "p10": {
+          "files": [
+            "raw/014-measure-1-B-p10.json",
+            "raw/024-measure-2-B-p10.json",
+            "raw/034-measure-3-B-p10.json",
+            "raw/044-measure-4-B-p10.json",
+            "raw/054-measure-5-B-p10.json"
+          ],
+          "ttft_ms": {
+            "n": 5,
+            "median": 290.8743999999715,
+            "min": 212.10629999999946,
+            "max": 456.9822999999742
+          },
+          "tokens_s": {
+            "n": 5,
+            "median": 9.624433689195097,
+            "min": 8.517721025584118,
+            "max": 17.25479297986961
+          }
+        }
+      },
+      "rounds": [
+        {
+          "files": [
+            "raw/005-measure-1-B-p01.json",
+            "raw/006-measure-1-B-p02.json",
+            "raw/007-measure-1-B-p03.json",
+            "raw/008-measure-1-B-p04.json",
+            "raw/009-measure-1-B-p05.json",
+            "raw/010-measure-1-B-p06.json",
+            "raw/011-measure-1-B-p07.json",
+            "raw/012-measure-1-B-p08.json",
+            "raw/013-measure-1-B-p09.json",
+            "raw/014-measure-1-B-p10.json"
+          ],
+          "ttft_ms": {
+            "n": 10,
+            "median": 219.33534999999756,
+            "min": 192.21280000000115,
+            "max": 429.5109999999986
+          },
+          "tokens_s": {
+            "n": 10,
+            "median": 16.62161228372535,
+            "min": 12.562104977114563,
+            "max": 17.382716638003778
+          }
+        },
+        {
+          "files": [
+            "raw/015-measure-2-B-p01.json",
+            "raw/016-measure-2-B-p02.json",
+            "raw/017-measure-2-B-p03.json",
+            "raw/018-measure-2-B-p04.json",
+            "raw/019-measure-2-B-p05.json",
+            "raw/020-measure-2-B-p06.json",
+            "raw/021-measure-2-B-p07.json",
+            "raw/022-measure-2-B-p08.json",
+            "raw/023-measure-2-B-p09.json",
+            "raw/024-measure-2-B-p10.json"
+          ],
+          "ttft_ms": {
+            "n": 10,
+            "median": 214.78110000000015,
+            "min": 193.5457000000024,
+            "max": 342.0281999999861
+          },
+          "tokens_s": {
+            "n": 10,
+            "median": 16.726040339082715,
+            "min": 15.731426313363817,
+            "max": 17.606324594224642
+          }
+        },
+        {
+          "files": [
+            "raw/025-measure-3-B-p01.json",
+            "raw/026-measure-3-B-p02.json",
+            "raw/027-measure-3-B-p03.json",
+            "raw/028-measure-3-B-p04.json",
+            "raw/029-measure-3-B-p05.json",
+            "raw/030-measure-3-B-p06.json",
+            "raw/031-measure-3-B-p07.json",
+            "raw/032-measure-3-B-p08.json",
+            "raw/033-measure-3-B-p09.json",
+            "raw/034-measure-3-B-p10.json"
+          ],
+          "ttft_ms": {
+            "n": 10,
+            "median": 227.2583000000086,
+            "min": 189.761599999998,
+            "max": 456.9822999999742
+          },
+          "tokens_s": {
+            "n": 10,
+            "median": 16.07969264836653,
+            "min": 6.218017920919882,
+            "max": 16.658872236637425
+          }
+        },
+        {
+          "files": [
+            "raw/035-measure-4-B-p01.json",
+            "raw/036-measure-4-B-p02.json",
+            "raw/037-measure-4-B-p03.json",
+            "raw/038-measure-4-B-p04.json",
+            "raw/039-measure-4-B-p05.json",
+            "raw/040-measure-4-B-p06.json",
+            "raw/041-measure-4-B-p07.json",
+            "raw/042-measure-4-B-p08.json",
+            "raw/043-measure-4-B-p09.json",
+            "raw/044-measure-4-B-p10.json"
+          ],
+          "ttft_ms": {
+            "n": 10,
+            "median": 303.23754999999073,
+            "min": 253.3987999999954,
+            "max": 389.207699999999
+          },
+          "tokens_s": {
+            "n": 10,
+            "median": 8.401611793973517,
+            "min": 6.9817719567904675,
+            "max": 9.624433689195097
+          }
+        },
+        {
+          "files": [
+            "raw/045-measure-5-B-p01.json",
+            "raw/046-measure-5-B-p02.json",
+            "raw/047-measure-5-B-p03.json",
+            "raw/048-measure-5-B-p04.json",
+            "raw/049-measure-5-B-p05.json",
+            "raw/050-measure-5-B-p06.json",
+            "raw/051-measure-5-B-p07.json",
+            "raw/052-measure-5-B-p08.json",
+            "raw/053-measure-5-B-p09.json",
+            "raw/054-measure-5-B-p10.json"
+          ],
+          "ttft_ms": {
+            "n": 10,
+            "median": 301.9722499999916,
+            "min": 251.81520000001183,
+            "max": 383.9517999999807
+          },
+          "tokens_s": {
+            "n": 10,
+            "median": 8.989521411891587,
+            "min": 8.435438606166105,
+            "max": 9.62200614979419
+          }
+        }
+      ],
+      "headline": {
+        "ttft_ms": {
+          "n": 5,
+          "median": 227.2583000000086,
+          "min": 214.78110000000015,
+          "max": 303.23754999999073
+        },
+        "tokens_s": {
+          "n": 5,
+          "median": 16.07969264836653,
+          "min": 8.401611793973517,
+          "max": 16.726040339082715
+        }
+      }
+    }
+  },
+  "delta": null,
+  "rows": [
+    {
+      "file": "raw/001-probe-0-B-trial-1.json",
+      "arm": "B",
+      "round": 0,
+      "phase": "probe",
+      "retry": null,
+      "id": "trial-1",
+      "sent_ms": 42202.108,
+      "status": "ok",
+      "tokens": 2,
+      "grouped": false,
+      "first_ms": 45344.2096,
+      "last_ms": 45706.6608,
+      "ttft_ms": 3142.101600000002,
+      "tokens_s": 2.7589921070754113
+    },
+    {
+      "file": "raw/002-probe-0-B-trial-2.json",
+      "arm": "B",
+      "round": 0,
+      "phase": "probe",
+      "retry": null,
+      "id": "trial-2",
+      "sent_ms": 45874.9224,
+      "status": "ok",
+      "tokens": 9,
+      "grouped": false,
+      "first_ms": 46106.7114,
+      "last_ms": 46839.7264,
+      "ttft_ms": 231.78899999999703,
+      "tokens_s": 10.913828502827373
+    },
+    {
+      "file": "raw/003-warmup-0-B-trial-1.json",
+      "arm": "B",
+      "round": 0,
+      "phase": "warmup",
+      "retry": null,
+      "id": "trial-1",
+      "sent_ms": 46931.811,
+      "status": "ok",
+      "tokens": 2,
+      "grouped": false,
+      "first_ms": 47162.3059,
+      "last_ms": 47233.9247,
+      "ttft_ms": 230.49489999999787,
+      "tokens_s": 13.96281423313357
+    },
+    {
+      "file": "raw/004-warmup-0-B-trial-2.json",
+      "arm": "B",
+      "round": 0,
+      "phase": "warmup",
+      "retry": null,
+      "id": "trial-2",
+      "sent_ms": 47323.3539,
+      "status": "ok",
+      "tokens": 9,
+      "grouped": false,
+      "first_ms": 47525.2758,
+      "last_ms": 48133.883,
+      "ttft_ms": 201.9219000000012,
+      "tokens_s": 13.144767265323216
+    },
+    {
+      "file": "raw/005-measure-1-B-p01.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p01",
+      "sent_ms": 48213.4463,
+      "status": "ok",
+      "tokens": 45,
+      "grouped": false,
+      "first_ms": 48642.9573,
+      "last_ms": 52145.555,
+      "ttft_ms": 429.5109999999986,
+      "tokens_s": 12.562104977114563
+    },
+    {
+      "file": "raw/006-measure-1-B-p02.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p02",
+      "sent_ms": 52222.6082,
+      "status": "ok",
+      "tokens": 48,
+      "grouped": false,
+      "first_ms": 52523.8402,
+      "last_ms": 55781.62,
+      "ttft_ms": 301.23199999999633,
+      "tokens_s": 14.427003322937892
+    },
+    {
+      "file": "raw/007-measure-1-B-p03.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p03",
+      "sent_ms": 55871.2046,
+      "status": "ok",
+      "tokens": 27,
+      "grouped": false,
+      "first_ms": 56086.5871,
+      "last_ms": 57772.7211,
+      "ttft_ms": 215.3824999999997,
+      "tokens_s": 15.419889522422249
+    },
+    {
+      "file": "raw/008-measure-1-B-p04.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p04",
+      "sent_ms": 57839.834,
+      "status": "ok",
+      "tokens": 17,
+      "grouped": false,
+      "first_ms": 58056.1848,
+      "last_ms": 59035.0562,
+      "ttft_ms": 216.35080000000016,
+      "tokens_s": 16.345354456162536
+    },
+    {
+      "file": "raw/009-measure-1-B-p05.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p05",
+      "sent_ms": 59090.0106,
+      "status": "ok",
+      "tokens": 53,
+      "grouped": false,
+      "first_ms": 59282.2234,
+      "last_ms": 62321.5325,
+      "ttft_ms": 192.21280000000115,
+      "tokens_s": 17.109151550265164
+    },
+    {
+      "file": "raw/010-measure-1-B-p06.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p06",
+      "sent_ms": 62403.4308,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 62624.8118,
+      "last_ms": 70140.5519,
+      "ttft_ms": 221.38100000000122,
+      "tokens_s": 16.897870111288167
+    },
+    {
+      "file": "raw/011-measure-1-B-p07.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p07",
+      "sent_ms": 70147.5715,
+      "status": "ok",
+      "tokens": 29,
+      "grouped": false,
+      "first_ms": 70342.3291,
+      "last_ms": 71953.1245,
+      "ttft_ms": 194.75759999999718,
+      "tokens_s": 17.382716638003778
+    },
+    {
+      "file": "raw/012-measure-1-B-p08.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p08",
+      "sent_ms": 72021.9806,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 72262.9924,
+      "last_ms": 80348.7705,
+      "ttft_ms": 241.0118000000075,
+      "tokens_s": 15.706589820959849
+    },
+    {
+      "file": "raw/013-measure-1-B-p09.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p09",
+      "sent_ms": 80372.5574,
+      "status": "ok",
+      "tokens": 22,
+      "grouped": false,
+      "first_ms": 80649.9312,
+      "last_ms": 81867.5429,
+      "ttft_ms": 277.3738000000012,
+      "tokens_s": 17.246877637591773
+    },
+    {
+      "file": "raw/014-measure-1-B-p10.json",
+      "arm": "B",
+      "round": 1,
+      "phase": "measure",
+      "retry": null,
+      "id": "p10",
+      "sent_ms": 81922.5222,
+      "status": "ok",
+      "tokens": 88,
+      "grouped": false,
+      "first_ms": 82139.8119,
+      "last_ms": 87181.8892,
+      "ttft_ms": 217.2896999999939,
+      "tokens_s": 17.25479297986961
+    },
+    {
+      "file": "raw/015-measure-2-B-p01.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p01",
+      "sent_ms": 87245.5144,
+      "status": "ok",
+      "tokens": 45,
+      "grouped": false,
+      "first_ms": 87446.5288,
+      "last_ms": 90099.4601,
+      "ttft_ms": 201.01440000000002,
+      "tokens_s": 16.585427598520948
+    },
+    {
+      "file": "raw/016-measure-2-B-p02.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p02",
+      "sent_ms": 90163.2752,
+      "status": "ok",
+      "tokens": 48,
+      "grouped": false,
+      "first_ms": 90393.0391,
+      "last_ms": 93235.2404,
+      "ttft_ms": 229.76389999999083,
+      "tokens_s": 16.53647825718748
+    },
+    {
+      "file": "raw/017-measure-2-B-p03.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p03",
+      "sent_ms": 93293.0842,
+      "status": "ok",
+      "tokens": 27,
+      "grouped": false,
+      "first_ms": 93486.7098,
+      "last_ms": 95139.4525,
+      "ttft_ms": 193.6255999999994,
+      "tokens_s": 15.731426313363817
+    },
+    {
+      "file": "raw/018-measure-2-B-p04.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p04",
+      "sent_ms": 95224.7596,
+      "status": "ok",
+      "tokens": 17,
+      "grouped": false,
+      "first_ms": 95456.6936,
+      "last_ms": 96399.0722,
+      "ttft_ms": 231.93399999999383,
+      "tokens_s": 16.978314235913317
+    },
+    {
+      "file": "raw/019-measure-2-B-p05.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p05",
+      "sent_ms": 96459.6335,
+      "status": "ok",
+      "tokens": 53,
+      "grouped": false,
+      "first_ms": 96654.8217,
+      "last_ms": 99744.7769,
+      "ttft_ms": 195.18820000000414,
+      "tokens_s": 16.828722953653198
+    },
+    {
+      "file": "raw/020-measure-2-B-p06.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p06",
+      "sent_ms": 99823.9162,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 100165.9444,
+      "last_ms": 107564.1588,
+      "ttft_ms": 342.0281999999861,
+      "tokens_s": 17.166304345005166
+    },
+    {
+      "file": "raw/021-measure-2-B-p07.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p07",
+      "sent_ms": 107571.5343,
+      "status": "ok",
+      "tokens": 29,
+      "grouped": false,
+      "first_ms": 107765.08,
+      "last_ms": 109383.6155,
+      "ttft_ms": 193.5457000000024,
+      "tokens_s": 17.29958965991171
+    },
+    {
+      "file": "raw/022-measure-2-B-p08.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p08",
+      "sent_ms": 109447.8123,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 109665.2682,
+      "last_ms": 117445.285,
+      "ttft_ms": 217.45590000000084,
+      "tokens_s": 16.32387220552018
+    },
+    {
+      "file": "raw/023-measure-2-B-p09.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p09",
+      "sent_ms": 117453.4953,
+      "status": "ok",
+      "tokens": 22,
+      "grouped": false,
+      "first_ms": 117673.1352,
+      "last_ms": 118865.8884,
+      "ttft_ms": 219.63990000000922,
+      "tokens_s": 17.606324594224642
+    },
+    {
+      "file": "raw/024-measure-2-B-p10.json",
+      "arm": "B",
+      "round": 2,
+      "phase": "measure",
+      "retry": null,
+      "id": "p10",
+      "sent_ms": 118922.1872,
+      "status": "ok",
+      "tokens": 88,
+      "grouped": false,
+      "first_ms": 119134.2935,
+      "last_ms": 124367.8932,
+      "ttft_ms": 212.10629999999946,
+      "tokens_s": 16.623357724512232
+    },
+    {
+      "file": "raw/025-measure-3-B-p01.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p01",
+      "sent_ms": 124432.6945,
+      "status": "ok",
+      "tokens": 45,
+      "grouped": false,
+      "first_ms": 124622.4561,
+      "last_ms": 127330.8248,
+      "ttft_ms": 189.761599999998,
+      "tokens_s": 16.245941699148975
+    },
+    {
+      "file": "raw/026-measure-3-B-p02.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p02",
+      "sent_ms": 127393.6379,
+      "status": "ok",
+      "tokens": 48,
+      "grouped": false,
+      "first_ms": 127617.7816,
+      "last_ms": 130451.8383,
+      "ttft_ms": 224.14370000000054,
+      "tokens_s": 16.58400130103254
+    },
+    {
+      "file": "raw/027-measure-3-B-p03.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p03",
+      "sent_ms": 130514.583,
+      "status": "ok",
+      "tokens": 27,
+      "grouped": false,
+      "first_ms": 130731.0729,
+      "last_ms": 132291.8028,
+      "ttft_ms": 216.4899000000005,
+      "tokens_s": 16.658872236637425
+    },
+    {
+      "file": "raw/028-measure-3-B-p04.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p04",
+      "sent_ms": 132358.278,
+      "status": "ok",
+      "tokens": 17,
+      "grouped": false,
+      "first_ms": 132588.6509,
+      "last_ms": 133550.2037,
+      "ttft_ms": 230.37290000001667,
+      "tokens_s": 16.63975186802006
+    },
+    {
+      "file": "raw/029-measure-3-B-p05.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p05",
+      "sent_ms": 133615.8985,
+      "status": "ok",
+      "tokens": 53,
+      "grouped": false,
+      "first_ms": 133820.3617,
+      "last_ms": 137088.0391,
+      "ttft_ms": 204.46319999999832,
+      "tokens_s": 15.91344359758409
+    },
+    {
+      "file": "raw/030-measure-3-B-p06.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p06",
+      "sent_ms": 137170.5207,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 137562.2329,
+      "last_ms": 146556.0544,
+      "ttft_ms": 391.71220000000903,
+      "tokens_s": 14.120805043773675
+    },
+    {
+      "file": "raw/031-measure-3-B-p07.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p07",
+      "sent_ms": 146565.2773,
+      "status": "ok",
+      "tokens": 29,
+      "grouped": false,
+      "first_ms": 146787.2106,
+      "last_ms": 148504.1986,
+      "ttft_ms": 221.93330000000424,
+      "tokens_s": 16.307627077183884
+    },
+    {
+      "file": "raw/032-measure-3-B-p08.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p08",
+      "sent_ms": 148565.1029,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 148801.3828,
+      "last_ms": 157833.0933,
+      "ttft_ms": 236.2798999999941,
+      "tokens_s": 14.06156674308812
+    },
+    {
+      "file": "raw/033-measure-3-B-p09.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p09",
+      "sent_ms": 157856.448,
+      "status": "ok",
+      "tokens": 22,
+      "grouped": false,
+      "first_ms": 158111.4745,
+      "last_ms": 161488.7565,
+      "ttft_ms": 255.02650000000722,
+      "tokens_s": 6.218017920919882
+    },
+    {
+      "file": "raw/034-measure-3-B-p10.json",
+      "arm": "B",
+      "round": 3,
+      "phase": "measure",
+      "retry": null,
+      "id": "p10",
+      "sent_ms": 161630.7674,
+      "status": "ok",
+      "tokens": 88,
+      "grouped": false,
+      "first_ms": 162087.7497,
+      "last_ms": 172301.7494,
+      "ttft_ms": 456.9822999999742,
+      "tokens_s": 8.517721025584118
+    },
+    {
+      "file": "raw/035-measure-4-B-p01.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p01",
+      "sent_ms": 172416.4342,
+      "status": "ok",
+      "tokens": 45,
+      "grouped": false,
+      "first_ms": 172698.3272,
+      "last_ms": 177506.9068,
+      "ttft_ms": 281.89300000001094,
+      "tokens_s": 9.1503112478371
+    },
+    {
+      "file": "raw/036-measure-4-B-p02.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p02",
+      "sent_ms": 177629.4567,
+      "status": "ok",
+      "tokens": 48,
+      "grouped": false,
+      "first_ms": 177976.5976,
+      "last_ms": 184320.4952,
+      "ttft_ms": 347.1408999999985,
+      "tokens_s": 7.4086946170127375
+    },
+    {
+      "file": "raw/037-measure-4-B-p03.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p03",
+      "sent_ms": 184479.2688,
+      "status": "ok",
+      "tokens": 27,
+      "grouped": false,
+      "first_ms": 184779.4581,
+      "last_ms": 187914.6265,
+      "ttft_ms": 300.1892999999982,
+      "tokens_s": 8.293015456522143
+    },
+    {
+      "file": "raw/038-measure-4-B-p04.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p04",
+      "sent_ms": 188020.0263,
+      "status": "ok",
+      "tokens": 17,
+      "grouped": false,
+      "first_ms": 188303.7315,
+      "last_ms": 190348.5942,
+      "ttft_ms": 283.7051999999967,
+      "tokens_s": 7.824486211225828
+    },
+    {
+      "file": "raw/039-measure-4-B-p05.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p05",
+      "sent_ms": 190464.1699,
+      "status": "ok",
+      "tokens": 53,
+      "grouped": false,
+      "first_ms": 190770.4557,
+      "last_ms": 196816.7143,
+      "ttft_ms": 306.2857999999833,
+      "tokens_s": 8.600359898599109
+    },
+    {
+      "file": "raw/040-measure-4-B-p06.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p06",
+      "sent_ms": 196903.5033,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 197156.9021,
+      "last_ms": 215347.1267,
+      "ttft_ms": 253.3987999999954,
+      "tokens_s": 6.9817719567904675
+    },
+    {
+      "file": "raw/041-measure-4-B-p07.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p07",
+      "sent_ms": 215364.5632,
+      "status": "ok",
+      "tokens": 29,
+      "grouped": false,
+      "first_ms": 215705.3084,
+      "last_ms": 218995.4747,
+      "ttft_ms": 340.74520000000484,
+      "tokens_s": 8.510208131424891
+    },
+    {
+      "file": "raw/042-measure-4-B-p08.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p08",
+      "sent_ms": 219115.2891,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 219411.979,
+      "last_ms": 232934.2412,
+      "ttft_ms": 296.6898999999976,
+      "tokens_s": 9.391919644924503
+    },
+    {
+      "file": "raw/043-measure-4-B-p09.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p09",
+      "sent_ms": 232945.9574,
+      "status": "ok",
+      "tokens": 22,
+      "grouped": false,
+      "first_ms": 233257.0628,
+      "last_ms": 235803.8096,
+      "ttft_ms": 311.1054000000004,
+      "tokens_s": 8.24581383591021
+    },
+    {
+      "file": "raw/044-measure-4-B-p10.json",
+      "arm": "B",
+      "round": 4,
+      "phase": "measure",
+      "retry": null,
+      "id": "p10",
+      "sent_ms": 235928.3846,
+      "status": "ok",
+      "tokens": 88,
+      "grouped": false,
+      "first_ms": 236317.5923,
+      "last_ms": 245357.0852,
+      "ttft_ms": 389.207699999999,
+      "tokens_s": 9.624433689195097
+    },
+    {
+      "file": "raw/045-measure-5-B-p01.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p01",
+      "sent_ms": 245483.1698,
+      "status": "ok",
+      "tokens": 45,
+      "grouped": false,
+      "first_ms": 245768.2288,
+      "last_ms": 250551.9613,
+      "ttft_ms": 285.0590000000084,
+      "tokens_s": 9.19783871694334
+    },
+    {
+      "file": "raw/046-measure-5-B-p02.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p02",
+      "sent_ms": 250664.7262,
+      "status": "ok",
+      "tokens": 48,
+      "grouped": false,
+      "first_ms": 251018.2492,
+      "last_ms": 256198.1893,
+      "ttft_ms": 353.5229999999865,
+      "tokens_s": 9.07346399623423
+    },
+    {
+      "file": "raw/047-measure-5-B-p03.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p03",
+      "sent_ms": 256356.1189,
+      "status": "ok",
+      "tokens": 27,
+      "grouped": false,
+      "first_ms": 256648.2892,
+      "last_ms": 259350.4284,
+      "ttft_ms": 292.17029999999795,
+      "tokens_s": 9.62200614979419
+    },
+    {
+      "file": "raw/048-measure-5-B-p04.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p04",
+      "sent_ms": 259456.1867,
+      "status": "ok",
+      "tokens": 17,
+      "grouped": false,
+      "first_ms": 259813.7548,
+      "last_ms": 261710.5145,
+      "ttft_ms": 357.56810000000405,
+      "tokens_s": 8.435438606166105
+    },
+    {
+      "file": "raw/049-measure-5-B-p05.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p05",
+      "sent_ms": 261831.5116,
+      "status": "ok",
+      "tokens": 53,
+      "grouped": false,
+      "first_ms": 262096.5473,
+      "last_ms": 267865.868,
+      "ttft_ms": 265.03570000000764,
+      "tokens_s": 9.013192835683393
+    },
+    {
+      "file": "raw/050-measure-5-B-p06.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p06",
+      "sent_ms": 268004.7663,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 268316.5405,
+      "last_ms": 282910.8163,
+      "ttft_ms": 311.7741999999853,
+      "tokens_s": 8.702041933454483
+    },
+    {
+      "file": "raw/051-measure-5-B-p07.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p07",
+      "sent_ms": 282920.2703,
+      "status": "ok",
+      "tokens": 29,
+      "grouped": false,
+      "first_ms": 283172.0855,
+      "last_ms": 286329.1647,
+      "ttft_ms": 251.81520000001183,
+      "tokens_s": 8.868957104401966
+    },
+    {
+      "file": "raw/052-measure-5-B-p08.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p08",
+      "sent_ms": 286435.1143,
+      "status": "ok",
+      "tokens": 128,
+      "grouped": false,
+      "first_ms": 286819.0661,
+      "last_ms": 300983.925,
+      "ttft_ms": 383.9517999999807,
+      "tokens_s": 8.96584998809978
+    },
+    {
+      "file": "raw/053-measure-5-B-p09.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p09",
+      "sent_ms": 300993.5615,
+      "status": "ok",
+      "tokens": 22,
+      "grouped": false,
+      "first_ms": 301310.6077,
+      "last_ms": 303713.3074,
+      "ttft_ms": 317.0461999999825,
+      "tokens_s": 8.740168403067608
+    },
+    {
+      "file": "raw/054-measure-5-B-p10.json",
+      "arm": "B",
+      "round": 5,
+      "phase": "measure",
+      "retry": null,
+      "id": "p10",
+      "sent_ms": 303837.5164,
+      "status": "ok",
+      "tokens": 88,
+      "grouped": false,
+      "first_ms": 304128.3908,
+      "last_ms": 313735.3681,
+      "ttft_ms": 290.8743999999715,
+      "tokens_s": 9.05591813982945
+    }
+  ]
+}

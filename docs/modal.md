@@ -1,4 +1,6 @@
-# Vận hành API đối chứng
+# Phương án phụ: API trên Modal
+
+Nhóm chưa chạy phương án này và không dùng nó trong [báo cáo](../REPORT.md). Đối chứng chính là API CUDA trên laptop, xem [README](../README.md).
 
 **Chỉ thực hiện trên workspace nhóm sở hữu, sau khi được duyệt chi phí.** Phần này chưa chạy trên Modal. Replay và thử GPU laptop trong [README](../README.md) không dùng dịch vụ này.
 
