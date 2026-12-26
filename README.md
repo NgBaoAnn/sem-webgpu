@@ -2,12 +2,14 @@
 
 Nhóm so sánh thời gian chờ token đầu tiên (TTFT, ms) và tốc độ sinh (token/s) của cùng một mô hình khi chạy qua API CUDA cục bộ (A) và khi chạy trong Chrome bằng WebGPU (B). Xem [báo cáo](REPORT.md), [đề tài](topic.md), [phân công](KE_HOACH.md) và [quy trình](REQUIREMENTS.md).
 
-| [Phiên chính, RTX 3050 Ti](results/bench-laptop-1798174435406-41811f21/summary.json) | A · CUDA | B · WebGPU |
+| RTX 3050 Ti, 26/12/2026 | A · CUDA | B · WebGPU |
 |---|---:|---:|
-| TTFT, trung vị [min–max] của 5 vòng (ms) | 47,78 [47,46–48,45] | 89,09 [87,32–99,63] |
-| Tốc độ, trung vị [min–max] của 5 vòng (token/s) | 60,06 [57,37–64,77] | 32,05 [31,54–39,41] |
+| TTFT (ms), [phiên 18:21](results/bench-laptop-1798284097237-de031690/summary.json) | 48,07 [47,84–51,17] | 90,89 [86,48–100,52] |
+| TTFT (ms), [đo lại 18:27](results/bench-laptop-1798284477803-1cc46d1d/summary.json) | 48,50 [48,35–50,37] | 93,40 [88,08–101,71] |
+| Tốc độ (token/s), phiên 18:21 | 62,73 [55,26–64,59] | 37,28 [35,82–40,53] |
+| Tốc độ (token/s), đo lại 18:27 | 62,11 [59,83–62,61] | 37,40 [35,05–38,46] |
 
-**Chỉ chiều chênh lệch TTFT nhất quán qua bốn phiên.** Trong [dữ liệu](results/laptop-comparison.json) trên cùng máy, WebGPU chờ token đầu lâu hơn ở 200/200 cặp, nhưng chỉ sinh chậm hơn ở 155/200 cặp. Xem [bảng tổng hợp](REPORT.md#độ-ổn-định-qua-bốn-phiên).
+Mỗi ô là trung vị [min–max] của 5 vòng. WebGPU chờ lâu hơn và sinh chậm hơn ở 100/100 cặp. Các số này đo khi **Chrome ở trước các cửa sổ khác**. Khi nằm sau, WebGPU [chậm khoảng ba lần](REPORT.md#chrome-nằm-sau-cửa-sổ-khác-thì-webgpu-chậm-khoảng-ba-lần).
 
 Không cần tài khoản, khóa API hay trả phí.
 
@@ -24,23 +26,23 @@ npm test
 
 Replay đọc mốc thời gian và phản hồi gốc trong `raw/`, tính lại toàn bộ rồi so với `summary.json` và `chart.svg`. Lệnh in `Replay matches ...` cho từng phiên và trả mã khác 0 nếu có sai lệch. Thêm đường dẫn sau `--replay` để chọn một phiên. Khi không có tham số, `npm run measure` cũng chạy replay. Nếu PowerShell chặn script, thay `npm` bằng `npm.cmd`. [.gitattributes](.gitattributes) giữ ký tự xuống dòng LF trên Windows để biểu đồ khớp từng byte.
 
-### Đối chiếu bốn phiên A/B và phiên Intel
+### Đối chiếu các phiên
 
-Cuối lệnh replay có bảng tổng hợp bốn phiên RTX đã công bố. Mỗi chỉ số lấy trung vị của 10 prompt trong mỗi vòng, rồi trung vị của 5 vòng trong mỗi phiên. Bảng cuối lấy trung vị [min–max] của 4 giá trị theo phiên, với B − A tính trong từng phiên trước khi tổng hợp. Chỉ làm tròn khi xuất số.
+Cuối lệnh replay có bảng tổng hợp hai phiên chính. Với A và B, bảng lấy trung vị [min–max] của cả 10 vòng. B − A tính trong từng phiên trước khi tổng hợp. Chỉ làm tròn khi xuất số.
 
 | Chỉ số | CUDA | WebGPU | B − A theo phiên |
 |---|---:|---:|---:|
-| TTFT (ms) | 65,62 [47,35–98,46] | 122,67 [89,09–201,95] | +49,77 [+41,31 đến +118,49] |
-| Tốc độ (token/s) | 56,38 [26,69–64,70] | 31,42 [12,32–32,85] | −29,93 [−40,37 đến +4,10] |
+| TTFT (ms) | 48,37 [47,84–51,17] | 91,08 [86,48–101,71] | +43,86 [+42,82 đến +44,89] |
+| Tốc độ (token/s) | 62,33 [55,26–64,59] | 37,34 [35,05–40,53] | −25,09 [−25,46 đến −24,71] |
 
-Chỉ **3/12** trung vị của ba phiên sau nằm trong min–max 5 vòng của phiên đầu. Replay khớp nghĩa là tính lại đúng từ log. Độ ổn định khi đo mới cần kiểm tra riêng theo mục 2.
+Cả **4/4** trung vị của phiên sau nằm trong min–max 5 vòng của phiên đầu. Replay khớp nghĩa là tính lại đúng từ log. Để kiểm tra khi đo mới, xem mục 2.
 
 Chạy `npm run evidence` từ thư mục gốc. Lệnh chạy lại phép tính từ log gốc, kiểm tra từng `summary.json` và `chart.svg`, rồi in [bảng đối chiếu](results/laptop-comparison.json). Không cần cài thêm gói. `npm test` kiểm tra kết quả với tệp đã lưu.
 
-- `across.between` chứa bảng trên. `across.against_first` lưu từng phép so với khoảng phiên đầu, gồm cả độ lệch ngoài khoảng.
-- `comparison` đối chiếu bốn trung vị lúc 12:04 với min–max phiên chính trước khi làm tròn. TTFT của A thấp hơn cận dưới 0,11 ms. Khoảng 5 vòng mô tả một phiên, không bảo đảm mọi lần đo mới đều nằm trong đó.
-- `sessions` liệt kê bốn phiên A/B, số cặp WebGPU chậm hơn ở từng chỉ số, commit và chênh lệch B − A. Khi có dữ liệu, `telemetry` ghi theo vòng số mẫu, trạng thái, xung (MHz), nhiệt độ (°C), công suất (W) và tốc độ sinh.
-- `main` và `repeat` ghi riêng hai phiên. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa cả bốn phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
+- `across.between` chứa bảng trên. `across.second_against_first` và `first_against_second` lưu phép so hai chiều giữa hai phiên, gồm cả độ lệch ngoài khoảng.
+- `window_order` tính lại phép thử đổi thứ tự cửa sổ từ từng lượt.
+- `sessions` là hai phiên chính. `uncontrolled` là năm phiên trước đó, khi bộ đo chưa giữ hay ghi thứ tự cửa sổ. Mỗi mục có số cặp WebGPU chậm hơn, commit và B − A. Khi có dữ liệu, `telemetry` ghi theo vòng số mẫu, trạng thái, xung (MHz), nhiệt độ (°C), công suất (W) và tốc độ sinh.
+- `main` và `repeat` ghi riêng hai phiên chính. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa cả bảy phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
 - `first_request_ttft_ms` là TTFT của lượt đầu tiên ngay sau mỗi lần nạp. Đây là lượt làm nóng, không nằm trong số chính. API đã chạy thử 2 token lúc khởi động nên lượt đầu của A không lạnh như B. `sha_and_cuda_check_s` là thời gian của khâu đó cùng kiểm tra SHA-256.
 - `send_to_last_content_ms` tính từ gửi đến token nội dung cuối. `p03_to_p10_*` chỉ dùng tám prompt cuối mỗi vòng để kiểm tra ảnh hưởng của hai prompt đầu. Cả hai phép tính lấy trung vị theo vòng rồi lấy trung vị và min–max qua năm vòng. Bảng chính vẫn dùng đủ 10 prompt.
 - `intel.B` so tốc độ từng vòng theo đồng hồ bên trong Chrome và đồng hồ Node. Hai mốc đo riêng cho phép kiểm tra liệu tốc độ đã giảm ngay trong Chrome hay chỉ giảm khi nhận qua Playwright.
@@ -65,11 +67,12 @@ npm run measure -- --laptop
 
 Nếu không có `py`, thay bằng đường dẫn đầy đủ tới `python.exe` của bản 3.12. Khi mở terminal mới, chỉ cần đặt lại `B1_PYTHON` rồi chạy dòng cuối.
 
-Lần đầu, lệnh đo tải model khoảng 786 MB và kiểm tra SHA-256. Phép đo mất khoảng 8 phút. Cửa sổ Chrome tự mở và đóng 5 lần. Hãy cắm sạc, đóng ứng dụng nặng và để yên máy đến khi có dòng `laptop complete`.
+Lần đầu, lệnh đo tải model khoảng 786 MB và kiểm tra SHA-256. Phép đo mất khoảng 8 phút. Cửa sổ Chrome tự mở và đóng 5 lần. Hãy cắm sạc, đóng ứng dụng nặng, không khóa màn hình và **không dùng máy** đến khi có dòng `laptop complete`. Bộ đo tự đưa Chrome lên trước và sẽ giành cửa sổ nếu bạn đang làm việc khác.
 
 - Mỗi vòng, từng bên chạy trong tiến trình mới, nạp model, làm nóng 2 lượt rồi đo 10 [prompt](data/prompts.json). Thứ tự là A–B ở vòng lẻ, B–A ở vòng chẵn. Hai engine không bao giờ cùng nằm trong bộ nhớ.
 - Bộ đo dừng nếu SHA-256, tham số sinh hoặc ID đầu vào khác nhau, nếu MatMulNBits không chạy trên CUDA, hoặc nếu Chrome không dùng GPU NVIDIA. Nó báo số cặp câu trả lời có ID đầu ra trùng nhau.
 - Chrome trên Windows thường chọn GPU tích hợp, nên bộ đo thêm `--force_high_performance_gpu` để hai bên dùng cùng GPU. Cờ `--no-proxy-server` tránh việc Chrome treo khi dò proxy cho trang tại 127.0.0.1.
+- Trên Windows, bộ đo giữ Chrome ở trước và in `Chrome in front { front, requests }`. Nếu `front` nhỏ hơn 50, có lượt bị gián đoạn. Xem ảnh hưởng của thứ tự cửa sổ bằng `node scripts/window-focus.mjs`, mất khoảng một phút, [kết quả của nhóm](results/window-focus-1798283543169.json).
 - Bộ đo ghi mức hoạt động và xung GPU mỗi 500 ms, in trung vị ở cột `GPU MHz`. Khi so hai phiên, xem cột này trước. Kết quả trên máy khác sẽ khác.
 
 Kiểm tra riêng API, không mở Chrome: `& $env:B1_PYTHON -m src.cloud.smoke public/models/qwen`. Kiểm thử Python: `& $env:B1_PYTHON -m unittest discover -s test`.
@@ -77,9 +80,9 @@ Kiểm tra riêng API, không mở Chrome: `& $env:B1_PYTHON -m src.cloud.smoke 
 ### Kiểm tra một phiên đo mới
 
 - Trước khi chạy, giữ máy cắm sạc, dùng cùng chế độ nguồn (máy gốc dùng Legion Balance Mode), đóng tác vụ GPU khác và để máy về trạng thái nghỉ. Ghi lại khác biệt về máy, Chrome, driver hoặc chế độ nguồn khi báo kết quả.
-- Sau `npm run measure -- --laptop`, xem bảng `vs four published sessions`. Mỗi dòng có trung vị mới, min–max giữa bốn phiên cũ, cờ `in_range` và khoảng cách tới biên gần nhất nếu nằm ngoài. Lệnh so trước khi làm tròn. Kết quả ngoài khoảng vẫn được lưu. Bốn mã phiên [được cố định trong mã](src/benchmark/comparison.mjs) nên phiên mới không làm rộng khoảng tham chiếu.
+- Sau `npm run measure -- --laptop`, xem bảng `vs the 10 published rounds`. Mỗi dòng có trung vị mới, min–max của 10 vòng đã công bố, cờ `in_range` và khoảng cách tới biên gần nhất nếu nằm ngoài. Lệnh so trước khi làm tròn. Kết quả ngoài khoảng vẫn được lưu. Hai mã phiên [được cố định trong mã](src/benchmark/comparison.mjs) nên phiên mới không làm rộng khoảng tham chiếu.
 - Có thể xem lại bảng bằng `npm run measure -- --replay results/<tên-thư-mục-phiên-mới>`. Để thử luồng so sánh trên mọi máy, dùng `npm run measure -- --replay results/trials/bench-laptop-1798173046422-cd707ee0`. Đây là phiên thử cũ có `dirty: true`, chỉ dùng để kiểm tra lệnh.
-- Nếu lệch, giữ toàn bộ log và đối chiếu `environment.json` (nguồn, GPU, trình duyệt, `loads.A/B[].gpu`) với [phiên 21:58](results/bench-laptop-1798210728410-70326e45/environment.json). Chỉ phiên này trong bốn phiên công bố có số đo GPU từng vòng. Không loại phiên hoặc suy ra nguyên nhân chỉ từ xung.
+- Nếu lệch, giữ toàn bộ log, xem `Chrome in front` và cột `GPU MHz` trước, rồi đối chiếu `environment.json` với [phiên 18:27](results/bench-laptop-1798284477803-1cc46d1d/environment.json). Không loại phiên hoặc suy ra nguyên nhân chỉ từ xung.
 
 ## 3. Đo riêng WebGPU (Windows hoặc macOS)
 
@@ -90,7 +93,7 @@ npm ci --ignore-scripts
 npm run measure -- --local
 ```
 
-Repo có hai phiên loại này: [GPU Intel tích hợp trên laptop chính](results/bench-local-1798173918476-d5567473/summary.json) và [Apple M2](results/bench-local-1797877450073-e49e4ebd/summary.json). Không ghép số của hai máy khác nhau thành một cặp A/B.
+Repo có hai phiên loại này: [GPU Intel tích hợp trên laptop chính](results/bench-local-1798284919112-eccb2347/summary.json) và [Apple M2](results/bench-local-1797877450073-e49e4ebd/summary.json). Không ghép số của hai máy khác nhau thành một cặp A/B.
 
 ## 4. Đọc kết quả
 
@@ -98,20 +101,21 @@ Mỗi phiên có thư mục riêng `results/bench-<chế độ>-<thời điểm>
 
 | Tệp | Nội dung |
 |---|---|
-| [environment.json](results/bench-laptop-1798174435406-41811f21/environment.json) | Máy, nguồn điện, commit, phiên bản, cấu hình, thời gian nạp và bộ nhớ GPU của từng vòng. |
-| [raw/](results/bench-laptop-1798174435406-41811f21/raw) | Từng lượt. `task` cho biết vòng, bên và prompt. A lưu byte SSE trong `raw.chunks`, B lưu ID trong `raw.received` và `raw.local`. Tất cả kèm mốc thời gian. |
-| [memory.json](results/bench-laptop-1798174435406-41811f21/memory.json) | Mẫu RSS theo bên và vòng. |
-| [summary.json](results/bench-laptop-1798174435406-41811f21/summary.json) | `headline` là số chính. `prompts` và `rounds` dẫn tới tệp gốc. `loads` là chi phí nạp, `delta` là B − A, `same_output` là số cặp trùng đầu ra. |
-| [chart.svg](results/bench-laptop-1798174435406-41811f21/chart.svg) | Trung vị và min–max của từng prompt. |
+| [environment.json](results/bench-laptop-1798284097237-de031690/environment.json) | Máy, nguồn điện, commit, phiên bản, cấu hình, thời gian nạp và bộ nhớ GPU của từng vòng. |
+| [raw/](results/bench-laptop-1798284097237-de031690/raw) | Từng lượt. `task` cho biết vòng, bên và prompt. A lưu byte SSE trong `raw.chunks`, B lưu ID trong `raw.received` và `raw.local`. Tất cả kèm mốc thời gian. |
+| [memory.json](results/bench-laptop-1798284097237-de031690/memory.json) | Mẫu RSS theo bên và vòng. |
+| [summary.json](results/bench-laptop-1798284097237-de031690/summary.json) | `headline` là số chính. `prompts` và `rounds` dẫn tới tệp gốc. `loads` là chi phí nạp, `delta` là B − A, `same_output` là số cặp trùng đầu ra. |
+| [chart.svg](results/bench-laptop-1798284097237-de031690/chart.svg) | Trung vị và min–max của từng prompt. |
 
 **Tính tay một mẫu.** Ở vòng 1, p01 có 45 token nội dung trên cả hai bên.
 
-- [A](results/bench-laptop-1798174435406-41811f21/raw/003-measure-1-A-p01.json) có TTFT = 12.058,89 − 12.010,55 = 48,34 ms. Tốc độ = 44 / 0,72857 = 60,39 token/s.
-- [B](results/bench-laptop-1798174435406-41811f21/raw/015-measure-1-B-p01.json) có TTFT = 47.952,88 − 47.821,29 = 131,59 ms. Tốc độ = 44 / 1,15976 = 37,94 token/s.
+- [A](results/bench-laptop-1798284097237-de031690/raw/003-measure-1-A-p01.json) có TTFT = 14.146,27 − 14.095,10 = 51,17 ms. Tốc độ = 44 / 0,79222 = 55,54 token/s.
+- [B](results/bench-laptop-1798284097237-de031690/raw/015-measure-1-B-p01.json) có TTFT = 58.835,68 − 58.697,60 = 138,07 ms. Tốc độ = 44 / 1,28764 = 34,17 token/s.
 
 Các thư mục khác trong `results/`:
 
-- [Phiên a199a7e3](results/bench-laptop-1798175058807-a199a7e3/summary.json) là lần đo lại từ bản clone mới, dùng để kiểm tra khả năng tái lập. Phiên [e8d2f703](results/bench-laptop-1798209829124-e8d2f703/summary.json) và [70326e45](results/bench-laptop-1798210728410-70326e45/summary.json) đo buổi tối, khi GPU chạy chậm hơn.
+- [Phiên 1cc46d1d](results/bench-laptop-1798284477803-1cc46d1d/summary.json) là lần đo lại ngay sau phiên chính.
+- Năm phiên `bench-laptop-*` còn lại (`41811f21`, `a199a7e3`, `e8d2f703`, `70326e45`, `b43d7c90`) và phiên Intel `d5567473` đo trước khi bộ đo giữ Chrome ở trước. Nhóm giữ lại để đối chiếu, không dùng làm số chính.
 - `results/trials/` giữ hai phiên thử trước khi chốt mã. Phiên `…54cf9107` nạp hai engine cùng lúc và là lý do nhóm đổi cách đo. Phiên `…cd707ee0` dùng cách đo hiện tại, có thể replay bằng đường dẫn.
 - `results/interrupted/` giữ các phiên bị dừng giữa chừng, không tham gia thống kê.
 - `results/loopback-*` và `results/local-probe-*` là các lượt kiểm tra ban đầu.

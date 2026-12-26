@@ -7,8 +7,9 @@ import { events, isContent, summarize } from "../src/cloud/stream.mjs";
 import { stats } from "../src/benchmark/analysis.mjs";
 
 const read = path => JSON.parse(readFileSync(path, "utf8"));
-const main = "results/bench-laptop-1798174435406-41811f21";
-const repeat = "results/bench-laptop-1798175058807-a199a7e3";
+const main = "results/bench-laptop-1798284097237-de031690";
+const repeat = "results/bench-laptop-1798284477803-1cc46d1d";
+const older = "results/bench-laptop-1798174435406-41811f21";
 const primary = read(main + "/summary.json");
 const rerun = read(repeat + "/summary.json");
 
@@ -37,15 +38,15 @@ test("both laptop sessions agree on the direction for every matched round and pr
       if (median < min || median > max) outside.push([arm, metric, (median - min).toFixed(2)]);
     }
   }
-  assert.deepEqual(outside, [["A", "ttft_ms", "-0.11"]]);
+  assert.deepEqual(outside, []);
 });
 
 test("the only grouped API read is internal to p08, with distinct first and last receipts", () => {
-  const grouped = primary.rows.filter(r => r.phase === "measure" && r.grouped);
+  const grouped = read(older + "/summary.json").rows.filter(r => r.phase === "measure" && r.grouped);
   assert.equal(grouped.length, 1);
   const [row] = grouped;
   assert.equal(row.file, "raw/046-measure-2-A-p08.json");
-  const { raw } = read(main + "/" + row.file);
+  const { raw } = read(older + "/" + row.file);
   const times = [...events(raw)]
     .filter(({ data }) => data.type === "token" && isContent(data.id))
     .map(({ at_ms }) => at_ms);
@@ -82,28 +83,22 @@ test("a raw replay reproduces the published sensitivity and latency comparisons"
     assert.ok(A.p03_to_p10_tokens_s.min > B.p03_to_p10_tokens_s.max);
     assert.ok(A.send_to_last_content_ms.max < B.send_to_last_content_ms.min);
   }
-  // First-token direction holds everywhere. Throughput direction does not, and the report says so.
-  assert.deepEqual(evidence.sessions.map(s => s.webgpu_later_first_token), [50, 50, 50, 50]);
-  assert.deepEqual(evidence.sessions.map(s => s.webgpu_slower_tokens), [50, 50, 5, 50]);
+  // First-token direction holds everywhere. One session without window control reversed throughput.
+  const every = [...evidence.uncontrolled, ...evidence.sessions];
+  assert.deepEqual(every.map(s => s.webgpu_later_first_token), [50, 50, 50, 50, 50, 50, 50]);
+  assert.deepEqual(every.map(s => s.webgpu_slower_tokens), [50, 50, 5, 50, 50, 50, 50]);
   const { browser_tokens_s_by_round, node_tokens_s_by_round } = evidence.intel.B;
   assert.deepEqual(browser_tokens_s_by_round, node_tokens_s_by_round);
 });
 
-test("all four sessions: use within-session differences and keep the reversal", () => {
-  const { across, sessions, main } = read("results/laptop-comparison.json");
-  assert.equal(across.sessions, 4);
-  assert.deepEqual(across.totals, { pairs: 200, webgpu_later_first_token: 200, webgpu_slower_tokens: 155 });
-  assert.deepEqual(across.between.B_minus_A, {
-    ttft_ms: { median: 49.77, min: 41.31, max: 118.49 },
-    tokens_s: { median: -29.93, min: -40.37, max: 4.1 },
-  });
-  const { repeats, total, in_range } = across.against_first;
-  assert.deepEqual([in_range, total], [3, 12]);
-  assert.deepEqual(repeats.map(r => Object.values(r.checks).filter(c => c.in_range).length), [3, 0, 0]);
-  assert.deepEqual(sessions.map(s => s.telemetry?.B.length ?? 0), [0, 0, 0, 5]);
-  assert.deepEqual(sessions[3].telemetry.B[4].states, ["P0"]);
-  assert.deepEqual(main.B.second_warmup_ttft_ms, { median: 138.36, min: 128.28, max: 160.48 });
-  assert.deepEqual(main.B.load_seconds_per_question, { 1: 15.82, 10: 1.58, 50: 0.32 });
+test("two sessions with Chrome in front agree, and window order alone changes WebGPU speed", () => {
+  const { across, sessions, uncontrolled, window_order: { front, behind } } = read("results/laptop-comparison.json");
+  assert.deepEqual(across.totals, { pairs: 100, webgpu_later_first_token: 100, webgpu_slower_tokens: 100 });
+  assert.deepEqual(across.totals_uncontrolled, { pairs: 250, webgpu_later_first_token: 250, webgpu_slower_tokens: 205 });
+  assert.deepEqual([across.second_against_first.in_range, across.first_against_second.in_range], [4, 2]);
+  assert.deepEqual(sessions.map(s => s.chrome_in_front), [{ front: 46, requests: 50 }, { front: 50, requests: 50 }]);
+  assert.ok(uncontrolled.every(s => s.chrome_in_front === null));
+  assert.ok(behind.tokens_s.max < front.tokens_s.min);
 });
 
 test("a new estimate just outside the frozen range is detected before rounding", async () => {

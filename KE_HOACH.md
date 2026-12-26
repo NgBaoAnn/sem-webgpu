@@ -16,9 +16,9 @@
 - [x] Làm demo local trong `src/demo/` để chạy prompt, xem phản hồi, số đo và xuất JSON.
 - [x] Chạy [probe local](results/local-probe-1797862499445/environment.json), lưu log hai lượt làm nóng và hai lượt thử. Đối chiếu cách tính tốc độ trong [báo cáo nháp](REPORT.md).
 - [x] Đo thử thời gian nạp model từ localhost và mức tăng RSS của Chrome. Ghi công cụ, mức nền, phạm vi bộ nhớ và trạng thái cache.
-- [x] Đo lặp thời gian nạp mới 5 lần mỗi bên trong [phiên chính](results/bench-laptop-1798174435406-41811f21/summary.json).
+- [x] Đo lặp thời gian nạp mới 5 lần mỗi bên trong [phiên chính](results/bench-laptop-1798284097237-de031690/summary.json).
 - [x] Clone repo vào thư mục mới, [đo lại theo README](results/bench-laptop-1798175058807-a199a7e3/summary.json) và tính tay một mẫu mỗi bên. Nhật Đạt đã làm trên laptop đo, Bảo An nên kiểm tra replay trên máy khác.
-- [x] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng × 10 prompt cho mỗi phương án trên laptop của Nhật Đạt, xem [log](results/bench-laptop-1798174435406-41811f21/raw).
+- [x] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng × 10 prompt cho mỗi phương án trên laptop của Nhật Đạt, xem [log](results/bench-laptop-1798284097237-de031690/raw).
 - [x] Viết phần môi trường đo local trong `REPORT.md`.
 - [ ] Quay và trình bày demo WebGPU, log, thời gian tải và bộ nhớ.
 
@@ -27,7 +27,7 @@
 - [x] Triển khai [API](src/cloud/api.py) bằng FastAPI và ONNX Runtime, [streaming SSE](src/cloud/stream.mjs). Xác nhận CUDA chạy MatMulNBits và ghi các phép toán chạy trên CPU trong từng log.
 - [x] Viết `npm run measure -- --replay` để tính lại số liệu không cần GPU, khóa hay phí. Sửa lỗi replay trên Windows bằng [.gitattributes](.gitattributes).
 - [x] Viết `npm run measure -- --laptop` để đo A/B bằng một lệnh, mỗi lúc chỉ một engine trong bộ nhớ, kèm RSS và bộ nhớ GPU trên Windows.
-- [x] Chạy [phiên chính 5 vòng](results/bench-laptop-1798174435406-41811f21/summary.json) và [phiên Chrome dùng GPU mặc định](results/bench-local-1798173918476-d5567473/summary.json).
+- [x] Chạy [phiên chính 5 vòng](results/bench-laptop-1798284097237-de031690/summary.json) và [phiên Chrome dùng GPU mặc định](results/bench-local-1798284919112-eccb2347/summary.json).
 - [x] Viết [README](README.md), [báo cáo](REPORT.md), [slide](slides.pdf) và [lời thoại](docs/trinh-bay.md) theo phương án mới.
 - [ ] Quay phần trình bày, ghép video đủ 3 người, tối đa 8 phút. Ghi link vào `TALK.md` và kiểm tra bằng cửa sổ riêng tư.
 
@@ -50,7 +50,7 @@
 
 Ngày 25/12, Gia An kiểm tra lại log trên macOS bằng `npm run measure -- --replay` và [kiểm thử đối chiếu](test/evidence.test.mjs). Cả phiên chính và [phiên đo lại](results/bench-laptop-1798175058807-a199a7e3/summary.json) đều cho cùng chiều chênh lệch ở 50/50 cặp. Hai phiên CUDA do Nhật Đạt chạy trên Windows.
 
-Đã có [10 prompt](data/prompts.json), [bộ đo và replay](src/benchmark/run.mjs), [kiểm thử](test/benchmark.test.mjs), [50 mẫu WebGPU riêng](results/bench-local-1797877450073-e49e4ebd/summary.json) và [biểu đồ](results/bench-local-1797877450073-e49e4ebd/chart.svg). Phiên đo trước bị ngắt thủ công, giữ riêng trong `results/interrupted/`. Phiên trên M2 là dữ liệu tham khảo. Số chính nằm trong [phiên A/B](results/bench-laptop-1798174435406-41811f21/summary.json).
+Đã có [10 prompt](data/prompts.json), [bộ đo và replay](src/benchmark/run.mjs), [kiểm thử](test/benchmark.test.mjs), [50 mẫu WebGPU riêng](results/bench-local-1797877450073-e49e4ebd/summary.json) và [biểu đồ](results/bench-local-1797877450073-e49e4ebd/chart.svg). Phiên đo trước bị ngắt thủ công, giữ riêng trong `results/interrupted/`. Phiên trên M2 là dữ liệu tham khảo. Số chính nằm trong [phiên A/B](results/bench-laptop-1798284097237-de031690/summary.json).
 
 ## Kiểm tra và nộp bài
 

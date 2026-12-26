@@ -83,3 +83,13 @@
 **Changed.** Codex bổ sung [phép so giữa các phiên](src/benchmark/comparison.mjs), cập nhật báo cáo và slide. Khi rà diff, phát hiện bản sửa đầu trả về `summary` trước khi đặt mã lỗi cho replay chưa hoàn tất. Đã đưa `return` xuống sau bước kiểm tra. [Kiểm thử](test/evidence.test.mjs) còn kiểm tra giá trị vượt biên rất nhỏ trước khi làm tròn và không cho thêm phiên mới vào bốn phiên tham chiếu.
 
 **Rejected.** Không dùng việc replay khớp làm bằng chứng rằng đo mới sẽ khớp. Chỉ 3/12 trung vị đo lại nằm trong khoảng phiên đầu. Đã giữ cả phiên đảo chiều và dùng phiên thử cũ có mã chưa commit để kiểm tra lệnh so sánh, không đưa phiên thử vào bảng kết quả. Không chạy CUDA mới trong lần rà soát này.
+
+## Nhật Đạt, 26/12/2026
+
+**Công cụ và phạm vi.** Claude Code hỗ trợ đo phiên CUDA mới trên laptop, tìm nguyên nhân WebGPU dao động, sửa bộ đo và cập nhật báo cáo, slide, lời thoại.
+
+**Benchmark đo sai điều kiện.** Phiên mới cho CUDA 61,31 token/s, khớp các phiên trưa 25/12, nhưng WebGPU chỉ 12,39 token/s. Log xung GPU của [phiên này](results/bench-laptop-1798282694779-b43d7c90/environment.json) cho thấy card chạy 1.957 MHz khi phục vụ CUDA và 660 MHz khi phục vụ Chrome. Trước đó Claude nghiêng về giả thuyết driver tự hạ xung. Khi chỉ đổi thứ tự cửa sổ, tốc độ đổi theo ở cả ba lần: 36,79 token/s khi Chrome ở trước, 12,33 khi nằm sau. Bộ đo do AI viết đã không kiểm tra điều kiện này trong năm phiên A/B.
+
+**Changed.** Bộ đo [đưa Chrome lên trước](src/benchmark/window.mjs) và ghi lại thứ tự cửa sổ ở từng lượt. [Phép thử cửa sổ](scripts/window-focus.mjs) lưu [log riêng](results/window-focus-1798283543169.json). Đo lại hai phiên A/B ([18:21](results/bench-laptop-1798284097237-de031690/summary.json), [18:27](results/bench-laptop-1798284477803-1cc46d1d/summary.json)) và [phiên Intel](results/bench-local-1798284919112-eccb2347/summary.json) từ đầu. Khoảng tham chiếu cho phiên mới đổi từ bốn phiên cũ sang 10 vòng của hai phiên này.
+
+**Rejected.** Không sửa hay làm đẹp số của các phiên cũ, và không xóa chúng. Không dùng cửa sổ để giải thích phiên 21:43, vì CUDA chậm ở đó mà không chạy trong Chrome. Giữ cả 4 lượt ở phiên 18:21 mà Chrome không còn ở trước khi kết thúc.

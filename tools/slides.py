@@ -10,8 +10,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--run", type=Path, default=Path("results/bench-laptop-1798174435406-41811f21"))
-parser.add_argument("--default-gpu", type=Path, default=Path("results/bench-local-1798173918476-d5567473"))
+parser.add_argument("--run", type=Path, default=Path("results/bench-laptop-1798284097237-de031690"))
+parser.add_argument("--default-gpu", type=Path, default=Path("results/bench-local-1798284919112-eccb2347"))
 parser.add_argument("--shared", type=Path, default=Path("results/trials/bench-laptop-1798172558345-54cf9107"),
                     help="first trial, with both engines resident; its older protocol cannot be replayed")
 parser.add_argument("--output", type=Path, default=Path("slides.pdf"))
@@ -30,8 +30,9 @@ main, intel, shared = load(args.run), load(args.default_gpu), load(args.shared, 
 evidence = json.loads(subprocess.check_output(["node", "scripts/evidence.mjs"]))
 if evidence != json.loads(Path("results/laptop-comparison.json").read_text("utf8")):
     raise ValueError("Published evidence differs from replay")
-sessions = evidence["sessions"]
+repeat = evidence["sessions"][1]
 across = evidence["across"]
+window = evidence["window_order"]
 if main["mode"] != "laptop" or not main["complete"] or not intel["complete"] or intel["load"]["vendor"] != "intel":
     raise ValueError("Expected a complete laptop run and a complete run on the integrated GPU")
 pairs = main["same_output"]
@@ -73,7 +74,7 @@ def footer(text):
     pdf.showPage()
 
 
-source = f"Phiên {main['runId']}, 25/12/2026"
+source = f"Phiên {main['runId']}, 26/12/2026"
 
 line(69, "SEMINAR B1     /     WEBGPU", 14, color=accent, bold=True)
 line(150, "Chạy AI trong trình duyệt", 46, bold=True)
@@ -122,40 +123,43 @@ for y, label, v, color in [(262, "Mặc định, GPU Intel", I, orange), (342, "
 line(432, "Kiểm tra GPU thực dùng qua device.adapterInfo.", 23, bold=True)
 footer(f"Phiên {intel['runId']} và {main['runId'].split('-')[-1]}. Hai phiên đo riêng.")
 
-line(84, "Phiên chính: WebGPU chậm hơn", 38, bold=True)
-line(130, "Sau khi làm nóng. Trung vị của 5 vòng, bên dưới là min–max, đủ 50 lượt mỗi bên.", 21, color=muted)
+line(84, "WebGPU chậm hơn, đo lại vẫn vậy", 38, bold=True)
+line(130, "Sau khi làm nóng. Trung vị [min–max] của 5 vòng, 50 lượt mỗi bên, Chrome ở trước.", 21, color=muted)
 for right, title, color in [(470, "A. API CUDA", orange), (690, "B. WebGPU", accent), (906, "B so với A", ink)]:
     line(200, title, 20, color=color, bold=True, right=right)
-for y, label, unit, key in [(272, "TTFT", "ms", "ttft_ms"), (372, "Tốc độ", "token/s", "tokens_s")]:
+for y, label, unit, key in [(262, "TTFT", "ms", "ttft_ms"), (372, "Tốc độ", "token/s", "tokens_s")]:
     line(y, label, 25, bold=True)
-    line(y + 28, unit, 18, color=muted)
-    for right, v, color in [(470, A[key], orange), (690, B[key], accent)]:
+    line(y + 26, unit, 18, color=muted)
+    line(y + 52, "Đo lại", 18)
+    for right, arm, v, color in [(470, "A", A[key], orange), (690, "B", B[key], accent)]:
         line(y, fmt(v["median"]), 38, color=color, bold=True, right=right)
-        line(y + 28, spread(v), 18, color=muted, right=right)
+        line(y + 26, spread(v), 18, color=muted, right=right)
+        line(y + 52, fmt(repeat[arm][key]), 18, right=right)
     delta = main["delta"][key]
     sign = "+" if delta["difference"] > 0 else "−"
     line(y, sign + fmt(abs(delta["percent"]), 1) + "%", 30, bold=True, right=906)
-    line(y + 28, f'{sign}{fmt(abs(delta["difference"]))} {unit}', 18, color=muted, right=906)
-line(456, "Khoảng dao động trong phiên không chồng nhau. Còn khi đo lại thì sao?", 21)
+    line(y + 26, f'{sign}{fmt(abs(delta["difference"]))} {unit}', 18, color=muted, right=906)
+check, total = across["second_against_first"], across["totals"]
+if total["webgpu_later_first_token"] != total["pairs"] or total["webgpu_slower_tokens"] != total["pairs"]:
+    raise ValueError("Slide 5 claims the same direction for every pair")
+line(466, f'{check["in_range"]}/{check["total"]} trung vị đo lại nằm trong khoảng phiên đầu. Cùng chiều ở {total["pairs"]}/{total["pairs"]} cặp.', 21, bold=True)
 footer(source)
 
-line(84, "WebGPU trả token đầu muộn hơn cả 4 phiên", 36, bold=True)
-line(126, "Bốn phiên cùng ngày, cùng laptop. A là API CUDA, B là WebGPU.", 21, color=muted)
-for right, title in [(400, "TTFT A / B (ms)"), (660, "Tốc độ A / B (token/s)"), (906, "B sinh chậm hơn")]:
-    line(180, title, 18, bold=True, right=right)
-for i, (s, when) in enumerate(zip(sessions, ["11:53", "12:04", "21:43", "21:58"], strict=True)):
-    y, odd = 228 + 48 * i, s["webgpu_slower_tokens"] < 25
-    line(y, when, 22, bold=True)
-    line(y, f'{fmt(s["A"]["ttft_ms"])} / {fmt(s["B"]["ttft_ms"])}', 23, right=400)
-    line(y, f'{fmt(s["A"]["tokens_s"])} / {fmt(s["B"]["tokens_s"])}', 23, right=660, color=orange if odd else ink, bold=odd)
-    line(y, f'{s["webgpu_slower_tokens"]}/{s["pairs"]} cặp', 23, right=906, color=orange if odd else ink, bold=odd)
-total = sum(s["pairs"] for s in sessions)
-line(424, f'Token đầu: WebGPU lâu hơn ở {sum(s["webgpu_later_first_token"] for s in sessions)}/{total} cặp.', 24, color=accent, bold=True)
-delta = across["between"]["B_minus_A"]["ttft_ms"]
-check = across["against_first"]
-line(459, f'Trung vị B − A theo phiên: +{fmt(delta["median"])} ms [{spread(delta)}].', 22)
-
-footer(f'Chỉ {check["in_range"]}/{check["total"]} trung vị đo lại nằm trong khoảng phiên đầu. Nguồn: results/laptop-comparison.json')
+line(84, "Chrome nằm sau, WebGPU chậm ba lần", 38, bold=True)
+line(130, "Cùng trang, model và câu hỏi. Chỉ đổi thứ tự cửa sổ, 9 lượt mỗi trạng thái.", 21, color=muted)
+for right, title in [(470, "TTFT (ms)"), (690, "Tốc độ (token/s)"), (906, "Xung GPU (MHz)")]:
+    line(200, title, 19, bold=True, right=right)
+for y, label, key, color in [(260, "Ở trước", "front", accent), (340, "Nằm sau", "behind", orange)]:
+    line(y, label, 25, bold=True)
+    for right, metric in [(470, "ttft_ms"), (690, "tokens_s"), (906, "sm_mhz")]:
+        v = window[key][metric]
+        line(y, fmt(v["median"], 0 if metric == "sm_mhz" else 2), 34, color=color, bold=True, right=right)
+        if metric != "sm_mhz":
+            line(y + 26, spread(v), 17, color=muted, right=right)
+speeds = [s["B"]["tokens_s"] for s in evidence["uncontrolled"]]
+line(424, f"Năm phiên trước không giữ Chrome ở trước: WebGPU nhảy từ {fmt(min(speeds))} đến {fmt(max(speeds))} token/s.", 20)
+line(456, "Nhóm sửa bộ đo để giữ và ghi lại thứ tự cửa sổ, rồi đo lại từ đầu.", 20)
+footer("Nguồn: results/window-focus-1798283543169.json và results/laptop-comparison.json")
 
 line(84, "Chi phí trước câu trả lời đầu tiên", 38, bold=True)
 line(126, "Trung vị của 5 lần nạp mới, bên dưới là min–max.", 21, color=muted)
@@ -182,7 +186,7 @@ for y, title, rows, color in [
     (250, "Không nên", [f'Chỉ hỏi một câu, vì phải nạp {fmt(main["loads"]["B"]["seconds"]["median"])} s và lượt đầu chờ {fmt(main["loads"]["B"]["first"]["median"] / 1000)} s.',
                         "Máy ít RAM, cần token đầu nhanh nhất hoặc mọi trình duyệt."], orange),
     (350, "Giới hạn", ["Một laptop, một model nhỏ, 10 prompt ngắn. Không đo cloud.",
-                       "Chưa khóa xung GPU. Tốc độ đảo chiều ở một phiên."], ink),
+                       "Số đo khi Chrome ở trước. Nằm sau thì chậm khoảng ba lần."], ink),
 ]:
     line(y, title, 24, color=color, bold=True)
     for i, text in enumerate(rows):
