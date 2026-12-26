@@ -1,0 +1,470 @@
+{
+  "task": {
+    "runId": "bench-laptop-1798282694779-b43d7c90",
+    "file": "119-measure-5-B-p09.json",
+    "arm": "B",
+    "round": 5,
+    "phase": "measure",
+    "retry": null,
+    "id": "p09",
+    "prompt": "Summarize in one sentence: The app saves drafts on the device. It uploads them when the connection returns. Users can edit drafts offline."
+  },
+  "raw": {
+    "id": "p09",
+    "prompt": "Summarize in one sentence: The app saves drafts on the device. It uploads them when the connection returns. Users can edit drafts offline.",
+    "deployment": "webgpu",
+    "started": "2026-12-26T11:07:05.503Z",
+    "received": [
+      {
+        "at_ms": 533120.6025,
+        "ids": [
+          785
+        ]
+      },
+      {
+        "at_ms": 533228.5437,
+        "ids": [
+          906
+        ]
+      },
+      {
+        "at_ms": 533342.4855,
+        "ids": [
+          25935
+        ]
+      },
+      {
+        "at_ms": 533460.1742,
+        "ids": [
+          63592
+        ]
+      },
+      {
+        "at_ms": 533586.7794,
+        "ids": [
+          389
+        ]
+      },
+      {
+        "at_ms": 533657.4791,
+        "ids": [
+          279
+        ]
+      },
+      {
+        "at_ms": 533727.5681,
+        "ids": [
+          3671
+        ]
+      },
+      {
+        "at_ms": 533795.892,
+        "ids": [
+          11
+        ]
+      },
+      {
+        "at_ms": 533875.4257,
+        "ids": [
+          10693
+        ]
+      },
+      {
+        "at_ms": 533959.7341,
+        "ids": [
+          3847
+        ]
+      },
+      {
+        "at_ms": 534042.3064,
+        "ids": [
+          311
+        ]
+      },
+      {
+        "at_ms": 534107.1961,
+        "ids": [
+          4499
+        ]
+      },
+      {
+        "at_ms": 534185.9368,
+        "ids": [
+          1105
+        ]
+      },
+      {
+        "at_ms": 534267.4306,
+        "ids": [
+          26166
+        ]
+      },
+      {
+        "at_ms": 534343.9137,
+        "ids": [
+          323
+        ]
+      },
+      {
+        "at_ms": 534416.471,
+        "ids": [
+          8135
+        ]
+      },
+      {
+        "at_ms": 534500.4597,
+        "ids": [
+          1105
+        ]
+      },
+      {
+        "at_ms": 534575.1439,
+        "ids": [
+          979
+        ]
+      },
+      {
+        "at_ms": 534665.6183,
+        "ids": [
+          279
+        ]
+      },
+      {
+        "at_ms": 534743.7244,
+        "ids": [
+          3633
+        ]
+      },
+      {
+        "at_ms": 534816.7356,
+        "ids": [
+          4675
+        ]
+      },
+      {
+        "at_ms": 534890.5702,
+        "ids": [
+          13
+        ]
+      },
+      {
+        "at_ms": 534968.6013,
+        "ids": [
+          151645
+        ]
+      }
+    ],
+    "sent_ms": 532651.9288,
+    "local": {
+      "started_at": "2026-12-26T11:07:05.505Z",
+      "backend": "webgpu",
+      "prompt": "Summarize in one sentence: The app saves drafts on the device. It uploads them when the connection returns. Users can edit drafts offline.",
+      "input_ids": [
+        151644,
+        8948,
+        198,
+        2610,
+        525,
+        1207,
+        16948,
+        11,
+        3465,
+        553,
+        54364,
+        14817,
+        13,
+        1446,
+        525,
+        264,
+        10950,
+        17847,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        9190,
+        5612,
+        551,
+        304,
+        825,
+        11652,
+        25,
+        576,
+        906,
+        25935,
+        63592,
+        389,
+        279,
+        3671,
+        13,
+        1084,
+        66563,
+        1105,
+        979,
+        279,
+        3633,
+        4675,
+        13,
+        14627,
+        646,
+        4499,
+        63592,
+        26166,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "model": {
+        "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+        "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+        "dtype": "q4",
+        "sha256": {
+          "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+          "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+          "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+          "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+          "onnx/model_q4.onnx": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+        }
+      },
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 128,
+        "repetition_penalty": 1,
+        "eos_token_id": [
+          151645,
+          151643
+        ]
+      },
+      "load": {
+        "seconds": 19.1795,
+        "source": "localhost",
+        "transfer_bytes": 786157120,
+        "cache": "server",
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "runtime": "1.31.0-dev.20260914-8d85527a0"
+      },
+      "events": [
+        {
+          "ms": 466,
+          "raw": [
+            785
+          ],
+          "ids": [
+            785
+          ]
+        },
+        {
+          "ms": 573.8999999985099,
+          "raw": [
+            906
+          ],
+          "ids": [
+            906
+          ]
+        },
+        {
+          "ms": 688.2999999970198,
+          "raw": [
+            25935
+          ],
+          "ids": [
+            25935
+          ]
+        },
+        {
+          "ms": 805.7999999970198,
+          "raw": [
+            63592
+          ],
+          "ids": [
+            63592
+          ]
+        },
+        {
+          "ms": 932,
+          "raw": [
+            389
+          ],
+          "ids": [
+            389
+          ]
+        },
+        {
+          "ms": 1003.2999999970198,
+          "raw": [
+            279
+          ],
+          "ids": [
+            279
+          ]
+        },
+        {
+          "ms": 1073.6000000014901,
+          "raw": [
+            3671
+          ],
+          "ids": [
+            3671
+          ]
+        },
+        {
+          "ms": 1141.7000000029802,
+          "raw": [
+            11
+          ],
+          "ids": [
+            11
+          ]
+        },
+        {
+          "ms": 1220.2000000029802,
+          "raw": [
+            10693
+          ],
+          "ids": [
+            10693
+          ]
+        },
+        {
+          "ms": 1305.3999999985099,
+          "raw": [
+            3847
+          ],
+          "ids": [
+            3847
+          ]
+        },
+        {
+          "ms": 1387.8999999985099,
+          "raw": [
+            311
+          ],
+          "ids": [
+            311
+          ]
+        },
+        {
+          "ms": 1452.8999999985099,
+          "raw": [
+            4499
+          ],
+          "ids": [
+            4499
+          ]
+        },
+        {
+          "ms": 1531.2000000029802,
+          "raw": [
+            1105
+          ],
+          "ids": [
+            1105
+          ]
+        },
+        {
+          "ms": 1612.7999999970198,
+          "raw": [
+            26166
+          ],
+          "ids": [
+            26166
+          ]
+        },
+        {
+          "ms": 1689.5,
+          "raw": [
+            323
+          ],
+          "ids": [
+            323
+          ]
+        },
+        {
+          "ms": 1762.1000000014901,
+          "raw": [
+            8135
+          ],
+          "ids": [
+            8135
+          ]
+        },
+        {
+          "ms": 1846,
+          "raw": [
+            1105
+          ],
+          "ids": [
+            1105
+          ]
+        },
+        {
+          "ms": 1920.7000000029802,
+          "raw": [
+            979
+          ],
+          "ids": [
+            979
+          ]
+        },
+        {
+          "ms": 2011.3999999985099,
+          "raw": [
+            279
+          ],
+          "ids": [
+            279
+          ]
+        },
+        {
+          "ms": 2089.5,
+          "raw": [
+            3633
+          ],
+          "ids": [
+            3633
+          ]
+        },
+        {
+          "ms": 2160.5,
+          "raw": [
+            4675
+          ],
+          "ids": [
+            4675
+          ]
+        },
+        {
+          "ms": 2236.39999999851,
+          "raw": [
+            13
+          ],
+          "ids": [
+            13
+          ]
+        },
+        {
+          "ms": 2314.39999999851,
+          "raw": [
+            151645
+          ],
+          "ids": []
+        }
+      ],
+      "response": "The app saves drafts on the device, allowing users to edit them offline and upload them when the connection returns.",
+      "metrics": {
+        "count": 22,
+        "first_content_ms": 466,
+        "last_content_ms": 2236.39999999851,
+        "ttft_ms": 466,
+        "tokens_per_second": 11.861726163588836
+      },
+      "gpu_dispatches": 33534
+    }
+  }
+}

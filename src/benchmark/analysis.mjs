@@ -48,7 +48,10 @@ export function analyze(env, { rows, failure }, memory) {
   }));
   const compared = rows.filter(r => "same_output" in r);
   const same_output = compared.length ? { same: compared.filter(r => r.same_output).length, pairs: compared.length } : undefined;
-  return { runId: env.runId, mode: env.mode, complete, failure, load: env.load, loads, same_output, rss, results, delta, rows };
+  // Chrome in front of other windows for the whole request. Logs before this check omit it.
+  const seen = rows.filter(r => r.phase === "measure" && typeof r.foreground === "boolean");
+  const foreground = seen.length ? { front: seen.filter(r => r.foreground).length, requests: seen.length } : undefined;
+  return { runId: env.runId, mode: env.mode, complete, failure, load: env.load, loads, same_output, foreground, rss, results, delta, rows };
 }
 
 export function displaySummary(summary) {
@@ -66,6 +69,7 @@ export function displaySummary(summary) {
   for (const [arm, l] of Object.entries(summary.loads ?? {})) {
     console.log(arm, "load (s)", format(l.seconds), "RSS + (MB)", format(l.rss_delta_mb), "VRAM + (MB)", format(l.vram_delta_mb), ...(l.sm_mhz ? ["GPU MHz", format(l.sm_mhz)] : []), "n", l.seconds.n);
   }
+  if (summary.foreground) console.log("Chrome in front", summary.foreground);
   if (summary.same_output) console.log("identical output IDs", summary.same_output);
   console.log(summary.mode, summary.complete ? "complete" : "incomplete", summary.failure ?? "");
 }

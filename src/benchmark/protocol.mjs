@@ -41,7 +41,7 @@ function decode(raw, arm, load) {
   const m = localMetrics(trace);
   if (!m.count) throw Error("no_tokens");
   const grouped = m.ttft_ms === null;
-  return { input_ids: log.input_ids, output_ids: trace.flatMap(e => e.ids), tokens: m.count, grouped,
+  return { foreground: raw.foreground, input_ids: log.input_ids, output_ids: trace.flatMap(e => e.ids), tokens: m.count, grouped,
     first_ms: m.first_content_ms, last_ms: m.last_content_ms,
     ttft_ms: grouped ? null : m.first_content_ms - raw.sent_ms, tokens_s: m.tokens_per_second,
     speed_unavailable: grouped ? "grouped_callback" : m.count === 1 ? "single_token" :
