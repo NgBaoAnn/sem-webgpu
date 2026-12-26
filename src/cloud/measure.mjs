@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { capture, summarize, isContent } from "./stream.mjs";
 import { summarize as localMetrics } from "../local/metrics.js";
+import { published, displayStudy } from "../benchmark/comparison.mjs";
 import probes from "./probes.json" with { type: "json" };
 
 const read = async path => JSON.parse(await readFile(path, "utf8"));
@@ -97,21 +98,42 @@ async function replay(dir) {
   if (rows.some(r => r.error)) process.exitCode = 1;
 }
 
+async function comparePublished(summaries) {
+  const { verifyBenchmark } = await import("../benchmark/run.mjs");
+  const cohort = [];
+  for (const id of published) {
+    const dir = join("results", id);
+    const saved = summaries.find(s => s.runId === id);
+    cohort.push(saved ?? await verifyBenchmark(dir, await read(join(dir, "environment.json"))));
+  }
+  displayStudy(cohort, summaries.filter(s => s.complete && !published.includes(s.runId)));
+}
+
 const [mode, arg, extra] = process.argv.slice(2);
 try {
   if (extra) throw Error("Too many arguments");
   if ((!mode && process.env.B1_MODE) || mode === "--ab" || mode === "--laptop" || mode === "--local") {
     const selected = mode?.slice(2) ?? process.env.B1_MODE;
     if (arg || !["ab", "laptop", "local"].includes(selected)) throw Error("Expected laptop, ab or local");
-    await (await import("../benchmark/run.mjs")).runBenchmark(selected);
+    const summary = await (await import("../benchmark/run.mjs")).runBenchmark(selected);
+    if (selected === "laptop" && summary.complete) await comparePublished([summary]);
   } else if (mode === "--cloud" && !arg) await run();
   else if (mode === "--loopback" && Number(arg) > 0) await run(Number(arg));
   else if (!mode || mode === "--replay") {
-    if (arg) await replay(arg);
-    else {
+    if (arg) {
+      const summary = await replay(arg);
+      if (summary?.mode === "laptop" && summary.complete && !published.includes(summary.runId)) {
+        await comparePublished([summary]);
+      }
+    } else {
       const names = (await readdir("results")).filter(n => /^(modal|loopback|local-probe|bench)-/.test(n)).sort();
       if (!names.length) throw Error("No saved runs");
-      for (const name of names) await replay(join("results", name));
+      const laptops = [];
+      for (const name of names) {
+        const summary = await replay(join("results", name));
+        if (summary?.mode === "laptop") laptops.push(summary);
+      }
+      await comparePublished(laptops);
     }
   } else throw Error("Expected --replay [run_dir] or --laptop, --local, --cloud, --ab");
 } catch (e) {

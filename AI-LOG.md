@@ -77,3 +77,9 @@
 **Rejected.** Không đưa lượt đầu vào trung vị chính, vì mỗi vòng chỉ có một lượt như vậy và nó đo việc khởi động. Để thành một hàng riêng.
 
 **Kết luận quá chắc từ hai phiên gần nhau.** Báo cáo cũ nói WebGPU sinh chậm hơn 46,6% và phiên đo lại khớp, nhưng hai phiên chỉ cách nhau 11 phút. Khi chạy lại từ clone mới lúc 21:43, API CUDA còn 26,69 token/s và WebGPU đạt 30,79. Claude đoán do môi trường Python mới, nhưng chạy lại bằng môi trường cũ cũng chậm như vậy, nên loại giả thuyết này. `nvidia-smi` cho thấy card đổi mức hoạt động trong lúc chạy. Đã thêm [ghi xung GPU](src/benchmark/memory.mjs) vào bộ đo, chạy thêm [một phiên](results/bench-laptop-1798210728410-70326e45/summary.json), giữ cả phiên bất lợi và sửa kết luận: chỉ TTFT là nhất quán ở 200/200 cặp.
+
+## Rà soát độ tái lập · Codex
+
+**Changed.** Codex bổ sung [phép so giữa các phiên](src/benchmark/comparison.mjs), cập nhật báo cáo và slide. Khi rà diff, phát hiện bản sửa đầu trả về `summary` trước khi đặt mã lỗi cho replay chưa hoàn tất. Đã đưa `return` xuống sau bước kiểm tra. [Kiểm thử](test/evidence.test.mjs) còn kiểm tra giá trị vượt biên rất nhỏ trước khi làm tròn và không cho thêm phiên mới vào bốn phiên tham chiếu.
+
+**Rejected.** Không dùng việc replay khớp làm bằng chứng rằng đo mới sẽ khớp. Chỉ 3/12 trung vị đo lại nằm trong khoảng phiên đầu. Đã giữ cả phiên đảo chiều và dùng phiên thử cũ có mã chưa commit để kiểm tra lệnh so sánh, không đưa phiên thử vào bảng kết quả. Không chạy CUDA mới trong lần rà soát này.

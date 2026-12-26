@@ -7,7 +7,7 @@ Nhóm so sánh thời gian chờ token đầu tiên (TTFT, ms) và tốc độ s
 | TTFT, trung vị [min–max] của 5 vòng (ms) | 47,78 [47,46–48,45] | 89,09 [87,32–99,63] |
 | Tốc độ, trung vị [min–max] của 5 vòng (token/s) | 60,06 [57,37–64,77] | 32,05 [31,54–39,41] |
 
-**Xung GPU của laptop tự thay đổi, nên số tuyệt đối đổi theo phiên.** Qua [bốn phiên](results/laptop-comparison.json) trên cùng máy, WebGPU chờ token đầu lâu hơn ở 200/200 cặp, nhưng chỉ sinh chậm hơn ở 155/200 cặp. Xem [bảng bốn phiên](REPORT.md#kết-quả).
+**Chỉ chiều chênh lệch TTFT nhất quán qua bốn phiên.** Trong [dữ liệu](results/laptop-comparison.json) trên cùng máy, WebGPU chờ token đầu lâu hơn ở 200/200 cặp, nhưng chỉ sinh chậm hơn ở 155/200 cặp. Xem [bảng tổng hợp](REPORT.md#độ-ổn-định-qua-bốn-phiên).
 
 Không cần tài khoản, khóa API hay trả phí.
 
@@ -24,13 +24,23 @@ npm test
 
 Replay đọc mốc thời gian và phản hồi gốc trong `raw/`, tính lại toàn bộ rồi so với `summary.json` và `chart.svg`. Lệnh in `Replay matches ...` cho từng phiên và trả mã khác 0 nếu có sai lệch. Thêm đường dẫn sau `--replay` để chọn một phiên. Khi không có tham số, `npm run measure` cũng chạy replay. Nếu PowerShell chặn script, thay `npm` bằng `npm.cmd`. [.gitattributes](.gitattributes) giữ ký tự xuống dòng LF trên Windows để biểu đồ khớp từng byte.
 
-### Đối chiếu hai phiên A/B và phiên Intel
+### Đối chiếu bốn phiên A/B và phiên Intel
+
+Cuối lệnh replay có bảng tổng hợp bốn phiên RTX đã công bố. Mỗi chỉ số lấy trung vị của 10 prompt trong mỗi vòng, rồi trung vị của 5 vòng trong mỗi phiên. Bảng cuối lấy trung vị [min–max] của 4 giá trị theo phiên, với B − A tính trong từng phiên trước khi tổng hợp. Chỉ làm tròn khi xuất số.
+
+| Chỉ số | CUDA | WebGPU | B − A theo phiên |
+|---|---:|---:|---:|
+| TTFT (ms) | 65,62 [47,35–98,46] | 122,67 [89,09–201,95] | +49,77 [+41,31 đến +118,49] |
+| Tốc độ (token/s) | 56,38 [26,69–64,70] | 31,42 [12,32–32,85] | −29,93 [−40,37 đến +4,10] |
+
+Chỉ **3/12** trung vị của ba phiên sau nằm trong min–max 5 vòng của phiên đầu. Replay khớp nghĩa là tính lại đúng từ log. Độ ổn định khi đo mới cần kiểm tra riêng theo mục 2.
 
 Chạy `npm run evidence` từ thư mục gốc. Lệnh chạy lại phép tính từ log gốc, kiểm tra từng `summary.json` và `chart.svg`, rồi in [bảng đối chiếu](results/laptop-comparison.json). Không cần cài thêm gói. `npm test` kiểm tra kết quả với tệp đã lưu.
 
-- `comparison` đối chiếu bốn trung vị của phiên đo lại với min–max phiên chính trước khi làm tròn. TTFT của A thấp hơn cận dưới 0,11 ms. Khoảng 5 vòng mô tả một phiên, không bảo đảm mọi lần đo mới đều nằm trong đó.
-- `sessions` liệt kê bốn phiên A/B, số cặp WebGPU chậm hơn ở từng chỉ số và xung GPU nếu phiên có ghi.
-- `main` và `repeat` ghi riêng hai phiên. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa hai phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
+- `across.between` chứa bảng trên. `across.against_first` lưu từng phép so với khoảng phiên đầu, gồm cả độ lệch ngoài khoảng.
+- `comparison` đối chiếu bốn trung vị lúc 12:04 với min–max phiên chính trước khi làm tròn. TTFT của A thấp hơn cận dưới 0,11 ms. Khoảng 5 vòng mô tả một phiên, không bảo đảm mọi lần đo mới đều nằm trong đó.
+- `sessions` liệt kê bốn phiên A/B, số cặp WebGPU chậm hơn ở từng chỉ số, commit và chênh lệch B − A. Khi có dữ liệu, `telemetry` ghi theo vòng số mẫu, trạng thái, xung (MHz), nhiệt độ (°C), công suất (W) và tốc độ sinh.
+- `main` và `repeat` ghi riêng hai phiên. Lệnh so cấu hình máy, nguồn, GPU, driver, trình duyệt và runtime giữa cả bốn phiên. Replay kiểm tra model, tham số sinh và ID đầu vào. Với cùng vòng và prompt, 50/50 cặp trùng ID nội dung đầu ra ở từng phiên.
 - `first_request_ttft_ms` là TTFT của lượt đầu tiên ngay sau mỗi lần nạp. Đây là lượt làm nóng, không nằm trong số chính. API đã chạy thử 2 token lúc khởi động nên lượt đầu của A không lạnh như B. `sha_and_cuda_check_s` là thời gian của khâu đó cùng kiểm tra SHA-256.
 - `send_to_last_content_ms` tính từ gửi đến token nội dung cuối. `p03_to_p10_*` chỉ dùng tám prompt cuối mỗi vòng để kiểm tra ảnh hưởng của hai prompt đầu. Cả hai phép tính lấy trung vị theo vòng rồi lấy trung vị và min–max qua năm vòng. Bảng chính vẫn dùng đủ 10 prompt.
 - `intel.B` so tốc độ từng vòng theo đồng hồ bên trong Chrome và đồng hồ Node. Hai mốc đo riêng cho phép kiểm tra liệu tốc độ đã giảm ngay trong Chrome hay chỉ giảm khi nhận qua Playwright.
@@ -63,6 +73,13 @@ Lần đầu, lệnh đo tải model khoảng 786 MB và kiểm tra SHA-256. Ph�
 - Bộ đo ghi mức hoạt động và xung GPU mỗi 500 ms, in trung vị ở cột `GPU MHz`. Khi so hai phiên, xem cột này trước. Kết quả trên máy khác sẽ khác.
 
 Kiểm tra riêng API, không mở Chrome: `& $env:B1_PYTHON -m src.cloud.smoke public/models/qwen`. Kiểm thử Python: `& $env:B1_PYTHON -m unittest discover -s test`.
+
+### Kiểm tra một phiên đo mới
+
+- Trước khi chạy, giữ máy cắm sạc, dùng cùng chế độ nguồn (máy gốc dùng Legion Balance Mode), đóng tác vụ GPU khác và để máy về trạng thái nghỉ. Ghi lại khác biệt về máy, Chrome, driver hoặc chế độ nguồn khi báo kết quả.
+- Sau `npm run measure -- --laptop`, xem bảng `vs four published sessions`. Mỗi dòng có trung vị mới, min–max giữa bốn phiên cũ, cờ `in_range` và khoảng cách tới biên gần nhất nếu nằm ngoài. Lệnh so trước khi làm tròn. Kết quả ngoài khoảng vẫn được lưu. Bốn mã phiên [được cố định trong mã](src/benchmark/comparison.mjs) nên phiên mới không làm rộng khoảng tham chiếu.
+- Có thể xem lại bảng bằng `npm run measure -- --replay results/<tên-thư-mục-phiên-mới>`. Để thử luồng so sánh trên mọi máy, dùng `npm run measure -- --replay results/trials/bench-laptop-1798173046422-cd707ee0`. Đây là phiên thử cũ có `dirty: true`, chỉ dùng để kiểm tra lệnh.
+- Nếu lệch, giữ toàn bộ log và đối chiếu `environment.json` (nguồn, GPU, trình duyệt, `loads.A/B[].gpu`) với [phiên 21:58](results/bench-laptop-1798210728410-70326e45/environment.json). Chỉ phiên này trong bốn phiên công bố có số đo GPU từng vòng. Không loại phiên hoặc suy ra nguyên nhân chỉ từ xung.
 
 ## 3. Đo riêng WebGPU (Windows hoặc macOS)
 

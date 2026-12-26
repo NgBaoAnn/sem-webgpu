@@ -27,7 +27,11 @@ def load(path, replay=True):
 
 
 main, intel, shared = load(args.run), load(args.default_gpu), load(args.shared, replay=False)
-sessions = json.loads(Path("results/laptop-comparison.json").read_text("utf8"))["sessions"]  # checked by npm test
+evidence = json.loads(subprocess.check_output(["node", "scripts/evidence.mjs"]))
+if evidence != json.loads(Path("results/laptop-comparison.json").read_text("utf8")):
+    raise ValueError("Published evidence differs from replay")
+sessions = evidence["sessions"]
+across = evidence["across"]
 if main["mode"] != "laptop" or not main["complete"] or not intel["complete"] or intel["load"]["vendor"] != "intel":
     raise ValueError("Expected a complete laptop run and a complete run on the integrated GPU")
 pairs = main["same_output"]
@@ -85,7 +89,7 @@ footer("Gia An, Bảo An, Nhật Đạt. Chi phí đo thêm gồm thời gian n�
 line(84, "Cùng mô hình, cùng GPU, hai nơi chạy", 38, bold=True)
 for y, title, first, second, color in [
     (165, "A. API CUDA", "Python và ONNX Runtime chạy ngoài trình duyệt,", "gửi từng token qua 127.0.0.1.", orange),
-    (260, "B. WebGPU", "Transformers.js chạy ngay trong Chrome,", "người dùng không phải cài thêm gì.", accent),
+    (260, "B. WebGPU", "Transformers.js chạy ngay trong Chrome,", "cần WebGPU, không cần cài Python và CUDA.", accent),
     (355, "Giữ cố định", "RTX 3050 Ti, trọng số q4, tokenizer, 10 prompt,", "chọn token xác suất cao nhất, tối đa 128 token.", ink),
 ]:
     line(y, title, 24, color=color, bold=True)
@@ -115,7 +119,7 @@ for y, label, v, color in [(262, "Mặc định, GPU Intel", I, orange), (342, "
     for key, right in [("ttft_ms", 660), ("tokens_s", 906)]:
         line(y, fmt(v[key]["median"]), 32, color=color, bold=True, right=right)
         line(y + 26, spread(v[key]), 17, color=muted, right=right)
-line(432, "Phải đọc adapter.info để biết GPU nào đang chạy.", 23, bold=True)
+line(432, "Kiểm tra GPU thực dùng qua device.adapterInfo.", 23, bold=True)
 footer(f"Phiên {intel['runId']} và {main['runId'].split('-')[-1]}. Hai phiên đo riêng.")
 
 line(84, "Phiên chính: WebGPU chậm hơn", 38, bold=True)
@@ -135,7 +139,7 @@ for y, label, unit, key in [(272, "TTFT", "ms", "ttft_ms"), (372, "Tốc độ",
 line(456, "Khoảng dao động trong phiên không chồng nhau. Còn khi đo lại thì sao?", 21)
 footer(source)
 
-line(84, "Đo lại: TTFT chắc, tốc độ thì không", 38, bold=True)
+line(84, "WebGPU trả token đầu muộn hơn cả 4 phiên", 36, bold=True)
 line(126, "Bốn phiên cùng ngày, cùng laptop. A là API CUDA, B là WebGPU.", 21, color=muted)
 for right, title in [(400, "TTFT A / B (ms)"), (660, "Tốc độ A / B (token/s)"), (906, "B sinh chậm hơn")]:
     line(180, title, 18, bold=True, right=right)
@@ -147,8 +151,11 @@ for i, (s, when) in enumerate(zip(sessions, ["11:53", "12:04", "21:43", "21:58"]
     line(y, f'{s["webgpu_slower_tokens"]}/{s["pairs"]} cặp', 23, right=906, color=orange if odd else ink, bold=odd)
 total = sum(s["pairs"] for s in sessions)
 line(424, f'Token đầu: WebGPU lâu hơn ở {sum(s["webgpu_later_first_token"] for s in sessions)}/{total} cặp.', 24, color=accent, bold=True)
-line(462, "Phiên 21:58, tốc độ của B tăng hẳn khi GPU giữ được mức hoạt động cao.", 22)
-footer("Số đầy đủ trong results/laptop-comparison.json. Phiên 21:58 có ghi xung GPU.")
+delta = across["between"]["B_minus_A"]["ttft_ms"]
+check = across["against_first"]
+line(459, f'Trung vị B − A theo phiên: +{fmt(delta["median"])} ms [{spread(delta)}].', 22)
+
+footer(f'Chỉ {check["in_range"]}/{check["total"]} trung vị đo lại nằm trong khoảng phiên đầu. Nguồn: results/laptop-comparison.json')
 
 line(84, "Chi phí trước câu trả lời đầu tiên", 38, bold=True)
 line(126, "Trung vị của 5 lần nạp mới, bên dưới là min–max.", 21, color=muted)
@@ -171,11 +178,11 @@ footer(source + ". RAM là tổng RSS của các tiến trình.")
 line(84, "Khi nào nên dùng WebGPU?", 38, bold=True)
 for y, title, rows, color in [
     (150, "Nên dùng", ["Muốn mở trình duyệt là dùng được, không cài Python và CUDA.",
-                       "Hỏi nhiều lượt trong một phiên để chia đều thời gian nạp."], accent),
+                       f'Chia thời gian nạp cho 10 câu: {fmt(evidence["main"]["B"]["load_seconds_per_question"]["10"])} s/câu, chưa tính sinh token.' ], accent),
     (250, "Không nên", [f'Chỉ hỏi một câu, vì phải nạp {fmt(main["loads"]["B"]["seconds"]["median"])} s và lượt đầu chờ {fmt(main["loads"]["B"]["first"]["median"] / 1000)} s.',
                         "Máy ít RAM, cần token đầu nhanh nhất hoặc mọi trình duyệt."], orange),
     (350, "Giới hạn", ["Một laptop, một model nhỏ, 10 prompt ngắn. Không đo cloud.",
-                       "Chưa khóa xung GPU, nên số tuyệt đối đổi theo phiên."], ink),
+                       "Chưa khóa xung GPU. Tốc độ đảo chiều ở một phiên."], ink),
 ]:
     line(y, title, 24, color=color, bold=True)
     for i, text in enumerate(rows):

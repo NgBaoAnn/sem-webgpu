@@ -88,3 +88,36 @@ test("a raw replay reproduces the published sensitivity and latency comparisons"
   const { browser_tokens_s_by_round, node_tokens_s_by_round } = evidence.intel.B;
   assert.deepEqual(browser_tokens_s_by_round, node_tokens_s_by_round);
 });
+
+test("all four sessions: use within-session differences and keep the reversal", () => {
+  const { across, sessions, main } = read("results/laptop-comparison.json");
+  assert.equal(across.sessions, 4);
+  assert.deepEqual(across.totals, { pairs: 200, webgpu_later_first_token: 200, webgpu_slower_tokens: 155 });
+  assert.deepEqual(across.between.B_minus_A, {
+    ttft_ms: { median: 49.77, min: 41.31, max: 118.49 },
+    tokens_s: { median: -29.93, min: -40.37, max: 4.1 },
+  });
+  const { repeats, total, in_range } = across.against_first;
+  assert.deepEqual([in_range, total], [3, 12]);
+  assert.deepEqual(repeats.map(r => Object.values(r.checks).filter(c => c.in_range).length), [3, 0, 0]);
+  assert.deepEqual(sessions.map(s => s.telemetry?.B.length ?? 0), [0, 0, 0, 5]);
+  assert.deepEqual(sessions[3].telemetry.B[4].states, ["P0"]);
+  assert.deepEqual(main.B.second_warmup_ttft_ms, { median: 138.36, min: 128.28, max: 160.48 });
+  assert.deepEqual(main.B.load_seconds_per_question, { 1: 15.82, 10: 1.58, 50: 0.32 });
+});
+
+test("a new estimate just outside the frozen range is detected before rounding", async () => {
+  const { compareRun, published, referenceRanges } = await import("../src/benchmark/comparison.mjs");
+  const runs = published.map(id => read("results/" + id + "/summary.json"));
+  const ref = referenceRanges(runs);
+  const trial = structuredClone(primary);
+  trial.runId = "extra";
+  const ttft = trial.results.A.headline.ttft_ms;
+  ttft.median = ref.A.ttft_ms.max;
+  assert.equal(compareRun(trial, ref).A_ttft_ms.in_range, true);
+  ttft.median += 0.000001;
+  assert.equal(compareRun(trial, ref).A_ttft_ms.in_range, false);
+  assert.throws(() => referenceRanges([...runs, trial]));
+  assert.throws(() => referenceRanges([runs[0], ...runs.slice(0, 3)]));
+  assert.throws(() => compareRun({ ...trial, complete: false }, ref));
+});

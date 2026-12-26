@@ -108,6 +108,7 @@ export async function runBenchmark(mode) {
   displaySummary(summary);
   console.log(dir);
   if (!summary.complete) process.exitCode = 1;
+  return summary;
 }
 
 export async function verifyBenchmark(dir, env) {
@@ -132,4 +133,5 @@ export async function replayBenchmark(dir, env) {
   displaySummary(summary);
   console.log("Replay matches summary.json and chart.svg");
   if (!summary.complete) process.exitCode = 1;
+  return summary;
 }

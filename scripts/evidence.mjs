@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { verifyBenchmark } from "../src/benchmark/run.mjs";
+import { published, study } from "../src/benchmark/comparison.mjs";
 import { stats } from "../src/benchmark/analysis.mjs";
 import { protocol } from "../src/benchmark/protocol.mjs";
 import { events } from "../src/cloud/stream.mjs";
@@ -14,7 +15,7 @@ const spread = values => {
   return { median: round(median), min: round(min), max: round(max) };
 };
 
-// Each observation is a round median. Keep the two sessions separate.
+// Each observation is a round median. Keep sessions separate.
 function byRound(rows, metric) {
   return Array.from({ length: protocol.rounds }, (_, i) => {
     const values = rows.filter(r => r.round === i + 1).map(metric);
@@ -65,6 +66,12 @@ async function session(runId) {
       ...(cold.length && { first_request_ttft_ms: spread(byRound(cold.filter(r => r.arm === arm), r => r.ttft_ms)) }),
     };
   }
+  if (cold.length) {
+    const second = s.rows.filter(r => r.phase === "warmup" && r.id === "trial-2" && r.arm === "B");
+    assert.equal(second.length, protocol.rounds);
+    arms.B.second_warmup_ttft_ms = spread(second.map(r => r.ttft_ms));
+    arms.B.load_seconds_per_question = Object.fromEntries([1, 10, 50].map(n => [n, round(s.loads.B.seconds.median / n)]));
+  }
   const b = [...chrome.keys()];
   // Arm A runs two tokens while starting to prove CUDA works, so its first request is not fully cold.
   if (cold.length) arms.A.sha_and_cuda_check_s = spread(cold.filter(r => r.arm === "A")
@@ -72,24 +79,36 @@ async function session(runId) {
   arms.B.node_minus_browser_ttft_ms = spread(b.map(r => r.ttft_ms - chrome.get(r).ttft_ms));
   arms.B.browser_tokens_s_by_round = byRound(b, r => chrome.get(r).tokens_per_second).map(round);
   arms.B.node_tokens_s_by_round = byRound(b, r => r.tokens_s).map(round);
-  return { summary: s, evidence: { runId, commit: env.commit, controls, ...arms } };
+  const telemetry = env.loads?.B[0].gpu && Object.fromEntries(["A", "B"].map(arm =>
+    [arm, env.loads[arm].map(({ round: index, gpu }) => ({
+      round: index, samples: gpu.length, states: [...new Set(gpu.map(g => g.pstate))],
+      sm_mhz: spread(gpu.map(g => g.sm_mhz)), temp_c: spread(gpu.map(g => g.temp_c)),
+      power_w: spread(gpu.map(g => g.power_w)), tokens_s: round(s.results[arm].rounds[index - 1].tokens_s.median),
+    }))]));
+  return { summary: s, telemetry, evidence: { runId, commit: env.commit, controls, ...arms } };
 }
 
-const main = await session("bench-laptop-1798174435406-41811f21");
-const repeat = await session("bench-laptop-1798175058807-a199a7e3");
+const cohort = [];
+for (const id of published) cohort.push(await session(id));
+const [main, repeat] = cohort;
 const intel = await session("bench-local-1798173918476-d5567473");
-assert.deepEqual(main.evidence.controls, repeat.evidence.controls);
-// Same laptop and code, evening. Kept because the throughput result changes with the GPU state.
-const later = [await session("bench-laptop-1798209829124-e8d2f703"), await session("bench-laptop-1798210728410-70326e45")];
-const sessions = [main, repeat, ...later].map(({ summary: s, evidence }) => {
+for (const run of cohort) assert.deepEqual(run.evidence.controls, main.evidence.controls);
+const across = study(cohort.map(run => run.summary));
+const sessions = cohort.map(({ summary: s, evidence, telemetry }) => {
   const rows = s.rows.filter(r => r.phase === "measure");
   const pairs = rows.filter(r => r.arm === "A").map(a => [a, rows.find(b => b.arm === "B" && b.round === a.round && b.id === a.id)]);
-  return { runId: evidence.runId, pairs: pairs.length,
+  assert.equal(new Set(pairs.map(([a]) => a.round + ":" + a.id)).size, 50);
+  assert.ok(pairs.every(([, b]) => b));
+  return { runId: evidence.runId, commit: evidence.commit, telemetry,
+    delta: { ttft_ms: round(s.delta.ttft_ms.difference), tokens_s: round(s.delta.tokens_s.difference) },
+    pairs: pairs.length,
     webgpu_later_first_token: pairs.filter(([a, b]) => b.ttft_ms > a.ttft_ms).length,
     webgpu_slower_tokens: pairs.filter(([a, b]) => b.tokens_s < a.tokens_s).length,
     ...Object.fromEntries(["A", "B"].map(arm => [arm, { ttft_ms: round(s.results[arm].headline.ttft_ms.median),
       tokens_s: round(s.results[arm].headline.tokens_s.median), gpu_mhz: s.loads[arm].sm_mhz ?? null }])) };
 });
+across.totals = Object.fromEntries(["pairs", "webgpu_later_first_token", "webgpu_slower_tokens"]
+  .map(key => [key, sessions.reduce((sum, session) => sum + session[key], 0)]));
 // Compare unrounded estimates to the original ranges, even when the rerun falls outside.
 const comparison = {};
 for (const arm of ["A", "B"]) {
@@ -103,4 +122,4 @@ for (const arm of ["A", "B"]) {
     };
   }
 }
-console.log(JSON.stringify({ comparison, sessions, main: main.evidence, repeat: repeat.evidence, intel: intel.evidence }, null, 2));
+console.log(JSON.stringify({ across, comparison, sessions, main: main.evidence, repeat: repeat.evidence, intel: intel.evidence }, null, 2));
