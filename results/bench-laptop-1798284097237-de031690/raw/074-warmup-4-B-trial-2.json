@@ -1,0 +1,258 @@
+{
+  "task": {
+    "runId": "bench-laptop-1798284097237-de031690",
+    "file": "074-warmup-4-B-trial-2.json",
+    "arm": "B",
+    "round": 4,
+    "phase": "warmup",
+    "retry": null,
+    "id": "trial-2",
+    "prompt": "Write only the first five positive integers separated by spaces."
+  },
+  "raw": {
+    "id": "trial-2",
+    "prompt": "Write only the first five positive integers separated by spaces.",
+    "deployment": "webgpu",
+    "started": "2026-12-26T11:25:45.849Z",
+    "received": [
+      {
+        "at_ms": 250255.3401,
+        "ids": [
+          16
+        ]
+      },
+      {
+        "at_ms": 250287.8072,
+        "ids": [
+          220
+        ]
+      },
+      {
+        "at_ms": 250321.5802,
+        "ids": [
+          17
+        ]
+      },
+      {
+        "at_ms": 250351.632,
+        "ids": [
+          220
+        ]
+      },
+      {
+        "at_ms": 250430.2195,
+        "ids": [
+          18
+        ]
+      },
+      {
+        "at_ms": 250472.7316,
+        "ids": [
+          220
+        ]
+      },
+      {
+        "at_ms": 250510.2289,
+        "ids": [
+          19
+        ]
+      },
+      {
+        "at_ms": 250549.2168,
+        "ids": [
+          220
+        ]
+      },
+      {
+        "at_ms": 250584.4798,
+        "ids": [
+          20
+        ]
+      },
+      {
+        "at_ms": 250615.0161,
+        "ids": [
+          151645
+        ]
+      }
+    ],
+    "sent_ms": 250126.621,
+    "local": {
+      "started_at": "2026-12-26T11:25:45.860Z",
+      "backend": "webgpu",
+      "prompt": "Write only the first five positive integers separated by spaces.",
+      "input_ids": [
+        151644,
+        8948,
+        198,
+        2610,
+        525,
+        1207,
+        16948,
+        11,
+        3465,
+        553,
+        54364,
+        14817,
+        13,
+        1446,
+        525,
+        264,
+        10950,
+        17847,
+        13,
+        151645,
+        198,
+        151644,
+        872,
+        198,
+        7985,
+        1172,
+        279,
+        1156,
+        4236,
+        6785,
+        25780,
+        18663,
+        553,
+        12621,
+        13,
+        151645,
+        198,
+        151644,
+        77091,
+        198
+      ],
+      "model": {
+        "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+        "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+        "dtype": "q4",
+        "sha256": {
+          "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+          "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+          "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+          "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+          "onnx/model_q4.onnx": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+        }
+      },
+      "generation": {
+        "do_sample": false,
+        "max_new_tokens": 128,
+        "repetition_penalty": 1,
+        "eos_token_id": [
+          151645,
+          151643
+        ]
+      },
+      "load": {
+        "seconds": 12.82890000000596,
+        "source": "localhost",
+        "transfer_bytes": 786157120,
+        "cache": "server",
+        "vendor": "nvidia",
+        "architecture": "ampere",
+        "runtime": "1.31.0-dev.20260914-8d85527a0"
+      },
+      "events": [
+        {
+          "ms": 124.39999999850988,
+          "raw": [
+            16
+          ],
+          "ids": [
+            16
+          ]
+        },
+        {
+          "ms": 156.39999999850988,
+          "raw": [
+            220
+          ],
+          "ids": [
+            220
+          ]
+        },
+        {
+          "ms": 190.39999999850988,
+          "raw": [
+            17
+          ],
+          "ids": [
+            17
+          ]
+        },
+        {
+          "ms": 220.29999999701977,
+          "raw": [
+            220
+          ],
+          "ids": [
+            220
+          ]
+        },
+        {
+          "ms": 299.09999999403954,
+          "raw": [
+            18
+          ],
+          "ids": [
+            18
+          ]
+        },
+        {
+          "ms": 341.8999999985099,
+          "raw": [
+            220
+          ],
+          "ids": [
+            220
+          ]
+        },
+        {
+          "ms": 379.3999999985099,
+          "raw": [
+            19
+          ],
+          "ids": [
+            19
+          ]
+        },
+        {
+          "ms": 418.19999999552965,
+          "raw": [
+            220
+          ],
+          "ids": [
+            220
+          ]
+        },
+        {
+          "ms": 453.69999999552965,
+          "raw": [
+            20
+          ],
+          "ids": [
+            20
+          ]
+        },
+        {
+          "ms": 484.19999999552965,
+          "raw": [
+            151645
+          ],
+          "ids": []
+        }
+      ],
+      "response": "1 2 3 4 5",
+      "metrics": {
+        "count": 9,
+        "first_content_ms": 124.39999999850988,
+        "last_content_ms": 453.69999999552965,
+        "ttft_ms": 124.39999999850988,
+        "tokens_per_second": 24.293956878446405
+      },
+      "gpu_dispatches": 14580
+    },
+    "foreground": true
+  }
+}

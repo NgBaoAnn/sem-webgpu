@@ -3,10 +3,16 @@ import { stats } from "./analysis.mjs";
 
 // Freeze the published cohort. A new run must never widen its own reference range.
 export const published = [
+  "bench-laptop-1798284097237-de031690",
+  "bench-laptop-1798284477803-1cc46d1d",
+];
+// Same machine and settings, but nothing kept Chrome in front or logged whether it was.
+export const earlier = [
   "bench-laptop-1798174435406-41811f21",
   "bench-laptop-1798175058807-a199a7e3",
   "bench-laptop-1798209829124-e8d2f703",
   "bench-laptop-1798210728410-70326e45",
+  "bench-laptop-1798282694779-b43d7c90",
 ];
 const metrics = ["ttft_ms", "tokens_s"];
 const arms = ["A", "B"];
@@ -35,8 +41,8 @@ export function referenceRanges(runs) {
   for (const arm of [...arms, "B_minus_A"]) {
     result[arm] = {};
     for (const key of metrics) {
-      // Compute the difference within each session before taking the median.
-      const values = runs.map(r => arm === "B_minus_A" ? r.delta[key].difference : r.results[arm].headline[key].median);
+      // Ranges span every round of both sessions. Differences are taken within a session first.
+      const values = runs.flatMap(r => arm === "B_minus_A" ? r.delta[key].difference : r.results[arm].rounds.map(x => x[key].median));
       assert.ok(values.every(Number.isFinite));
       result[arm][key] = stats(values);
     }
@@ -46,26 +52,26 @@ export function referenceRanges(runs) {
 
 export function study(runs) {
   const ranges = referenceRanges(runs);
-  const first = { A: runs[0].results.A.headline, B: runs[0].results.B.headline };
-  const repeats = runs.slice(1).map(run => ({ runId: run.runId, checks: compareRun(run, first) }));
-  const checks = repeats.flatMap(r => Object.values(r.checks));
+  const [first, second] = runs;
+  const against = (run, ref) => {
+    const checks = compareRun(run, { A: ref.results.A.headline, B: ref.results.B.headline });
+    return { in_range: Object.values(checks).filter(c => c.in_range).length, total: 4, checks };
+  };
   const between = {};
   for (const [arm, values] of Object.entries(ranges)) {
     between[arm] = Object.fromEntries(metrics.map(key => [key, bounds(values[key])]));
   }
-  return { sessions: runs.length, between, against_first: {
-    in_range: checks.filter(c => c.in_range).length, total: checks.length, repeats,
-  } };
+  return { sessions: runs.length, between, second_against_first: against(second, first), first_against_second: against(first, second) };
 }
 
 export function displayStudy(runs, extra = []) {
-  const { between, against_first: check } = study(runs);
-  console.log("Four published sessions: median [min, max] of session estimates");
+  const { between, second_against_first: check } = study(runs);
+  console.log("Two published sessions, Chrome in front: median [min, max] over 10 rounds. B - A per session");
   console.table(Object.entries(between).flatMap(([arm, values]) =>
     metrics.map(metric => ({ arm, metric, ...values[metric] }))));
-  console.log("Repeat medians inside first session's five-round ranges: " + check.in_range + "/" + check.total);
+  console.log("Second session medians inside the first session's five-round ranges: " + check.in_range + "/" + check.total);
   for (const run of extra) {
-    console.log(run.runId, "vs four published sessions (descriptive only)");
+    console.log(run.runId, "vs the 10 published rounds (descriptive only)");
     console.table(compareRun(run, referenceRanges(runs)));
   }
 }

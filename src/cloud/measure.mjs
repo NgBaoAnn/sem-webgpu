@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { capture, summarize, isContent } from "./stream.mjs";
 import { summarize as localMetrics } from "../local/metrics.js";
-import { published, displayStudy } from "../benchmark/comparison.mjs";
+import { published, earlier, displayStudy } from "../benchmark/comparison.mjs";
 import probes from "./probes.json" with { type: "json" };
 
 const read = async path => JSON.parse(await readFile(path, "utf8"));
@@ -106,7 +106,7 @@ async function comparePublished(summaries) {
     const saved = summaries.find(s => s.runId === id);
     cohort.push(saved ?? await verifyBenchmark(dir, await read(join(dir, "environment.json"))));
   }
-  displayStudy(cohort, summaries.filter(s => s.complete && !published.includes(s.runId)));
+  displayStudy(cohort, summaries.filter(s => s.complete && ![...published, ...earlier].includes(s.runId)));
 }
 
 const [mode, arg, extra] = process.argv.slice(2);

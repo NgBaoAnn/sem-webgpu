@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { verifyBenchmark } from "../src/benchmark/run.mjs";
-import { published, study } from "../src/benchmark/comparison.mjs";
+import { published, earlier, study } from "../src/benchmark/comparison.mjs";
 import { stats } from "../src/benchmark/analysis.mjs";
 import { protocol } from "../src/benchmark/protocol.mjs";
 import { events } from "../src/cloud/stream.mjs";
@@ -88,38 +88,38 @@ async function session(runId) {
   return { summary: s, telemetry, evidence: { runId, commit: env.commit, controls, ...arms } };
 }
 
-const cohort = [];
+const cohort = [], older = [];
 for (const id of published) cohort.push(await session(id));
+for (const id of earlier) older.push(await session(id));
 const [main, repeat] = cohort;
-const intel = await session("bench-local-1798173918476-d5567473");
-for (const run of cohort) assert.deepEqual(run.evidence.controls, main.evidence.controls);
+const intel = await session("bench-local-1798284919112-eccb2347");
+for (const run of [...older, ...cohort]) assert.deepEqual(run.evidence.controls, main.evidence.controls);
 const across = study(cohort.map(run => run.summary));
-const sessions = cohort.map(({ summary: s, evidence, telemetry }) => {
+const describe = ({ summary: s, evidence, telemetry }) => {
   const rows = s.rows.filter(r => r.phase === "measure");
   const pairs = rows.filter(r => r.arm === "A").map(a => [a, rows.find(b => b.arm === "B" && b.round === a.round && b.id === a.id)]);
   assert.equal(new Set(pairs.map(([a]) => a.round + ":" + a.id)).size, 50);
   assert.ok(pairs.every(([, b]) => b));
-  return { runId: evidence.runId, commit: evidence.commit, telemetry,
+  return { runId: evidence.runId, commit: evidence.commit, chrome_in_front: s.foreground ?? null, telemetry,
     delta: { ttft_ms: round(s.delta.ttft_ms.difference), tokens_s: round(s.delta.tokens_s.difference) },
     pairs: pairs.length,
     webgpu_later_first_token: pairs.filter(([a, b]) => b.ttft_ms > a.ttft_ms).length,
     webgpu_slower_tokens: pairs.filter(([a, b]) => b.tokens_s < a.tokens_s).length,
     ...Object.fromEntries(["A", "B"].map(arm => [arm, { ttft_ms: round(s.results[arm].headline.ttft_ms.median),
       tokens_s: round(s.results[arm].headline.tokens_s.median), gpu_mhz: s.loads[arm].sm_mhz ?? null }])) };
-});
-across.totals = Object.fromEntries(["pairs", "webgpu_later_first_token", "webgpu_slower_tokens"]
-  .map(key => [key, sessions.reduce((sum, session) => sum + session[key], 0)]));
-// Compare unrounded estimates to the original ranges, even when the rerun falls outside.
-const comparison = {};
-for (const arm of ["A", "B"]) {
-  for (const metric of ["ttft_ms", "tokens_s"]) {
-    const { min, max } = main.summary.results[arm].headline[metric];
-    const { median } = repeat.summary.results[arm].headline[metric];
-    comparison[arm + "_" + metric] = {
-      main_range: [round(min), round(max)], rerun: round(median),
-      in_range: min <= median && median <= max,
-      distance_outside: round(Math.max(0, min - median, median - max)),
-    };
-  }
-}
-console.log(JSON.stringify({ across, comparison, sessions, main: main.evidence, repeat: repeat.evidence, intel: intel.evidence }, null, 2));
+};
+const sessions = cohort.map(describe), uncontrolled = older.map(describe);
+const totals = list => Object.fromEntries(["pairs", "webgpu_later_first_token", "webgpu_slower_tokens"]
+  .map(key => [key, list.reduce((sum, item) => sum + item[key], 0)]));
+across.totals = totals(sessions);
+across.totals_uncontrolled = totals(uncontrolled);
+
+// One page, one prompt. Only the window order changed.
+const focus = await read("results/window-focus-1798283543169.json");
+const window_order = Object.fromEntries([["front", true], ["behind", false]].map(([name, front]) => {
+  const rows = focus.rows.filter(r => r.front === front);
+  assert.equal(rows.length, 9);
+  return [name, { requests: rows.length, ttft_ms: spread(rows.map(r => r.ttft_ms)),
+    tokens_s: spread(rows.map(r => r.tokens_per_second)), sm_mhz: spread(rows.flatMap(r => r.gpu.map(g => g.sm_mhz))) }];
+}));
+console.log(JSON.stringify({ across, window_order, sessions, uncontrolled, main: main.evidence, repeat: repeat.evidence, intel: intel.evidence }, null, 2));

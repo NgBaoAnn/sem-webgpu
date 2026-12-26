@@ -43,6 +43,7 @@ function simulate({ mode = "ab", differ, restart, single, mismatch, fail, badGPU
       raw.deployment = "webgpu";
       raw.local = { backend: "webgpu", prompt, load: mode === "laptop" ? loads.B[round - 1].load : env.load, model, generation, gpu_dispatches: badGPU ? 0 : 12,
         input_ids: [mismatch ? 9 : 10], events, metrics: summarize(events) };
+      if (mode === "laptop") raw.foreground = !(round === 2 && id === "p03");
       raw.received = events.map(e => ({ at_ms: 10 + e.ms, ids: e.raw }));
     }
     logs?.push({ task, raw });
@@ -93,6 +94,8 @@ test("laptop mode pairs the loopback API with WebGPU, repeated loads and output 
   assert.equal(s.loads.B.vram_delta_mb.median, 30);
   assert.deepEqual(s.loads.A.sm_mhz, { n: 5, median: 300, min: 100, max: 500 });
   assert.deepEqual(s.same_output, { same: 45, pairs: 50 });
+  assert.deepEqual(s.foreground, { front: 49, requests: 50 });
+  assert.equal(simulate().foreground, undefined);
   assert.match(chart(s), /CUDA API/);
 });
 

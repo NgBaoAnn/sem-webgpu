@@ -1,0 +1,2133 @@
+{
+  "kind": "benchmark",
+  "runId": "bench-laptop-1798284097237-de031690",
+  "mode": "laptop",
+  "protocol": {
+    "spec": {
+      "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+      "dtype": "q4",
+      "sha256": {
+        "config.json": "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5",
+        "generation_config.json": "f7e7ce458658b2d40d9eb213b91b77a8bf698845ab89360976722d7ac46928a3",
+        "tokenizer.json": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+        "tokenizer_config.json": "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430",
+        "onnx/model_q4.onnx": "09235a3b1c135cd04ef570e5053b5c079e028078a2cc5f76ba6a251e91bf3296"
+      },
+      "generation": {
+        "do_sample": false,
+        "num_beams": 1,
+        "repetition_penalty": 1,
+        "max_new_tokens": 128,
+        "eos_token_id": [
+          151645,
+          151643
+        ]
+      }
+    },
+    "probes": [
+      {
+        "id": "trial-1",
+        "prompt": "Reply with just the name of the capital of Japan."
+      },
+      {
+        "id": "trial-2",
+        "prompt": "Write only the first five positive integers separated by spaces."
+      }
+    ],
+    "prompts": [
+      {
+        "id": "p01",
+        "prompt": "In two short sentences, explain why a browser caches images."
+      },
+      {
+        "id": "p02",
+        "prompt": "Giải thích bằng hai câu ngắn vì sao trang web cần văn bản thay thế cho hình ảnh."
+      },
+      {
+        "id": "p03",
+        "prompt": "Translate into Vietnamese: The browser downloads the model once and keeps it in memory for later requests."
+      },
+      {
+        "id": "p04",
+        "prompt": "Translate into English: Sau khi tải trang, người dùng có thể tìm kiếm và sắp xếp danh sách sản phẩm."
+      },
+      {
+        "id": "p05",
+        "prompt": "List four ways to reduce the size of a web page. Use one short line per item."
+      },
+      {
+        "id": "p06",
+        "prompt": "Liệt kê ba bước kiểm tra khi một trang web tải chậm. Viết mỗi bước trên một dòng."
+      },
+      {
+        "id": "p07",
+        "prompt": "Return only a JSON object with the keys city, country and currency for Tokyo."
+      },
+      {
+        "id": "p08",
+        "prompt": "Viết một hàm JavaScript tên double nhận mảng số và trả về mảng có từng phần tử gấp đôi. Chỉ viết mã."
+      },
+      {
+        "id": "p09",
+        "prompt": "Summarize in one sentence: The app saves drafts on the device. It uploads them when the connection returns. Users can edit drafts offline."
+      },
+      {
+        "id": "p10",
+        "prompt": "Viết một thông báo ngắn gồm hai câu cho người dùng biết kết nối đã mất và dữ liệu sẽ được đồng bộ khi có mạng."
+      }
+    ],
+    "rounds": 5,
+    "warmups": 2
+  },
+  "started": "2026-12-26T11:21:37.238Z",
+  "node": "v22.20.0",
+  "os": "win32",
+  "release": "10.0.26300",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+  "ram_bytes": 8301043712,
+  "transformers": "4.3.2",
+  "clock": "Node performance.now() ms, fetch (A) or Playwright (B) send to content ID receipt",
+  "token_count": "generated IDs excluding special tokens",
+  "commit": "dacbde6a58bc28b5fe35c790d46e5c09955820a1",
+  "dirty": false,
+  "power": "AC Online, Power Scheme GUID: 85d583c5-cf2e-4197-80fd-3789a227a72c  (Legion Balance Mode )",
+  "loads": {
+    "A": [
+      {
+        "round": 1,
+        "seconds": 6.75,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2317.35296,
+        "gpu": [
+          {
+            "ms": 14230.8159,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 25.46,
+            "temp_c": 56
+          },
+          {
+            "ms": 14737.6279,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.43,
+            "temp_c": 56
+          },
+          {
+            "ms": 15244.5066,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 37.18,
+            "temp_c": 56
+          },
+          {
+            "ms": 15754.2066,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.96,
+            "temp_c": 56
+          },
+          {
+            "ms": 16258.2484,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 32.78,
+            "temp_c": 56
+          },
+          {
+            "ms": 16773.5593,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.07,
+            "temp_c": 57
+          },
+          {
+            "ms": 17279.7647,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 29.67,
+            "temp_c": 57
+          },
+          {
+            "ms": 17787.6927,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.7,
+            "temp_c": 57
+          },
+          {
+            "ms": 18291.5253,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.47,
+            "temp_c": 57
+          },
+          {
+            "ms": 18797.5435,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.87,
+            "temp_c": 58
+          },
+          {
+            "ms": 19306.0392,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 34.26,
+            "temp_c": 58
+          },
+          {
+            "ms": 19809.4146,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 35.59,
+            "temp_c": 59
+          },
+          {
+            "ms": 20324.407,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 34.1,
+            "temp_c": 58
+          },
+          {
+            "ms": 20831.74,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 33.82,
+            "temp_c": 59
+          },
+          {
+            "ms": 21344.1774,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 34.63,
+            "temp_c": 59
+          },
+          {
+            "ms": 21858.0375,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 34.42,
+            "temp_c": 60
+          },
+          {
+            "ms": 22364.9211,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 36.97,
+            "temp_c": 60
+          },
+          {
+            "ms": 22876.2197,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 36.76,
+            "temp_c": 60
+          },
+          {
+            "ms": 23385.9994,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 39.62,
+            "temp_c": 60
+          },
+          {
+            "ms": 23892.4517,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 40.43,
+            "temp_c": 61
+          },
+          {
+            "ms": 24396.6024,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 36.11,
+            "temp_c": 61
+          },
+          {
+            "ms": 24900.1769,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 26.28,
+            "temp_c": 60
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "seconds": 5.140999999995984,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2256.535552,
+        "gpu": [
+          {
+            "ms": 147075.7077,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 29.05,
+            "temp_c": 65
+          },
+          {
+            "ms": 147581.5208,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 34.25,
+            "temp_c": 67
+          },
+          {
+            "ms": 148083.9603,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.25,
+            "temp_c": 68
+          },
+          {
+            "ms": 148587.841,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.06,
+            "temp_c": 71
+          },
+          {
+            "ms": 149096.6452,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.47,
+            "temp_c": 71
+          },
+          {
+            "ms": 149600.7263,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 41.07,
+            "temp_c": 71
+          },
+          {
+            "ms": 150112.6915,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 40.88,
+            "temp_c": 71
+          },
+          {
+            "ms": 150620.336,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.91,
+            "temp_c": 71
+          },
+          {
+            "ms": 151122.1265,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.47,
+            "temp_c": 72
+          },
+          {
+            "ms": 151632.7287,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.67,
+            "temp_c": 72
+          },
+          {
+            "ms": 152136.491,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.55,
+            "temp_c": 72
+          },
+          {
+            "ms": 152640.3983,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 46.35,
+            "temp_c": 73
+          },
+          {
+            "ms": 153147.2614,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.01,
+            "temp_c": 73
+          },
+          {
+            "ms": 153658.4315,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.65,
+            "temp_c": 74
+          },
+          {
+            "ms": 154169.4041,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.58,
+            "temp_c": 74
+          },
+          {
+            "ms": 154681.1717,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.72,
+            "temp_c": 74
+          },
+          {
+            "ms": 155186.3985,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 42.52,
+            "temp_c": 75
+          },
+          {
+            "ms": 155695.8418,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 44.29,
+            "temp_c": 75
+          },
+          {
+            "ms": 156198.7847,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 42.63,
+            "temp_c": 75
+          },
+          {
+            "ms": 156702.0741,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.75,
+            "temp_c": 75
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "seconds": 4.936999999998079,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2269.118464,
+        "gpu": [
+          {
+            "ms": 169885.5027,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 28.67,
+            "temp_c": 66
+          },
+          {
+            "ms": 170389.1766,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 34.52,
+            "temp_c": 68
+          },
+          {
+            "ms": 170901.0501,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 39.25,
+            "temp_c": 69
+          },
+          {
+            "ms": 171409.2746,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 40.76,
+            "temp_c": 71
+          },
+          {
+            "ms": 171916.6309,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 41.32,
+            "temp_c": 71
+          },
+          {
+            "ms": 172418.6281,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 41.64,
+            "temp_c": 72
+          },
+          {
+            "ms": 173434.6711,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 41.13,
+            "temp_c": 73
+          },
+          {
+            "ms": 173942.7161,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 41.27,
+            "temp_c": 73
+          },
+          {
+            "ms": 174445.189,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 40.24,
+            "temp_c": 73
+          },
+          {
+            "ms": 174956.9709,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 40.3,
+            "temp_c": 73
+          },
+          {
+            "ms": 175465.7874,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.65,
+            "temp_c": 74
+          },
+          {
+            "ms": 175977.8737,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 42.89,
+            "temp_c": 75
+          },
+          {
+            "ms": 176485.45,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 42.31,
+            "temp_c": 75
+          },
+          {
+            "ms": 176988.1012,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 42,
+            "temp_c": 75
+          },
+          {
+            "ms": 177504.4227,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 42.36,
+            "temp_c": 76
+          },
+          {
+            "ms": 178008.5764,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 43.41,
+            "temp_c": 77
+          },
+          {
+            "ms": 178514.8489,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 43.34,
+            "temp_c": 76
+          },
+          {
+            "ms": 179018.7267,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.63,
+            "temp_c": 76
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "seconds": 4.546999999998661,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2518.679552,
+        "gpu": [
+          {
+            "ms": 281468.3255,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.06,
+            "temp_c": 74
+          },
+          {
+            "ms": 281971.2272,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.59,
+            "temp_c": 74
+          },
+          {
+            "ms": 282480.1848,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 43.15,
+            "temp_c": 76
+          },
+          {
+            "ms": 282984.7313,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.17,
+            "temp_c": 76
+          },
+          {
+            "ms": 283488.5661,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.04,
+            "temp_c": 77
+          },
+          {
+            "ms": 283993.4168,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 46.69,
+            "temp_c": 79
+          },
+          {
+            "ms": 284504.7272,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.93,
+            "temp_c": 79
+          },
+          {
+            "ms": 285013.3779,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.63,
+            "temp_c": 80
+          },
+          {
+            "ms": 285525.0803,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.37,
+            "temp_c": 81
+          },
+          {
+            "ms": 286029.4163,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.09,
+            "temp_c": 81
+          },
+          {
+            "ms": 286540.4914,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.18,
+            "temp_c": 81
+          },
+          {
+            "ms": 287048.1163,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.74,
+            "temp_c": 82
+          },
+          {
+            "ms": 287555.9001,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 48.42,
+            "temp_c": 82
+          },
+          {
+            "ms": 288058.3899,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.43,
+            "temp_c": 83
+          },
+          {
+            "ms": 288571.0311,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 45.01,
+            "temp_c": 83
+          },
+          {
+            "ms": 289080.1367,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 46.37,
+            "temp_c": 83
+          },
+          {
+            "ms": 289591.1627,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 45.11,
+            "temp_c": 85
+          },
+          {
+            "ms": 290101.6307,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 47.68,
+            "temp_c": 84
+          },
+          {
+            "ms": 290612.7306,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 45.03,
+            "temp_c": 84
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "seconds": 4.186999999998079,
+        "vram_baseline_mb": 0,
+        "vram_mb": 2283.798528,
+        "gpu": [
+          {
+            "ms": 302779.8575,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 26.69,
+            "temp_c": 71
+          },
+          {
+            "ms": 303292.3129,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.96,
+            "temp_c": 73
+          },
+          {
+            "ms": 303803.9306,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.49,
+            "temp_c": 74
+          },
+          {
+            "ms": 304318.6195,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.5,
+            "temp_c": 75
+          },
+          {
+            "ms": 305336.7868,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.69,
+            "temp_c": 79
+          },
+          {
+            "ms": 305848.4004,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.6,
+            "temp_c": 79
+          },
+          {
+            "ms": 306361.7707,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.44,
+            "temp_c": 80
+          },
+          {
+            "ms": 306868.172,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.29,
+            "temp_c": 80
+          },
+          {
+            "ms": 307372.6095,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.5,
+            "temp_c": 81
+          },
+          {
+            "ms": 307878.6983,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.29,
+            "temp_c": 81
+          },
+          {
+            "ms": 308384.0274,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.26,
+            "temp_c": 81
+          },
+          {
+            "ms": 308891.8738,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.96,
+            "temp_c": 82
+          },
+          {
+            "ms": 309400.6356,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.6,
+            "temp_c": 83
+          },
+          {
+            "ms": 309909.5322,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.58,
+            "temp_c": 83
+          },
+          {
+            "ms": 310414.1821,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.5,
+            "temp_c": 83
+          },
+          {
+            "ms": 310924.7221,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 43.65,
+            "temp_c": 84
+          },
+          {
+            "ms": 311428.7239,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 44.29,
+            "temp_c": 84
+          },
+          {
+            "ms": 311934.7402,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 44.67,
+            "temp_c": 83
+          }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "round": 1,
+        "seconds": 23.056800000004472,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 23.056800000004472,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1774.190592,
+        "gpu": [
+          {
+            "ms": 58952.9331,
+            "pstate": "P0",
+            "sm_mhz": 1515,
+            "power_w": 15.78,
+            "temp_c": 54
+          },
+          {
+            "ms": 59456.0703,
+            "pstate": "P0",
+            "sm_mhz": 1515,
+            "power_w": 16.01,
+            "temp_c": 55
+          },
+          {
+            "ms": 59962.4346,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 22.21,
+            "temp_c": 59
+          },
+          {
+            "ms": 60535.383,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 29.2,
+            "temp_c": 58
+          },
+          {
+            "ms": 60981.5236,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 31.58,
+            "temp_c": 60
+          },
+          {
+            "ms": 61487.6065,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 31.79,
+            "temp_c": 61
+          },
+          {
+            "ms": 61992.5914,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 33.29,
+            "temp_c": 60
+          },
+          {
+            "ms": 62495.4511,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 28.47,
+            "temp_c": 59
+          },
+          {
+            "ms": 63004.5547,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 24.7,
+            "temp_c": 59
+          },
+          {
+            "ms": 63506.2412,
+            "pstate": "P0",
+            "sm_mhz": 1192,
+            "power_w": 19.91,
+            "temp_c": 56
+          },
+          {
+            "ms": 64513.0995,
+            "pstate": "P0",
+            "sm_mhz": 930,
+            "power_w": 8.68,
+            "temp_c": 54
+          },
+          {
+            "ms": 65022.956,
+            "pstate": "P0",
+            "sm_mhz": 1477,
+            "power_w": 9.21,
+            "temp_c": 55
+          },
+          {
+            "ms": 66044.1898,
+            "pstate": "P0",
+            "sm_mhz": 1477,
+            "power_w": 10.7,
+            "temp_c": 56
+          },
+          {
+            "ms": 66547.5481,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 28.24,
+            "temp_c": 59
+          },
+          {
+            "ms": 67052.3009,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 32.9,
+            "temp_c": 61
+          },
+          {
+            "ms": 67561.7027,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 26.76,
+            "temp_c": 59
+          },
+          {
+            "ms": 68076.2718,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 33.93,
+            "temp_c": 62
+          },
+          {
+            "ms": 68582.7482,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 33.51,
+            "temp_c": 62
+          },
+          {
+            "ms": 69089.4854,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 34.6,
+            "temp_c": 63
+          },
+          {
+            "ms": 69602.9606,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 35.02,
+            "temp_c": 63
+          },
+          {
+            "ms": 70110.7077,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 36.28,
+            "temp_c": 63
+          },
+          {
+            "ms": 70613.3484,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 35.85,
+            "temp_c": 64
+          },
+          {
+            "ms": 71127.9088,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 35.71,
+            "temp_c": 64
+          },
+          {
+            "ms": 71635.8061,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 35.27,
+            "temp_c": 64
+          },
+          {
+            "ms": 72145.1757,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.24,
+            "temp_c": 64
+          },
+          {
+            "ms": 72652.5238,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.45,
+            "temp_c": 64
+          },
+          {
+            "ms": 73159.1967,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 38.65,
+            "temp_c": 65
+          },
+          {
+            "ms": 73661.7156,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.99,
+            "temp_c": 65
+          },
+          {
+            "ms": 74169.5776,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 42.04,
+            "temp_c": 65
+          },
+          {
+            "ms": 74676.1778,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.24,
+            "temp_c": 65
+          },
+          {
+            "ms": 75188.1251,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.39,
+            "temp_c": 64
+          },
+          {
+            "ms": 75696.2232,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.21,
+            "temp_c": 65
+          },
+          {
+            "ms": 76203.7263,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 35.28,
+            "temp_c": 66
+          },
+          {
+            "ms": 76711.3472,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 38.32,
+            "temp_c": 66
+          },
+          {
+            "ms": 77216.9482,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 34.8,
+            "temp_c": 66
+          },
+          {
+            "ms": 77730.0829,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 33.78,
+            "temp_c": 65
+          },
+          {
+            "ms": 78241.4179,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 19.53,
+            "temp_c": 62
+          },
+          {
+            "ms": 78744.2173,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 26.65,
+            "temp_c": 65
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "seconds": 20.71330000000447,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 20.71330000000447,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1762.656256,
+        "gpu": [
+          {
+            "ms": 114462.6639,
+            "pstate": "P0",
+            "sm_mhz": 990,
+            "power_w": 12.06,
+            "temp_c": 57
+          },
+          {
+            "ms": 114971.1126,
+            "pstate": "P0",
+            "sm_mhz": 892,
+            "power_w": 8.56,
+            "temp_c": 56
+          },
+          {
+            "ms": 115476.0496,
+            "pstate": "P3",
+            "sm_mhz": 810,
+            "power_w": 8.51,
+            "temp_c": 56
+          },
+          {
+            "ms": 115981.9756,
+            "pstate": "P3",
+            "sm_mhz": 757,
+            "power_w": 8.4,
+            "temp_c": 56
+          },
+          {
+            "ms": 116493.9012,
+            "pstate": "P3",
+            "sm_mhz": 720,
+            "power_w": 8.47,
+            "temp_c": 56
+          },
+          {
+            "ms": 117001.6098,
+            "pstate": "P3",
+            "sm_mhz": 682,
+            "power_w": 8.38,
+            "temp_c": 56
+          },
+          {
+            "ms": 117508.0268,
+            "pstate": "P3",
+            "sm_mhz": 660,
+            "power_w": 8.48,
+            "temp_c": 56
+          },
+          {
+            "ms": 118523.0542,
+            "pstate": "P3",
+            "sm_mhz": 495,
+            "power_w": 7.46,
+            "temp_c": 55
+          },
+          {
+            "ms": 119035.2494,
+            "pstate": "P0",
+            "sm_mhz": 1485,
+            "power_w": 8.99,
+            "temp_c": 58
+          },
+          {
+            "ms": 119543.1365,
+            "pstate": "P0",
+            "sm_mhz": 1987,
+            "power_w": 27.23,
+            "temp_c": 61
+          },
+          {
+            "ms": 120048.2848,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 36.74,
+            "temp_c": 64
+          },
+          {
+            "ms": 120561.9021,
+            "pstate": "P0",
+            "sm_mhz": 1972,
+            "power_w": 36.88,
+            "temp_c": 65
+          },
+          {
+            "ms": 121069.5774,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 40.11,
+            "temp_c": 66
+          },
+          {
+            "ms": 121580.5677,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 55.13,
+            "temp_c": 67
+          },
+          {
+            "ms": 122097.2999,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 35.9,
+            "temp_c": 67
+          },
+          {
+            "ms": 122604.1773,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.73,
+            "temp_c": 68
+          },
+          {
+            "ms": 123109.2886,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.67,
+            "temp_c": 68
+          },
+          {
+            "ms": 123616.5791,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.58,
+            "temp_c": 68
+          },
+          {
+            "ms": 124121.7847,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.11,
+            "temp_c": 69
+          },
+          {
+            "ms": 124638.2228,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 42.14,
+            "temp_c": 69
+          },
+          {
+            "ms": 125143.4118,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 46.61,
+            "temp_c": 69
+          },
+          {
+            "ms": 125645.5637,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 38.87,
+            "temp_c": 70
+          },
+          {
+            "ms": 126151.7079,
+            "pstate": "P0",
+            "sm_mhz": 1882,
+            "power_w": 38.58,
+            "temp_c": 72
+          },
+          {
+            "ms": 126653.5458,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.77,
+            "temp_c": 70
+          },
+          {
+            "ms": 127162.8892,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.77,
+            "temp_c": 69
+          },
+          {
+            "ms": 127665.1585,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 37.4,
+            "temp_c": 70
+          },
+          {
+            "ms": 128180.4564,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.28,
+            "temp_c": 70
+          },
+          {
+            "ms": 128691.5372,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 39.31,
+            "temp_c": 71
+          },
+          {
+            "ms": 129200.6249,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 38.74,
+            "temp_c": 71
+          },
+          {
+            "ms": 129705.9195,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 38.03,
+            "temp_c": 71
+          },
+          {
+            "ms": 130213.9419,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 27.34,
+            "temp_c": 69
+          },
+          {
+            "ms": 130723.8794,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 26.39,
+            "temp_c": 71
+          },
+          {
+            "ms": 131225.7051,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 39.04,
+            "temp_c": 74
+          },
+          {
+            "ms": 131728.5105,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 37.29,
+            "temp_c": 72
+          },
+          {
+            "ms": 132232.1872,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 39.6,
+            "temp_c": 73
+          },
+          {
+            "ms": 132736.7093,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.09,
+            "temp_c": 73
+          },
+          {
+            "ms": 133239.7424,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.02,
+            "temp_c": 73
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "seconds": 17.593100000001492,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 17.593100000001492,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1773.142016,
+        "gpu": [
+          {
+            "ms": 207966.5597,
+            "pstate": "P0",
+            "sm_mhz": 1327,
+            "power_w": 17.52,
+            "temp_c": 60
+          },
+          {
+            "ms": 208471.4843,
+            "pstate": "P0",
+            "sm_mhz": 1867,
+            "power_w": 17.38,
+            "temp_c": 62
+          },
+          {
+            "ms": 208973.1091,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 35.37,
+            "temp_c": 66
+          },
+          {
+            "ms": 209479.9998,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 35.16,
+            "temp_c": 68
+          },
+          {
+            "ms": 209984.4101,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 37.7,
+            "temp_c": 68
+          },
+          {
+            "ms": 210489.059,
+            "pstate": "P0",
+            "sm_mhz": 1965,
+            "power_w": 36.12,
+            "temp_c": 69
+          },
+          {
+            "ms": 210995.639,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 35.94,
+            "temp_c": 70
+          },
+          {
+            "ms": 211508.8859,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 38.86,
+            "temp_c": 71
+          },
+          {
+            "ms": 212028.339,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 34.31,
+            "temp_c": 71
+          },
+          {
+            "ms": 212541.0201,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 36.49,
+            "temp_c": 72
+          },
+          {
+            "ms": 213046.7834,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 35.64,
+            "temp_c": 72
+          },
+          {
+            "ms": 213555.1694,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 36.05,
+            "temp_c": 72
+          },
+          {
+            "ms": 214063.6378,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 37.7,
+            "temp_c": 72
+          },
+          {
+            "ms": 214570.79,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 38.1,
+            "temp_c": 73
+          },
+          {
+            "ms": 215074.259,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 37.53,
+            "temp_c": 74
+          },
+          {
+            "ms": 215577.4255,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 39.2,
+            "temp_c": 74
+          },
+          {
+            "ms": 216081.9365,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 39.72,
+            "temp_c": 75
+          },
+          {
+            "ms": 216589.9055,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 36,
+            "temp_c": 74
+          },
+          {
+            "ms": 217094.0743,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.36,
+            "temp_c": 75
+          },
+          {
+            "ms": 217600.7074,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.55,
+            "temp_c": 75
+          },
+          {
+            "ms": 218106.7667,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 23.6,
+            "temp_c": 76
+          },
+          {
+            "ms": 218614.2497,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 34.99,
+            "temp_c": 75
+          },
+          {
+            "ms": 219124.8417,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.31,
+            "temp_c": 76
+          },
+          {
+            "ms": 219630.1378,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.18,
+            "temp_c": 76
+          },
+          {
+            "ms": 220136.4013,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.29,
+            "temp_c": 76
+          },
+          {
+            "ms": 220643.3533,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.07,
+            "temp_c": 77
+          },
+          {
+            "ms": 221153.4851,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 31.3,
+            "temp_c": 75
+          },
+          {
+            "ms": 221659.0735,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.09,
+            "temp_c": 76
+          },
+          {
+            "ms": 222162.4192,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 39.41,
+            "temp_c": 77
+          },
+          {
+            "ms": 222673.3086,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 41.71,
+            "temp_c": 77
+          },
+          {
+            "ms": 223186.4979,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.97,
+            "temp_c": 77
+          },
+          {
+            "ms": 223689.1964,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 38.81,
+            "temp_c": 78
+          },
+          {
+            "ms": 224193.5934,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.69,
+            "temp_c": 78
+          },
+          {
+            "ms": 224698.1886,
+            "pstate": "P0",
+            "sm_mhz": 1942,
+            "power_w": 40.72,
+            "temp_c": 78
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "seconds": 12.82890000000596,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 12.82890000000596,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1772.09344,
+        "gpu": [
+          {
+            "ms": 251023.1748,
+            "pstate": "P0",
+            "sm_mhz": 1530,
+            "power_w": 16.58,
+            "temp_c": 63
+          },
+          {
+            "ms": 251558.8523,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 26.5,
+            "temp_c": 66
+          },
+          {
+            "ms": 252076.963,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 33.42,
+            "temp_c": 69
+          },
+          {
+            "ms": 252571.1071,
+            "pstate": "P0",
+            "sm_mhz": 1957,
+            "power_w": 36.68,
+            "temp_c": 71
+          },
+          {
+            "ms": 253077.9031,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 29.85,
+            "temp_c": 70
+          },
+          {
+            "ms": 253585.4498,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 36.72,
+            "temp_c": 72
+          },
+          {
+            "ms": 254090.082,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 36.65,
+            "temp_c": 73
+          },
+          {
+            "ms": 254605.4946,
+            "pstate": "P0",
+            "sm_mhz": 1882,
+            "power_w": 36.55,
+            "temp_c": 74
+          },
+          {
+            "ms": 255117.3574,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 38.46,
+            "temp_c": 74
+          },
+          {
+            "ms": 255638.2728,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 38.39,
+            "temp_c": 76
+          },
+          {
+            "ms": 256144.5924,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 39.31,
+            "temp_c": 76
+          },
+          {
+            "ms": 256646.9859,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 41.93,
+            "temp_c": 78
+          },
+          {
+            "ms": 257153.3903,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 36.04,
+            "temp_c": 77
+          },
+          {
+            "ms": 257656.062,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 39.83,
+            "temp_c": 77
+          },
+          {
+            "ms": 258163.308,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 40.26,
+            "temp_c": 78
+          },
+          {
+            "ms": 258665.5437,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 40.59,
+            "temp_c": 79
+          },
+          {
+            "ms": 259171.69,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 40.69,
+            "temp_c": 79
+          },
+          {
+            "ms": 259676.7366,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 41.54,
+            "temp_c": 80
+          },
+          {
+            "ms": 260184.4663,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 42.05,
+            "temp_c": 80
+          },
+          {
+            "ms": 260690.105,
+            "pstate": "P0",
+            "sm_mhz": 1875,
+            "power_w": 40.3,
+            "temp_c": 81
+          },
+          {
+            "ms": 261193.0527,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 28.73,
+            "temp_c": 79
+          },
+          {
+            "ms": 261697.0989,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 38.48,
+            "temp_c": 80
+          },
+          {
+            "ms": 262202.3093,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 39.95,
+            "temp_c": 80
+          },
+          {
+            "ms": 262709.6569,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 43.09,
+            "temp_c": 81
+          },
+          {
+            "ms": 263221.4265,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 40.38,
+            "temp_c": 81
+          },
+          {
+            "ms": 263735.0752,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 42.28,
+            "temp_c": 80
+          },
+          {
+            "ms": 264236.8175,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 28.69,
+            "temp_c": 79
+          },
+          {
+            "ms": 264745.0558,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 42.34,
+            "temp_c": 81
+          },
+          {
+            "ms": 265249.7891,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 42.57,
+            "temp_c": 82
+          },
+          {
+            "ms": 265753.7825,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 42.78,
+            "temp_c": 82
+          },
+          {
+            "ms": 266260.0208,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 42.41,
+            "temp_c": 82
+          },
+          {
+            "ms": 266764.3457,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 42.03,
+            "temp_c": 83
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "seconds": 15.09389999999851,
+        "vram_baseline_mb": 0,
+        "load": {
+          "seconds": 15.09389999999851,
+          "source": "localhost",
+          "transfer_bytes": 786157120,
+          "cache": "server",
+          "vendor": "nvidia",
+          "architecture": "ampere",
+          "runtime": "1.31.0-dev.20260914-8d85527a0"
+        },
+        "vram_mb": 1771.044864,
+        "gpu": [
+          {
+            "ms": 337257.6312,
+            "pstate": "P0",
+            "sm_mhz": 1140,
+            "power_w": 13.59,
+            "temp_c": 63
+          },
+          {
+            "ms": 337763.5084,
+            "pstate": "P0",
+            "sm_mhz": 1200,
+            "power_w": 12.88,
+            "temp_c": 63
+          },
+          {
+            "ms": 338270.6305,
+            "pstate": "P0",
+            "sm_mhz": 1635,
+            "power_w": 13.8,
+            "temp_c": 64
+          },
+          {
+            "ms": 338782.5711,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 18.57,
+            "temp_c": 70
+          },
+          {
+            "ms": 339294.862,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 34.69,
+            "temp_c": 71
+          },
+          {
+            "ms": 339803.1489,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 27.49,
+            "temp_c": 71
+          },
+          {
+            "ms": 340318.6913,
+            "pstate": "P0",
+            "sm_mhz": 1950,
+            "power_w": 35.12,
+            "temp_c": 74
+          },
+          {
+            "ms": 340823.3405,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 35.09,
+            "temp_c": 75
+          },
+          {
+            "ms": 341327.9428,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 37.93,
+            "temp_c": 77
+          },
+          {
+            "ms": 341837.8162,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 37.41,
+            "temp_c": 79
+          },
+          {
+            "ms": 342344.8843,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 38.53,
+            "temp_c": 77
+          },
+          {
+            "ms": 342852.8722,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 35.65,
+            "temp_c": 77
+          },
+          {
+            "ms": 343863.7872,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 41.18,
+            "temp_c": 79
+          },
+          {
+            "ms": 344372.7675,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 39.29,
+            "temp_c": 79
+          },
+          {
+            "ms": 344878.211,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 40.88,
+            "temp_c": 80
+          },
+          {
+            "ms": 345380.4252,
+            "pstate": "P0",
+            "sm_mhz": 1935,
+            "power_w": 40.54,
+            "temp_c": 81
+          },
+          {
+            "ms": 345889.164,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.6,
+            "temp_c": 81
+          },
+          {
+            "ms": 346402.8763,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.27,
+            "temp_c": 82
+          },
+          {
+            "ms": 346904.968,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 73.26,
+            "temp_c": 82
+          },
+          {
+            "ms": 347407.9865,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 38.56,
+            "temp_c": 81
+          },
+          {
+            "ms": 347914.8071,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 31.68,
+            "temp_c": 81
+          },
+          {
+            "ms": 348420.727,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 41.2,
+            "temp_c": 82
+          },
+          {
+            "ms": 348927.4894,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 36.45,
+            "temp_c": 83
+          },
+          {
+            "ms": 349432.8328,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.15,
+            "temp_c": 82
+          },
+          {
+            "ms": 349945.9614,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 41.44,
+            "temp_c": 83
+          },
+          {
+            "ms": 350452.4458,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.68,
+            "temp_c": 83
+          },
+          {
+            "ms": 350955.1594,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 37.03,
+            "temp_c": 81
+          },
+          {
+            "ms": 351460.8958,
+            "pstate": "P0",
+            "sm_mhz": 1920,
+            "power_w": 43.63,
+            "temp_c": 83
+          },
+          {
+            "ms": 351965.1118,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 42.3,
+            "temp_c": 84
+          },
+          {
+            "ms": 352468.1747,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.44,
+            "temp_c": 84
+          },
+          {
+            "ms": 352973.1171,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 41.75,
+            "temp_c": 84
+          },
+          {
+            "ms": 353487.6497,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 44.2,
+            "temp_c": 85
+          },
+          {
+            "ms": 353991.5413,
+            "pstate": "P0",
+            "sm_mhz": 1927,
+            "power_w": 43.43,
+            "temp_c": 85
+          }
+        ]
+      }
+    ]
+  },
+  "memory_method": "process RSS sum via WorkingSet64, decimal MB, 250 ms sleep",
+  "chrome_args": [
+    "--no-proxy-server",
+    "--force_high_performance_gpu"
+  ],
+  "browser": "159.0.8154.113",
+  "network": {
+    "effectiveType": "4g",
+    "rtt_ms": 100
+  }
+}

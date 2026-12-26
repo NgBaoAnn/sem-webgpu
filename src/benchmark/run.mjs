@@ -49,6 +49,7 @@ function laptopEngines(env, memory, openBrowser) {
       key = arm + round;
       console.log("round", round, arm, "load (s)", entry.seconds.toFixed(2));
     }
+    await engine.front?.();
     const from = performance.now(), raw = await engine.run(task);
     if (task.phase === "measure") engine.busy.push([from, performance.now()]);
     return raw;
@@ -91,6 +92,7 @@ export async function runBenchmark(mode) {
     state = plan.next();
     while (!state.done) {
       const task = state.value;
+      if (task.arm === "B") await browser.front?.();
       const raw = task.arm === "A" && !laptop ? await capture(task) : await browser.run(task);
       const entry = { task, raw };
       await save(join(dir, "raw", task.file), entry);
