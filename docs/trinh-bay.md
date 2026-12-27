@@ -38,7 +38,7 @@ Bên phải là thời gian nạp mô hình từ máy. Vì mình đã chạy th�
 
 ## Gia An
 
-**Trang 7.** “Sau khi mô hình sẵn sàng, người dùng phải chờ bao lâu để thấy câu trả lời bắt đầu? Với API CUDA là 48 mili giây, còn với WebGPU là 91 mili giây, lâu hơn khoảng 43 mili giây.”
+**Trang 6.** “Sau khi mô hình sẵn sàng, người dùng phải chờ bao lâu để thấy câu trả lời bắt đầu? Với API CUDA là 48 mili giây, còn với WebGPU là 91 mili giây, lâu hơn khoảng 43 mili giây.”
 
 **Trang 7.** “Sau token đầu tiên, tốc độ giảm từ khoảng 63 xuống 37 token mỗi giây, tức giảm khoảng 41 phần trăm.
 

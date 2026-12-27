@@ -28,7 +28,7 @@ class: method
 Qwen2.5-0.5B Instruct q4 trên NVIDIA RTX 3050 Ti
 
 <div class="pairs">
-  <div><b>API CUDA</b>Python chạy mô hình trên máy và gửi kết quả về trình duyệt.</div>
+  <div><b>API CUDA</b>Python chạy mô hình trên máy và gửi từng token về chương trình đo.</div>
   <div><b>WebGPU</b>Chrome chạy mô hình trực tiếp trên GPU của máy.</div>
 </div>
 
