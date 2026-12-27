@@ -1,0 +1,1 @@
+{"name":"seminar-slides","private":true,"type":"module","scripts":{"dev":"slidev","export":"slidev export --output ../slides.pdf","predev":"node data.mjs","preexport":"node data.mjs --verify"},"devDependencies":{"@fontsource/be-vietnam-pro":"^6.0.1","@slidev/cli":"^53.5.2","@slidev/theme-default":"^0.25.0","playwright-chromium":"^1.66.1"}}

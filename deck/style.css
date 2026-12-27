@@ -1,0 +1,36 @@
+@import '@fontsource/be-vietnam-pro/400.css';
+@import '@fontsource/be-vietnam-pro/700.css';
+.slidev-layout {
+  --ink:#142038; --tone:#6a37bc; --sheet:#faf8ff;
+  background:var(--sheet); color:var(--ink); padding:100px 60px 40px;
+  font-family:'Be Vietnam Pro',sans-serif; font-size:23px;
+}
+.method {--tone:#174dc4;--sheet:#f5f8ff}
+.demo {--tone:#006e63;--sheet:#f1fbf7}
+.opener {background:var(--tone);color:white}
+.byline, .slidev-layout footer {position:absolute;left:60px;right:60px;font-family:'Be Vietnam Pro',sans-serif}
+.byline {top:33px;display:flex;justify-content:space-between;font-size:19px;color:#46516a}
+.byline.bright {color:white}
+.slidev-layout h1 {font-size:39px;font-weight:700;line-height:1.23;letter-spacing:-1.4px;margin:0}
+.slidev-layout h1 + p {margin:16px 0 0;line-height:1.5;font-size:22px;opacity:1}
+.slidev-layout footer {bottom:37px;font-size:18px;line-height:1.5}
+.method.opener,.demo.opener {padding-top:151px}
+.method.opener h1,.demo.opener h1 {font-size:61px;letter-spacing:-2.5px}
+.pairs {display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:65px;line-height:1.55}
+.pairs b {display:block;font-size:31px;color:var(--tone);margin-bottom:10px}
+.study {margin-top:42px}
+.entry {display:flex;align-items:center;height:80px;border-bottom:1px solid #c4cdd4;font-size:24px}
+.entry>* {flex:1;text-align:right}
+.entry>*:first-child {flex:1.4;text-align:left}
+.entry b {font-size:34px}
+.entry:last-child b {color:var(--tone)}
+.entry.keys {height:43px;font-size:18px;color:#47576b}
+.plot {margin-top:46px;display:grid;gap:24px}
+.measure {display:grid;grid-template-columns:140px 1fr 240px;align-items:center}
+.bar {height:37px;background:#75849d}
+.measure:last-child .bar {background:var(--tone)}
+.reading {text-align:right;font-weight:700;font-size:29px}
+.reading small {display:block;font-size:17px;font-weight:400}
+.opener .plot {margin-top:23px;gap:14px}
+.opener .bar {background:#b5a0e6}
+.opener .measure:last-child .bar {background:#fff}
