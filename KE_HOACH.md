@@ -20,7 +20,7 @@
 - [x] Clone repo vào thư mục mới, [đo lại theo README](results/bench-laptop-1798175058807-a199a7e3/summary.json) và tính tay một mẫu mỗi bên. Nhật Đạt đã làm trên laptop đo, Bảo An nên kiểm tra replay trên máy khác.
 - [x] Làm nóng 2 lượt mỗi bên, tách khỏi thống kê. Chạy 5 vòng × 10 prompt cho mỗi phương án trên laptop của Nhật Đạt, xem [log](results/bench-laptop-1798284097237-de031690/raw).
 - [x] Viết phần môi trường đo local trong `REPORT.md`.
-- [ ] Quay và trình bày demo WebGPU, log, thời gian tải và bộ nhớ.
+- [x] Quay và trình bày demo WebGPU, log, thời gian tải và bộ nhớ.
 
 ## Nhật Đạt · API đối chứng
 
@@ -29,7 +29,7 @@
 - [x] Viết `npm run measure -- --laptop` để đo A/B bằng một lệnh, mỗi lúc chỉ một engine trong bộ nhớ, kèm RSS và bộ nhớ GPU trên Windows.
 - [x] Chạy [phiên chính 5 vòng](results/bench-laptop-1798284097237-de031690/summary.json) và [phiên Chrome dùng GPU mặc định](results/bench-local-1798284919112-eccb2347/summary.json).
 - [x] Viết [README](README.md), [báo cáo](REPORT.md), [slide](slides.pdf) và [lời thoại](docs/trinh-bay.md) theo phương án mới.
-- [ ] Quay phần trình bày, ghép video đủ 3 người, tối đa 8 phút. Ghi link vào `TALK.md` và kiểm tra bằng cửa sổ riêng tư.
+- [x] Quay phần trình bày, ghép video đủ 3 người, tối đa 8 phút. Ghi link vào [TALK.md](TALK.md) và kiểm tra bằng cửa sổ riêng tư.
 
 [API trên Modal](docs/modal.md) đã được viết nhưng chưa chạy. Nhóm không dùng phương án này vì cần phương thức thanh toán.
 
@@ -45,8 +45,8 @@
 - [x] Tính trung vị và min–max của 5 vòng cho từng prompt. Tạo biểu đồ và `results/<run_id>/summary.json`. Chọn số liệu chính từ trung vị của 10 prompt mỗi vòng rồi tổng hợp trung vị và min–max qua 5 vòng.
 - [x] Đọc lại và duyệt phần chênh lệch, chi phí, giới hạn và trường hợp nên hoặc không nên dùng WebGPU. Ghép `REPORT.md` tối đa 3 trang, đặt link repo ở dòng đầu.
 - [x] Lập [bảng tự chấm](SELF_ASSESSMENT_REPORT.md) theo mẫu Classroom với điểm và bằng chứng cho cả 6 tiêu chí, tổng điểm và phần chưa làm được.
-- [ ] Quay [phần trình bày trang 5–8](docs/trinh-bay.md#gia-an), khoảng 3 phút.
-- [ ] Cập nhật điểm sau khi có bản ghi của cả nhóm.
+- [x] Quay [phần trình bày trang 6–10](docs/trinh-bay.md#gia-an), khoảng 3 phút.
+- [x] Cập nhật điểm sau khi có bản ghi của cả nhóm.
 
 Ngày 25/12, Gia An kiểm tra lại log trên macOS bằng `npm run measure -- --replay` và [kiểm thử đối chiếu](test/evidence.test.mjs). Cả phiên chính và [phiên đo lại](results/bench-laptop-1798175058807-a199a7e3/summary.json) đều cho cùng chiều chênh lệch ở 50/50 cặp. Hai phiên CUDA do Nhật Đạt chạy trên Windows.
 
@@ -55,7 +55,7 @@ Ngày 25/12, Gia An kiểm tra lại log trên macOS bằng `npm run measure -- 
 ## Kiểm tra và nộp bài
 
 - [x] Gia An đối chiếu số liệu trên [slide](slides.pdf) và [báo cáo](REPORT.md) với log trong `results/`.
-- [ ] Nhật Đạt kiểm tra repo công khai, hướng dẫn chạy, link video và các file cần nộp.
+- [x] Nhật Đạt kiểm tra repo công khai, hướng dẫn chạy, link video và các file cần nộp.
 - [ ] Bảo An đóng gói repo gồm cả `.git`, đặt tên `MSSV1-MSSV2-MSSV3_tong.zip` theo MSSV tăng dần và tổng điểm tự chấm. Nộp trên Classroom bằng tài khoản sinh viên HCMUS và lưu xác nhận.
 
 ## Đánh giá bài nhóm khác

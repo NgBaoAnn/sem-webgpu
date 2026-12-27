@@ -93,3 +93,9 @@
 **Changed.** Bộ đo [đưa Chrome lên trước](src/benchmark/window.mjs) và ghi lại thứ tự cửa sổ ở từng lượt. [Phép thử cửa sổ](scripts/window-focus.mjs) lưu [log riêng](results/window-focus-1798283543169.json). Đo lại hai phiên A/B ([18:21](results/bench-laptop-1798284097237-de031690/summary.json), [18:27](results/bench-laptop-1798284477803-1cc46d1d/summary.json)) và [phiên Intel](results/bench-local-1798284919112-eccb2347/summary.json) từ đầu. Khoảng tham chiếu cho phiên mới đổi từ bốn phiên cũ sang 10 vòng của hai phiên này.
 
 **Rejected.** Không sửa hay làm đẹp số của các phiên cũ, và không xóa chúng. Không dùng cửa sổ để giải thích phiên 21:43, vì CUDA chậm ở đó mà không chạy trong Chrome. Giữ cả 4 lượt ở phiên 18:21 mà Chrome không còn ở trước khi kết thúc.
+
+## Nhật Đạt, 27/12/2026
+
+**Công cụ và phạm vi.** Claude Code hỗ trợ đối chiếu bộ slide mới với báo cáo và log, kiểm tra bản ghi và hoàn tất hồ sơ nộp.
+
+**Changed.** Slide 2 ghi API CUDA gửi kết quả “về trình duyệt”. Đối chiếu với [cách đo](REPORT.md#cách-đo) và [mã client](src/cloud/stream.mjs) cho thấy API gửi từng token về chương trình đo chạy bằng Node. Đã sửa [nguồn slide](deck/slides.md) và xuất lại trước khi quay.
