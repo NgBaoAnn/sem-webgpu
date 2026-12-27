@@ -165,6 +165,6 @@ Mỗi sự kiện có `ms` tính từ trước khi áp dụng chat template, `ra
 
 ## Trình bày
 
-[slides.pdf](slides.pdf) · [Lời thoại và cách ghép video](docs/trinh-bay.md) · [Nhật ký AI](AI-LOG.md) · [Tự chấm](SELF_ASSESSMENT_REPORT.md). Đường dẫn video sẽ nằm trong `TALK.md` khi nhóm quay xong.
+[slides.pdf](slides.pdf) · [Lời thoại và cách ghép video](docs/trinh-bay.md) · [Nhật ký AI](AI-LOG.md) · [Tự chấm](SELF_ASSESSMENT_REPORT.md). Video thuyết trình nằm trong [TALK.md](TALK.md).
 
 Phương án ban đầu dùng API trên Modal vẫn còn trong [tài liệu riêng](docs/modal.md). Nhóm chưa chạy phương án này và không dùng nó trong báo cáo.

@@ -94,8 +94,8 @@ Chọn prompt có thể công khai. Tách thông tin xác thực khỏi dữ li�
 - [x] Tính tay một lượt mỗi bên từ log, đối chiếu TTFT, số token, tốc độ và đơn vị. Thử thêm trường hợp metadata đầu luồng, một chunk nhiều token, một token duy nhất và thời gian bằng 0.
 - [x] Chạy replay khi không có API key. Đối chiếu kết quả với bản tổng hợp gốc theo cùng quy tắc làm tròn và xác nhận không phát sinh yêu cầu trả phí.
 - [x] Đối chiếu lần đo mới với khoảng phân tán công bố. Điều tra và ghi lại khác biệt về máy, mạng, cache hoặc cấu hình nếu lệch. Rubric cho phép giảng viên dùng kết quả chạy lại để chấm nếu nằm ngoài khoảng đã báo cáo.
-- [ ] Lần theo từng số liệu thực nghiệm trong báo cáo và slide đến log. Mở video bằng cửa sổ riêng tư, kiểm tra thời lượng và khả năng đọc số trên slide.
-- [ ] Giải nén ZIP thử, kiểm tra có `.git`, đủ file, không có secret và tổng điểm trong tên file khớp bảng tự chấm.
+- [x] Lần theo từng số liệu thực nghiệm trong báo cáo và slide đến log. Mở video bằng cửa sổ riêng tư, kiểm tra thời lượng và khả năng đọc số trên slide.
+- [x] Giải nén ZIP thử, kiểm tra có `.git`, đủ file, không có secret và tổng điểm trong tên file khớp bảng tự chấm.
 
 ## 5. Sản phẩm phải nộp
 
